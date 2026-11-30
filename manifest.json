@@ -1,5 +1,6 @@
 {
-  "short_name": "Im Here",
+  "id": "Im Here dev",
+  "short_name": "Im Here dev",
   "name": "מערכת נוכחות חכמה",
   "description": "אפליקציה לניהול ודיווח נוכחות מבוססת מיקום",
   "icons": [
