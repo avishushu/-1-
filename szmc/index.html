@@ -7,7 +7,8 @@
 <meta name="theme-color" content="#eef3f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#071626" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>שיבוץ מתנדבים</title>
 <style>
 :root{--bg:#eef3f8;--sf:#fff;--tx:#0a1b2e;--mut:#56687c;--ln:#d9e3ee;--br:#18669B;--br2:#054775;--tint:#e1edf7;--on:#fff;
@@ -31,7 +32,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .tab .ico{width:44px;height:28px;padding:3px 10px;border-radius:14px}
 .tab.on{color:var(--br)}.tab.on .ico{background:var(--tint)}
 /* primitives */
-.logo{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#18669B,#054775);color:#fff;display:grid;place-items:center}
+.logo{width:56px;height:56px;flex:none;line-height:0}.logo svg{width:100%;height:100%;display:block}
 .logo .ico{width:60%;height:60%}
 .panel{background:var(--sf);border:1px solid var(--ln);border-radius:16px;box-shadow:var(--sh);padding:18px}
 h1{font-size:1.75rem;line-height:1.2;margin:0;font-weight:800}h2{font-size:1.15rem;margin:0;font-weight:800}
@@ -39,6 +40,18 @@ h1{font-size:1.75rem;line-height:1.2;margin:0;font-weight:800}h2{font-size:1.15r
 .chip.amber{background:var(--amb);color:var(--am)}.chip.red{background:var(--rd);color:#fff}
 .btn{width:100%;min-height:52px;border:0;border-radius:14px;background:var(--br);color:var(--on);font-weight:700;font-size:1.02rem;margin-top:18px;display:flex;align-items:center;justify-content:center;gap:8px}
 .btn:disabled{opacity:.45}
+.ih-spinner{--ih-size:72px;--ih-period:.9s;display:inline-block;width:var(--ih-size);height:var(--ih-size);line-height:0;flex:none}
+.ih-spinner svg{width:100%;height:100%;overflow:visible}
+.ih-spinner .s{animation:ih-trail-star var(--ih-period) linear infinite;animation-delay:calc(var(--ih-period)/6*var(--j))}
+.ih-spinner .t{animation:ih-trail var(--ih-period) linear infinite;animation-delay:calc(var(--ih-period)/6*var(--i))}
+@keyframes ih-trail{0%{opacity:.06}100%{opacity:1}}
+@keyframes ih-trail-star{0%{opacity:.35}100%{opacity:1}}
+.ld{display:flex;flex-direction:column;align-items:center;gap:10px;padding:28px 16px;color:var(--mut);font-size:.95rem}
+.ld .ih-spinner{--ih-size:48px}
+.ld.sm{padding:12px}.ld.sm .ih-spinner{--ih-size:28px}
+.bsy{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;flex:none}
+.bsy .ih-spinner{--ih-size:20px}
+.btn[aria-busy=true]:disabled,.b2[aria-busy=true]:disabled{opacity:.9}
 .btn.ghost{background:none;color:var(--br);border:1.5px solid var(--ln);margin-top:10px}
 .lnk{background:none;border:0;color:var(--br);font-weight:700;padding:12px;min-height:44px}
 label{display:block;margin-top:14px;font-weight:700;font-size:.88rem}
@@ -447,7 +460,35 @@ const ico = n => {
   s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("class", "ico"); s.setAttribute("aria-hidden", "true");
   p.setAttribute("d", IC[n]); s.append(p); return s;
 };
-const logo = () => h("div", { class: "logo" }, ico("cal"));
+/* official app logo (inline SVG; unique gradient id per instance) */
+let logoN = 0;
+const logo = () => {
+  const id = "lg" + (++logoN), el = h("div", { class: "logo", role: "img", "aria-label": "שיבוץ מתנדבים" });
+  el.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" aria-hidden="true"><defs><radialGradient id="${id}" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#0d2441"/><stop offset="1" stop-color="#050f1c"/></radialGradient></defs><rect width="320" height="320" rx="70" fill="url(#${id})"/><g transform="translate(35 35) scale(0.96)"><polygon fill="#D2DBE5" points="104.228,0.0 125.0,35.978 99.302,80.489 47.905,80.489 27.133,44.511 78.53,44.511"/><polygon fill="#054775" points="222.867,44.511 202.095,80.489 150.698,80.489 125.0,35.978 145.772,0.0 171.47,44.511"/><polygon fill="#18669B" points="243.639,169.511 202.095,169.511 176.397,125.0 202.095,80.489 243.639,80.489 217.941,125.0"/><polygon fill="#5E89B1" points="145.772,250.0 125.0,214.022 150.698,169.511 202.095,169.511 222.867,205.489 171.47,205.489"/><polygon fill="#96ADC5" points="27.133,205.489 47.905,169.511 99.302,169.511 125.0,214.022 104.228,250.0 78.53,205.489"/><polygon fill="#C4CFD9" points="6.361,80.489 47.905,80.489 73.603,125.0 47.905,169.511 6.361,169.511 32.059,125.0"/><g transform="translate(125 125) scale(2) translate(-125 -125)" fill="#dc2626"><path fill-rule="evenodd" d="M125 91L154.445 142H95.555ZM125 99.5L102.919 137.75H147.081Z"/><path fill-rule="evenodd" d="M125 159L95.555 108H154.445ZM125 150.5L147.081 112.25H102.919Z"/></g></g></svg>`;
+  return el;
+};
+
+/* ---------- spinner: the default loading indicator ----------
+   spinner(size?, label?)  -> inline spinner element (size in px, default 72)
+   loading(text?, small?)  -> centered block: spinner + text. Use for any section/list/sheet that is loading
+   busy(btn, on)           -> disables a button and shows a small spinner inside it; busy(btn, false) restores it */
+const SPIN_T = [[5, "#D2DBE5", "104.228,0 125,35.978 99.302,80.489 47.905,80.489 27.133,44.511 78.530,44.511"], [0, "#054775", "222.867,44.511 202.095,80.489 150.698,80.489 125,35.978 145.772,0 171.470,44.511"], [1, "#18669B", "243.639,169.511 202.095,169.511 176.397,125 202.095,80.489 243.639,80.489 217.941,125"], [2, "#5E89B1", "145.772,250 125,214.022 150.698,169.511 202.095,169.511 222.867,205.489 171.470,205.489"], [3, "#96ADC5", "27.133,205.489 47.905,169.511 99.302,169.511 125,214.022 104.228,250 78.530,205.489"], [4, "#C4CFD9", "6.361,80.489 47.905,80.489 73.603,125 47.905,169.511 6.361,169.511 32.059,125"]], SPIN_S = [[0, "M132.36 112.25L125.00 99.50L125.00 91.00L134.81 108.00ZM125.00 99.50L117.64 112.25L115.19 108.00L125.00 91.00ZM132.36 112.25L117.64 112.25L115.19 108.00L134.81 108.00Z"], [5, "M139.72 125.00L132.36 112.25L134.81 108.00L144.63 125.00ZM147.08 112.25L132.36 112.25L134.81 108.00L154.44 108.00ZM139.72 125.00L147.08 112.25L154.44 108.00L144.63 125.00Z"], [4, "M147.08 137.75L139.72 125.00L144.63 125.00L154.44 142.00ZM132.36 137.75L147.08 137.75L154.44 142.00L134.81 142.00ZM132.36 137.75L139.72 125.00L144.63 125.00L134.81 142.00Z"], [3, "M117.64 137.75L132.36 137.75L134.81 142.00L115.19 142.00ZM117.64 137.75L125.00 150.50L125.00 159.00L115.19 142.00ZM125.00 150.50L132.36 137.75L134.81 142.00L125.00 159.00Z"], [2, "M102.92 137.75L117.64 137.75L115.19 142.00L95.56 142.00ZM110.28 125.00L102.92 137.75L95.56 142.00L105.37 125.00ZM110.28 125.00L117.64 137.75L115.19 142.00L105.37 125.00Z"], [1, "M117.64 112.25L110.28 125.00L105.37 125.00L115.19 108.00ZM102.92 112.25L110.28 125.00L105.37 125.00L95.56 108.00ZM117.64 112.25L102.92 112.25L95.56 108.00L115.19 108.00Z"]];
+const spinner = (size, label = "טוען") => {
+  const N = "http://www.w3.org/2000/svg", mk = (t, a) => { const e = document.createElementNS(N, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  const svg = mk("svg", { viewBox: "0 0 250 250", "aria-hidden": "true" }), g = mk("g", { transform: "translate(125 125) scale(2) translate(-125 -125)", fill: "#dc2626" });
+  for (const [i, f, pt] of SPIN_T) svg.append(mk("polygon", { class: "t", style: `--i:${i}`, fill: f, points: pt }));
+  for (const [j, d] of SPIN_S) g.append(mk("path", { class: "s", style: `--j:${j}`, d }));
+  svg.append(g);
+  const el = h("span", { class: "ih-spinner", role: "status", "aria-label": label }, svg);
+  if (size) el.style.setProperty("--ih-size", size + "px");
+  return el;
+};
+const loading = (text = "טוען…", small) => h("div", { class: "ld" + (small ? " sm" : "") }, spinner(0, text.replace("…", "") || "טוען"), text && h("span", {}, text));
+const busy = (btn, on) => {
+  btn.querySelector(":scope > .bsy")?.remove();
+  btn.disabled = on;
+  if (on) { btn.setAttribute("aria-busy", "true"); btn.prepend(h("span", { class: "bsy" }, spinner(20))); } else btn.removeAttribute("aria-busy");
+};
 const ini = n => String(n || "?").trim().split(/\s+/).slice(0, 2).map(w => w[0]).join("");
 const toast = t => { const e = h("div", { class: "toast", role: "status" }, t); document.body.append(e); setTimeout(() => e.remove(), 2400); };
 
@@ -469,7 +510,7 @@ if (!FIREBASE_CONFIG.projectId) {
   onAuthStateChanged(auth, u => { user = u; member = null; Promise.resolve(u ? route() : screenLogin("in")).finally(splashReady); });
 
   async function route() {
-    show(h("div", { class: "auth" }, logo(), h("p", { class: "mut" }, "טוען…")));
+    show(h("div", { class: "auth" }, logo(), loading()));
     try {
       const m = await getDoc(doc(db, NS, GROUP, "members", user.uid));
       if (m.exists()) {
@@ -500,9 +541,9 @@ if (!FIREBASE_CONFIG.projectId) {
       const id = emp.value.trim().toLowerCase();
       if (!V.emp(id)) { msg.textContent = "מספר עובד לא תקין."; return; }
       if (!isIn && pw.value.length < 8) { msg.textContent = "הסיסמה חייבת להכיל 8 תווים לפחות."; return; }
-      btn.disabled = true; msg.textContent = "";
+      busy(btn, true); msg.textContent = "";
       try { await (isIn ? signInWithEmailAndPassword : createUserWithEmailAndPassword)(auth, id + MAIL, pw.value); }
-      catch { msg.textContent = isIn ? "מספר עובד או סיסמה שגויים." : "לא ניתן ליצור חשבון. ייתכן שהמספר כבר רשום."; btn.disabled = false; }
+      catch { msg.textContent = isIn ? "מספר עובד או סיסמה שגויים." : "לא ניתן ליצור חשבון. ייתכן שהמספר כבר רשום."; busy(btn, false); }
     } }, h("label", {}, "מספר עובד", emp), h("label", {}, "סיסמה", h("div", { class: "pw" }, pw, eye)), msg, btn);
     authBox(logo(), h("h1", {}, isIn ? "ברוכים הבאים" : "יצירת חשבון"),
       h("p", { class: "sub" }, isIn ? "כניסה למערכת שיבוץ המתנדבים" : "בחר סיסמה של 8 תווים לפחות"),
@@ -526,9 +567,9 @@ if (!FIREBASE_CONFIG.projectId) {
       if (!V.id(d.id)) return void (msg.textContent = "תעודת זהות לא תקינה.");
       if (!d.code || d.code.length > 40) return void (msg.textContent = "הזן קוד הצטרפות.");
       if (!consent.checked) return void (msg.textContent = "יש לאשר הצגת שם וטלפון לחברי הקבוצה.");
-      btn.disabled = true; msg.textContent = "";
+      busy(btn, true); msg.textContent = "";
       try { await setDoc(doc(db, NS + "_requests", user.uid), { ...d, consent: true, ts: serverTimestamp() }); screenPending(); }
-      catch { msg.textContent = "השליחה נכשלה. בדוק את קוד ההצטרפות ונסה שוב."; btn.disabled = false; }
+      catch { msg.textContent = "השליחה נכשלה. בדוק את קוד ההצטרפות ונסה שוב."; busy(btn, false); }
     } },
       fld("שם מלא", null, f.n), fld("טלפון", "יוצג לחברי הקבוצה", f.ph), fld("תעודת זהות", "לאימות זהות בלבד, לא מוצגת לאחרים", f.id),
       fld("קוד הצטרפות", "מקבלים מהמנהל", f.code),
@@ -645,7 +686,7 @@ if (!FIREBASE_CONFIG.projectId) {
   const tabsFor = () => { const t = [TABS[0], TABS[1], TABS[2]]; if (isStaff()) t.push(["staff", "שיבוץ", "edit"]); if (member?.role === "admin") t.push(["admin", "ניהול", "shield"]); t.push(TABS[3]); return t; };
   function shell() {
     const main = h("main", { class: "main" });
-    show(h("header", { class: "bar" }, h("div", { class: "logo" }, ico("cal")), h("b", {}, "שיבוץ מתנדבים"),
+    show(h("header", { class: "bar" }, logo(), h("b", {}, "שיבוץ מתנדבים"),
         h("button", { class: "av", "aria-label": "פרופיל", onclick: () => { tab = "me"; shell(); } }, ini(member?.n))),
       main, h("nav", { class: "tabs" }, tabsFor().map(([k, l, i]) =>
         h("button", { class: "tab" + (k === tab ? " on" : ""), "aria-current": k === tab ? "page" : null, onclick: () => { tab = k; shell(); } }, ico(i), l))));
@@ -654,7 +695,7 @@ if (!FIREBASE_CONFIG.projectId) {
   }
 
   async function tList(main, title, filter, emptyArgs) {
-    const list = h("div", { class: "list" }, h("p", { class: "mut" }, "טוען…"));
+    const list = h("div", { class: "list" }, loading());
     main.append(h("h1", {}, title), list);
     try {
       const n = Date.now(), xs = (await loadTwo()).filter(x => filter(x, n)).sort((a, b) => a.st - b.st);
@@ -705,7 +746,7 @@ if (!FIREBASE_CONFIG.projectId) {
     main.append(h("h1", {}, "המשמרות שלי"), box, h("div", { style: "display:flex;justify-content:space-between;align-items:center;margin-top:12px" }, info,
       h("button", { class: "lnk", onclick: () => canRefresh() ? paint(true) : toast("אפשר לרענן שוב בעוד מספר שניות") }, "רענן")));
     async function paint(force) {
-      box.replaceChildren(h("p", { class: "mut" }, "טוען…"));
+      box.replaceChildren(loading());
       try {
         const m = await loadHist(force); info.textContent = `נכון ל-${tm(histC.t)}`;
         box.replaceChildren(...histNodes(m, async x => { try { await load(x.y, x.m); openDay(x.y, x.m, x.d); } catch { toast("לא ניתן לטעון את היום"); } }));
@@ -714,7 +755,7 @@ if (!FIREBASE_CONFIG.projectId) {
     paint();
   }
   function openHistory(uid, name) {          // staff view of one person: one read
-    const close = () => back.remove(), content = h("div", {}, h("p", { class: "mut" }, "טוען…"));
+    const close = () => back.remove(), content = h("div", {}, loading());
     const body = h("div", { class: "sheet", role: "dialog", "aria-modal": "true" }, h("div", { class: "grab" }),
       h("div", { class: "row" }, h("h2", {}, name), h("button", { class: "x", "aria-label": "סגירה", onclick: close }, ico("x"))),
       h("p", { class: "mut sm" }, "מידע עזר שנרשם בעת הרשמה ושיבוץ. המקור המחייב הוא מסמכי החודשים."), content);
@@ -785,7 +826,7 @@ if (!FIREBASE_CONFIG.projectId) {
   };
   async function tAdmin(main) {
     const ref = (...p) => doc(db, ...p), dirRef = ref(NS, GROUP, "directory", "all");
-    const reqBox = h("div", { class: "list" }, h("p", { class: "mut" }, "טוען…")), memBox = h("div", { class: "list" }), monBox = h("div");
+    const reqBox = h("div", { class: "list" }, loading()), memBox = h("div", { class: "list" }), monBox = h("div");
     const capI = h("input", { type: "number", value: "4", min: "1", max: "30" });
     const codeI = h("input", { autocomplete: "off", placeholder: "קוד חדש (6 עד 40 תווים)" });
     let reqs = [], dir = {}, months = {}, lockH = 24;
@@ -902,7 +943,7 @@ if (!FIREBASE_CONFIG.projectId) {
       h("div", { class: "nav" }, h("button", { "aria-label": "חודש קודם", onclick: step(-1) }, ico("cr")), title, h("button", { "aria-label": "חודש הבא", onclick: step(1) }, ico("cl"))), list);
     async function paint(force) {
       const { y, m } = sc; title.textContent = new Date(y, m, 1).toLocaleDateString("he-IL", { month: "long", year: "numeric" });
-      list.replaceChildren(h("p", { class: "mut" }, "טוען…"));
+      list.replaceChildren(loading());
       let e; try { e = await load(y, m, force); } catch { list.replaceChildren(empty("alert", "לא ניתן לטעון", "בדוק חיבור והרשאות.")); return; }
       const by = {}; for (const x of flat(e, y, m)) (by[x.d] ||= []).push(x);
       const days = Object.keys(by).map(Number).sort((a, b) => a - b).filter(d => !by[d].every(x => past(x.s)));
@@ -1007,15 +1048,15 @@ if (!FIREBASE_CONFIG.projectId) {
         h("div", { class: "wn" }, h("b", {}, p.n), h("small", {}, (HL[p.h] || "") + (p.p ? ` (${p.p.from}–${p.p.to})` : "") + (p.sw ? " · להחלפה" : ""))),
         p.ph && h("a", { class: "call", href: "tel:" + String(p.ph).replace(/\D/g, ""), "aria-label": "חיוג" }, ico("phone"))));
       const msg = h("p", { class: "msg", role: "alert" });
-      const go = async hf => {
-        msg.textContent = ""; acts.querySelectorAll("button").forEach(b => b.disabled = true);
+      const go = async (hf, btn) => {
+        msg.textContent = ""; acts.querySelectorAll("button").forEach(b => b.disabled = true); btn && busy(btn, true);
         try {
           await mutate(id, k, hf); close(); onDone();
           openSheet(id, y, m, d, [1, 2, 3].map(j => mem.get(id)?.v?.shifts?.[`d${d}_s${j}`]), onDone);
           toast(hf ? "נרשמת למשמרת" : "ההרשמה בוטלה");
-        } catch (e) { msg.textContent = ERR[e.message] || "הפעולה נכשלה. רענן ונסה שוב."; acts.querySelectorAll("button").forEach(b => b.disabled = off); }
+        } catch (e) { msg.textContent = ERR[e.message] || "הפעולה נכשלה. רענן ונסה שוב."; btn && busy(btn, false); acts.querySelectorAll("button").forEach(b => b.disabled = off); }
       };
-      const bt = (label, hf, fill) => h("button", { class: "b2" + (fill ? " fill" : ""), disabled: off, onclick: () => go(hf) }, label);
+      const bt = (label, hf, fill) => h("button", { class: "b2" + (fill ? " fill" : ""), disabled: off, onclick: e => go(hf, e.currentTarget) }, label);
       const acts = blocked
         ? h("div", { class: "lock" }, ico("lock"), h("span", {}, cfg.closed ? "ההרשמה סגורה כרגע."
             : mine ? `נרשמת: ${HL[mine.h]}. אי אפשר לבטל פחות מ-${lockH} שעות לפני המשמרת, לשינוי פנה למדריך.` : "המשמרת כבר התחילה."))
