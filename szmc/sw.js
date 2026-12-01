@@ -1,4 +1,4 @@
-const V = "szmc-shell-v3";
+const V = "szmc-shell-v3.1";
 const CORE = ["./", "./index.html", "./manifest.json"];
 const ICONS = ["./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png"];
 // CORE must succeed (install fails otherwise); icons are best-effort so a missing icon never breaks install.
