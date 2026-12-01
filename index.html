@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מעביר לאפליקציה...</title>
+  <meta http-equiv="refresh" content="2;url=./app/index.html" />
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      background: #111;
+      color: #fff;
+      text-align: center;
+      padding: 24px;
+    }
+    a {
+      color: #60a5fa;
+    }
+  </style>
+</head>
+<body>
+  <p>
+    מעביר אל האפליקציה...<br />
+    אם אינך מועבר אוטומטית, <a href="./app/index.html">לחץ כאן</a>.
+  </p>
+
+  <script>
+    (function () {
+      const target = './app/index.html';
+      const migrationKey = 'migrated_to_app_v1';
+      let redirected = false;
+
+      function redirectNow() {
+        if (redirected) return;
+        redirected = true;
+        window.location.replace(target);
+      }
+
+      function readMigrationFlag() {
+        try {
+          return window.localStorage.getItem(migrationKey) === '1';
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function writeMigrationFlag() {
+        try {
+          window.localStorage.setItem(migrationKey, '1');
+        } catch (_) {
+          // מתעלם אם localStorage חסום
+        }
+      }
+
+      async function cleanupLegacyRootWorker() {
+        if (
+          !('serviceWorker' in navigator) ||
+          typeof navigator.serviceWorker.getRegistrations !== 'function'
+        ) {
+          return;
+        }
+
+        const registrations = await navigator.serviceWorker.getRegistrations();
+        const rootRegistrations = registrations.filter((reg) => {
+          if (!reg || !reg.scope) return false;
+          const scopeUrl = new URL(reg.scope, window.location.origin);
+          return (
+            scopeUrl.origin === window.location.origin &&
+            (scopeUrl.pathname === '/' || scopeUrl.pathname === '')
+          );
+        });
+
+        if (rootRegistrations.length > 0) {
+          await Promise.all(
+            rootRegistrations.map((reg) => reg.unregister().catch(() => false))
+          );
+        }
+      }
+
+      async function run() {
+        const timeoutPromise = new Promise((resolve) => setTimeout(resolve, 1200));
+
+        try {
+          if (!readMigrationFlag()) {
+            await Promise.race([cleanupLegacyRootWorker(), timeoutPromise]);
+            writeMigrationFlag();
+          }
+        } catch (_) {
+          // ממשיך להפניה בכל מצב
+        } finally {
+          redirectNow();
+        }
+      }
+
+      run();
+    })();
+  </script>
+</body>
+</html>
