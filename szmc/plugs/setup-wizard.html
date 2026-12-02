@@ -65,6 +65,7 @@ button:active{transform:scale(.98)}
 @keyframes drawin{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes fall{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),620px) rotate(var(--rt))}}
 .fresh>*:not(.confetti){animation:rise .4s both}
+.fresh>.hero{animation:rise .4s both,bob 2.6s ease-in-out .4s infinite}
 .fresh>*:nth-child(2){animation-delay:.05s}.fresh>*:nth-child(3){animation-delay:.1s}
 .dot.pop{animation:pop .5s}
 .pulse{animation:ring 1.8s ease-out infinite}
@@ -154,7 +155,7 @@ var iosV = +((ua.match(/Version\/(\d+)/)||[])[1]||0);               // ב-Safari
 var iosOS = ua.match(/OS (\d+)_(\d+)/);
 var iosOld = isIOS && !!iosOS && (+iosOS[1]<16 || (+iosOS[1]===16 && +iosOS[2]<4));   // התראות דורשות 16.4+
 var isIPad = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-var NEWLY = {}, FRESH = false, prevSt = null, lastStep = -1;
+var lastHTML = null, NEWLY = {}, FRESH = false, prevSt = null, lastStep = -1;
 (function(){            /* keyframes להדגמות עם 2, 3 או 4 סצנות */
   var css="";
   [2,3,4].forEach(function(n){var p=100/n,e=(p-4).toFixed(1),q=p.toFixed(1);
@@ -236,31 +237,31 @@ function goNext(){
 }
 /* מצב רגוע: בלי אנימציות. מופעל בחיסכון בחשמל (סוללה נמוכה ללא טעינה) או במכשיר איטי */
 function calm(){document.documentElement.classList.add("calm")}
+function calmOff(){document.documentElement.classList.remove("calm")}
 function batteryGuard(){
   try{
     if(!navigator.getBattery) return;
     navigator.getBattery().then(function(b){
-      function ck(){ if(!b.charging && b.level<=0.2) calm(); }
+      function ck(){ if(!b.charging && b.level<=0.2) calm(); else if(!slowDevice) calmOff(); }
       ck(); b.addEventListener("levelchange",ck); b.addEventListener("chargingchange",ck);
     }).catch(function(){});
   }catch(e){}
 }
-var fpsDone=false;
+var slowDevice=false;
+/* בדיקת חלקות: מדלגים על פריימי הטעינה, מתעלמים מהפסקות (טאב ברקע), ומשתמשים בחציון */
 function fpsGuard(){
-  if(fpsDone) return;
-  if(document.hidden){
-    document.addEventListener("visibilitychange",function h(){if(!document.hidden){document.removeEventListener("visibilitychange",h);fpsGuard()}});
-    return;
-  }
-  fpsDone=true;
-  var n=0,last=0,sum=0;
+  var skip=12,need=40,d=[],last=0,tries=0;
+  function start(){last=0;d=[];skip=12;requestAnimationFrame(f)}
   function f(t){
-    if(document.hidden) return;
-    if(last){sum+=t-last;n++}
+    if(document.hidden){document.addEventListener("visibilitychange",function h(){if(!document.hidden){document.removeEventListener("visibilitychange",h);start()}});return}
+    if(last){var dt=t-last; if(dt>400){last=t;requestAnimationFrame(f);return}  // הפסקה, לא נספרת
+      if(skip>0) skip--; else d.push(dt)}
     last=t;
-    if(n<30) requestAnimationFrame(f); else if(sum/n>50) calm();   // פחות מ-20 פריימים בשנייה
+    if(d.length<need){requestAnimationFrame(f);return}
+    d.sort(function(a,b){return a-b});
+    if(d[d.length>>1]>50){ if(++tries>=2){slowDevice=true;calm();return} d=[];skip=12;last=0;setTimeout(function(){requestAnimationFrame(f)},500); }
   }
-  requestAnimationFrame(f);
+  if(document.readyState==="complete") setTimeout(start,400); else addEventListener("load",function(){setTimeout(start,400)});
 }
 function copyLink(btn){
   var u=location.href.split("#")[0];
@@ -318,7 +319,11 @@ function confetti(){
 }
 var HINT=["בואו נתחיל, זה קצר","עוד רגע ואתם בפנים","שלב אחרון, כמעט שם","סיימתם"];
 function renderStepper(){
-  var h="";
+  var host=document.getElementById("steps"), lis=host.children;
+  if(lis.length!==STEPS.length){
+    host.innerHTML=STEPS.map(function(s){return '<li><span class="dot"></span>'+s.label+'</li>'}).join("");
+    lis=host.children;
+  }
   STEPS.forEach(function(s,i){
     var st=status(s.id), cls="", sym=i+1;
     if(s.id==="welcome") st = S.step>0 ? "done" : null;
@@ -326,9 +331,12 @@ function renderStepper(){
     if(st==="done"){cls="done";sym="✓"}
     else if(st==="skip"){cls="skip";sym="!"}
     if(i===S.step) cls+=" cur";
-    h+='<li class="'+cls+'"'+(i===S.step?' aria-current="step"':'')+'><span class="dot'+(NEWLY[s.id]?' pop':'')+'">'+sym+'</span>'+s.label+'</li>';
+    var li=lis[i], dot=li.firstChild;
+    li.className=cls.trim();
+    if(i===S.step) li.setAttribute("aria-current","step"); else li.removeAttribute("aria-current");
+    if(dot.textContent!==String(sym)) dot.textContent=sym;
+    if(NEWLY[s.id]){dot.classList.remove("pop");void dot.offsetWidth;dot.classList.add("pop")}
   });
-  document.getElementById("steps").innerHTML=h;
   document.getElementById("fill").style.width=(S.step/(STEPS.length-1)*100)+"%";
   document.getElementById("count").textContent="שלב "+(S.step+1)+" מתוך "+STEPS.length+": "+HINT[S.step];
 }
@@ -408,8 +416,12 @@ function render(){
   prevSt=cur; lastStep=S.step;
   renderStepper();
   var pn=document.getElementById("panel");
+  var html=V[STEPS[S.step].id](), conf="";
+  if(html.indexOf('<div class="confetti"')===0){var ci=html.indexOf("</div>")+6;conf=html.slice(0,ci);html=html.slice(ci)}
+  if(!FRESH && html===lastHTML) return;   // אין שינוי: לא מאפסים אנימציות
+  lastHTML=html;
   pn.className="panel"+(FRESH?" fresh":"");
-  pn.innerHTML=V[STEPS[S.step].id]();
+  pn.innerHTML=conf+html;
 }
 
 document.getElementById("panel").addEventListener("click",function(e){
