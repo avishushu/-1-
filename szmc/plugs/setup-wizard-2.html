@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#18669B">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<title>הגדרה ראשונית · שיבוץ מתנדבים</title>
+<style>
+:root{--bg:#eef3f8;--sf:#fff;--tx:#0a1b2e;--mut:#56687c;--ln:#d9e3ee;--br:#18669B;--tint:#e1edf7;--on:#fff;--ok:#14804a;--okb:#dff3e8;--am:#a85a00;--amb:#fdf0d6;--er:#b3261e;--erb:#fde4e2}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1621;--sf:#16212e;--tx:#e8eef5;--mut:#9aabbd;--ln:#2a3a4b;--br:#5aa8dc;--tint:#1b2d40;--on:#06131f;--ok:#5fd394;--okb:#143324;--am:#f0b35a;--amb:#3a2a10;--er:#ff9c93;--erb:#3d1b19}}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:20px 16px 16px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:16px;font-size:inherit}
+.blogo{width:48px;height:48px;flex:none;border-radius:13px;line-height:0;box-shadow:0 4px 12px -4px rgba(5,15,28,.5)}
+.blogo svg{width:100%;height:100%;display:block}
+.brand b{display:block;font-size:18px;line-height:1.2;color:var(--tx)}
+.brand small{display:block;font-size:13px;font-weight:500;color:var(--mut)}
+/* stepper */
+.steps{list-style:none;padding:0;display:flex;position:relative;margin-bottom:6px}
+.steps li{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;font-size:12px;color:var(--mut);text-align:center}
+.steps li::before{content:"";position:absolute;top:15px;inset-inline-start:50%;width:100%;height:3px;background:var(--ln);z-index:0}
+.steps li:last-child::before{display:none}
+.steps li.done::before{background:var(--ok)}
+.dot{width:32px;height:32px;border-radius:50%;background:var(--sf);border:2px solid var(--ln);display:grid;place-items:center;font-weight:700;font-size:14px;z-index:1;position:relative;transition:background .25s,border-color .25s}
+.steps li.cur{color:var(--tx);font-weight:600}
+.steps li.cur .dot{border-color:var(--br);color:var(--br);box-shadow:0 0 0 4px var(--tint)}
+.steps li.done .dot{background:var(--ok);border-color:var(--ok);color:var(--on)}
+.steps li.skip .dot{background:var(--amb);border-color:var(--am);color:var(--am)}
+.bar{height:6px;background:var(--ln);border-radius:3px;overflow:hidden;margin:14px 0 4px}
+.bar i{display:block;height:100%;background:var(--br);border-radius:3px;transition:width .35s}
+.count{font-size:13px;color:var(--mut);margin-bottom:18px}
+/* panel */
+.panel{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:22px 20px;flex:1;display:flex;flex-direction:column;gap:14px}
+.panel h2{font-size:22px;line-height:1.25}
+.panel p{color:var(--mut)}
+.how{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:s}
+.how li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:12px;padding:12px}
+.how li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--br);color:var(--on);display:grid;place-items:center;font-size:13px;font-weight:700}
+.how svg{vertical-align:-5px;margin-inline:2px}
+.note{border-radius:12px;padding:12px 14px;font-size:14px}
+.note.ok{background:var(--okb);color:var(--ok)}.note.warn{background:var(--amb);color:var(--am)}.note.err{background:var(--erb);color:var(--er)}.note.info{background:var(--tint);color:var(--tx)}
+.chk{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.chk li{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;background:var(--bg)}
+.chk b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;flex:none}
+.chk .y b{background:var(--ok);color:var(--on)}.chk .n b{background:var(--amb);color:var(--am)}
+.spacer{flex:1}
+.actions{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+button{font:inherit;font-weight:600;border:0;border-radius:12px;padding:14px;cursor:pointer;min-height:48px}
+.pri{background:var(--br);color:var(--on)}
+.sec{background:transparent;color:var(--br);border:1.5px solid var(--ln)}
+.lnk{background:none;color:var(--mut);font-weight:500;min-height:40px}
+button:focus-visible{outline:3px solid var(--br);outline-offset:2px}
+button:active{transform:scale(.98)}
+
+.panel{position:relative;overflow:hidden}
+@keyframes pop{0%{transform:scale(.5)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(24,102,155,.45)}100%{box-shadow:0 0 0 14px rgba(24,102,155,0)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes drawin{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes fall{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),620px) rotate(var(--rt))}}
+.fresh>*:not(.confetti){animation:rise .4s both}
+.fresh>*:nth-child(2){animation-delay:.05s}.fresh>*:nth-child(3){animation-delay:.1s}
+.dot.pop{animation:pop .5s}
+.pulse{animation:ring 1.8s ease-out infinite}
+.fresh .note.ok::before{animation:pop .5s .2s both}
+.note.ok{display:flex;align-items:center;gap:10px}
+.note.ok::before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:var(--ok);color:var(--on);display:grid;place-items:center;font-weight:700}
+.hero{width:96px;height:96px;border-radius:26px;align-self:center;line-height:0;animation:bob 2.6s ease-in-out infinite;box-shadow:0 14px 28px -12px rgba(5,15,28,.6)}
+.hero svg{width:100%;height:100%;display:block}
+.big{width:84px;height:84px;align-self:center;flex:none}
+.ck{stroke-dasharray:1;stroke-dashoffset:0}.fresh .ck{animation:drawin .5s .25s both}
+.est{margin-inline-start:auto;font-size:13px;color:var(--mut)}
+.center{text-align:center}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-14px;width:8px;height:14px;border-radius:2px;opacity:0;animation:fall 1.8s ease-in forwards}
+/* הדגמה מונפשת */
+.demo{position:relative;height:158px;border-radius:14px;background:var(--tint);overflow:hidden;flex:none}
+.scn{position:absolute;inset:0;opacity:0;animation-iteration-count:infinite;animation-fill-mode:backwards;animation-timing-function:ease}
+.pg{position:absolute;inset:14px 18px auto;display:flex;flex-direction:column;gap:8px}
+.pg i{display:block;height:8px;border-radius:4px;background:var(--ln)}.pg i:nth-child(2){width:70%}.pg i:nth-child(3){width:45%}
+.tb{position:absolute;inset-inline:14px;bottom:12px;height:44px;border-radius:22px;background:var(--sf);box-shadow:0 2px 10px rgba(0,0,0,.14);display:flex;align-items:center;padding:0 12px;direction:ltr}
+.tb.top{bottom:auto;top:12px}
+.tb .u{flex:1;height:22px;border-radius:11px;background:var(--bg);margin:0 12px}
+.tb .g{width:18px;height:18px;border-radius:5px;background:var(--ln)}
+.tg{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--br);background:var(--tint);animation:ring 1.4s ease-out infinite}
+.sheet{position:absolute;inset-inline:18px;bottom:0;top:16px;background:var(--sf);border-radius:16px 16px 0 0;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 -2px 12px rgba(0,0,0,.14)}
+.row{height:30px;border-radius:9px;background:var(--bg);display:flex;align-items:center;padding:0 12px;font-size:14px;color:var(--mut)}
+.row.hi{background:var(--tint);color:var(--br);font-weight:700;animation:ring 1.4s ease-out infinite}
+.addbar{display:flex;justify-content:space-between;align-items:center}
+.addbar b{font-size:13px;color:var(--mut);font-weight:500}
+.addbar em{font-style:normal;background:var(--br);color:var(--on);font-weight:700;font-size:13px;padding:5px 14px;border-radius:14px;animation:ring 1.4s ease-out infinite}
+.how li.hl{animation-iteration-count:infinite;animation-fill-mode:backwards;animation-timing-function:ease}
+.ben{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.ben li{display:flex;gap:10px;align-items:center}
+.ben li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--okb);color:var(--ok);display:grid;place-items:center;font-size:12px;font-weight:700}
+.calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
+.calm .scn:first-child{opacity:1!important}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .scn:first-child{opacity:1!important}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="brand"><span class="blogo" id="brandLogo"></span><span><b>שיבוץ מתנדבים</b><small>הגדרה ראשונית</small></span></h1>
+  <ol class="steps" id="steps" aria-label="התקדמות ההגדרה"></ol>
+  <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+  <div class="count" id="count" aria-live="polite"></div>
+  <section class="panel" id="panel"></section>
+</main>
+
+<script>
+/* ===== הגדרות ===== */
+var APP_URL = "../index.html";          // לאן נכנסים בסיום
+var STORE_KEY = "vsw_setup_v1";        // מצב האשף ב-localStorage
+var STEPS = [
+  {id:"welcome", label:"התחלה"},
+  {id:"install", label:"התקנה"},
+  {id:"notif",   label:"התראות"},
+  {id:"done",    label:"סיום"}
+];
+
+/* ===== מצב ===== */
+var S = load();
+function load(){
+  var o={step:0,res:{}};
+  try{
+    var j=JSON.parse(localStorage.getItem(STORE_KEY)||"{}");
+    if(j&&typeof j==="object"){
+      if(Number.isInteger(j.step)&&j.step>=0&&j.step<STEPS.length) o.step=j.step;
+      if(j.res&&typeof j.res==="object") o.res=j.res;
+    }
+  }catch(e){}
+  return o;
+}
+function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(S))}catch(e){}}
+
+/* ===== זיהוי מכשיר ===== */
+var ua = navigator.userAgent;
+var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+var isSafari = isIOS && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+function isInstalled(){return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true}
+var IN_APP = /FBAN|FBAV|Instagram|WhatsApp|Line\/|Messenger|; wv\)|TikTok|Snapchat/i.test(ua);
+var deferredPrompt = window.__bip || null;   // אם index.html תפס את האירוע מוקדם
+var instMsg = null, notifMsg = null, busy = false, flash = null, relInstalled = false;
+var iosV = +((ua.match(/Version\/(\d+)/)||[])[1]||0);               // ב-Safari באייפון: 26 = iOS 26
+var iosOS = ua.match(/OS (\d+)_(\d+)/);
+var iosOld = isIOS && !!iosOS && (+iosOS[1]<16 || (+iosOS[1]===16 && +iosOS[2]<4));   // התראות דורשות 16.4+
+var isIPad = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+var NEWLY = {}, FRESH = false, prevSt = null, lastStep = -1;
+(function(){            /* keyframes להדגמות עם 2, 3 או 4 סצנות */
+  var css="";
+  [2,3,4].forEach(function(n){var p=100/n,e=(p-4).toFixed(1),q=p.toFixed(1);
+    css+="@keyframes scn"+n+"{0%{opacity:0}3%,"+e+"%{opacity:1}"+q+"%,100%{opacity:0}}";
+    css+="@keyframes hl"+n+"{0%{background:var(--bg);box-shadow:none}3%,"+e+"%{background:var(--tint);box-shadow:inset 0 0 0 2px var(--br)}"+q+"%,100%{background:var(--bg);box-shadow:none}}";
+  });
+  var st=document.createElement("style"); st.textContent=css; document.head.appendChild(st);
+})();
+addEventListener("beforeinstallprompt", function(e){e.preventDefault();deferredPrompt=e;window.__bip=e;render()});
+addEventListener("appinstalled", function(){onInstalled("event")});
+if("serviceWorker" in navigator && isSecureContext){navigator.serviceWorker.register("../sw.js").catch(function(){})}
+
+function notifSupported(){return "Notification" in window}
+function notifPerm(){return notifSupported() ? Notification.permission : "unsupported"}
+
+/* סטטוס אמיתי של כל שלב (עדיף על מה שנשמר) */
+function status(id){
+  if(id==="install" && (isInstalled()||relInstalled)) return "done";
+  if(id==="notif" && notifPerm()==="granted") return "done";
+  return S.res[id] || null;   // "done" | "skip" | null
+}
+
+/* ===== ניווט ===== */
+function go(n,fl){instMsg=null;notifMsg=null;flash=fl||null;S.step=Math.max(0,Math.min(STEPS.length-1,n));save();render();scrollTo(0,0)}
+function mark(id,v){S.res[id]=v;save()}
+
+/* ===== פעולות ===== */
+function doInstall(){
+  if(!deferredPrompt||busy) return;
+  var ev=deferredPrompt; busy=true; instMsg=null; var acc=false;
+  try{
+    ev.prompt();   // חייב לרוץ מתוך לחיצת משתמש, לכן לא אפשר להקפיץ אוטומטית
+    Promise.resolve(ev.userChoice).then(function(c){
+      deferredPrompt=null; window.__bip=null;   // אי אפשר להשתמש באירוע פעמיים
+      if(c&&c.outcome==="accepted") acc=true; else instMsg="dismissed";
+    }).catch(function(){deferredPrompt=null;window.__bip=null;instMsg="error"})
+      .then(function(){busy=false; if(acc) onInstalled("choice"); else render()});
+  }catch(err){
+    deferredPrompt=null; window.__bip=null; busy=false; instMsg="error"; render();
+  }
+}
+function askNotif(){
+  if(busy||!notifSupported()) return;
+  busy=true; notifMsg=null;
+  var settled=false;
+  function done(p){
+    if(settled) return; settled=true; busy=false;
+    if(p==="granted"){
+      mark("notif","done");
+      try{if(typeof window.onNotificationsGranted==="function") window.onNotificationsGranted()}catch(e){}
+    } else if(p==="default"){ notifMsg="dismissed" }   // החלון נסגר בלי בחירה
+    render();
+  }
+  try{
+    var r=Notification.requestPermission(done);          // דפדפנים ישנים: callback
+    if(r&&typeof r.then==="function") r.then(done,function(){notifMsg="error";busy=false;settled=true;render()});
+  }catch(err){busy=false;notifMsg="error";render()}
+}
+/* ההתקנה זוהתה (אירוע appinstalled, אישור בחלון ההתקנה, מצב תצוגה או getInstalledRelatedApps) */
+function onInstalled(src){
+  deferredPrompt=null; window.__bip=null; busy=false;
+  mark("install","done");
+  if(S.step===1) go(2, src==="related" ? "related" : "installed");   // עוברים מיד להתראות
+  else render();
+}
+function checkInstalled(){
+  try{
+    if(navigator.getInstalledRelatedApps && !relInstalled){
+      navigator.getInstalledRelatedApps().then(function(a){
+        if(a && a.length && !relInstalled){relInstalled=true; onInstalled("related")}
+      }).catch(function(){});
+    }
+  }catch(e){}
+}
+function goNext(){
+  var n=S.step+1;
+  if(STEPS[n] && STEPS[n].id==="install" && status("install")==="done"){ n++; go(n, relInstalled&&!isInstalled()?"related":"installed"); }
+  else go(n);
+}
+/* מצב רגוע: בלי אנימציות. מופעל בחיסכון בחשמל (סוללה נמוכה ללא טעינה) או במכשיר איטי */
+function calm(){document.documentElement.classList.add("calm")}
+function batteryGuard(){
+  try{
+    if(!navigator.getBattery) return;
+    navigator.getBattery().then(function(b){
+      function ck(){ if(!b.charging && b.level<=0.2) calm(); }
+      ck(); b.addEventListener("levelchange",ck); b.addEventListener("chargingchange",ck);
+    }).catch(function(){});
+  }catch(e){}
+}
+var fpsDone=false;
+function fpsGuard(){
+  if(fpsDone) return;
+  if(document.hidden){
+    document.addEventListener("visibilitychange",function h(){if(!document.hidden){document.removeEventListener("visibilitychange",h);fpsGuard()}});
+    return;
+  }
+  fpsDone=true;
+  var n=0,last=0,sum=0;
+  function f(t){
+    if(document.hidden) return;
+    if(last){sum+=t-last;n++}
+    last=t;
+    if(n<30) requestAnimationFrame(f); else if(sum/n>50) calm();   // פחות מ-20 פריימים בשנייה
+  }
+  requestAnimationFrame(f);
+}
+function copyLink(btn){
+  var u=location.href.split("#")[0];
+  function ok(){btn.textContent="הועתק ✓";setTimeout(function(){btn.textContent="העתקת קישור"},2200)}
+  function fallback(){
+    try{var t=document.createElement("textarea");t.value=u;t.style.cssText="position:fixed;opacity:0";document.body.appendChild(t);t.select();document.execCommand("copy");document.body.removeChild(t);ok()}
+    catch(e){btn.textContent="לא הצלחנו להעתיק"}
+  }
+  try{ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,fallback);return} }catch(e){}
+  fallback();
+}
+function finish(){
+  try{localStorage.setItem("vsw_setup_done","1")}catch(e){}
+  try{sessionStorage.setItem("vsw_setup_done","1")}catch(e){}
+  location.href = APP_URL;
+}
+
+/* ===== תצוגה ===== */
+var ICON_SHARE='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="שיתוף"><path d="M12 3v12M8 7l4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+var ICON_MORE='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-label="עוד"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
+var ICON_MENU='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-label="תפריט"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';
+
+function scene(s){
+  if(s.t==="bar") return '<div class="pg"><i></i><i></i><i></i></div><div class="tb'+(s.top?' top':'')+'"><span class="g"></span><span class="u"></span><span class="tg">'+s.ic+'</span></div>';
+  if(s.t==="menu") return '<div class="sheet"><div class="row">&nbsp;</div><div class="row hi">'+s.l+'</div><div class="row">&nbsp;</div></div>';
+  return '<div class="sheet"><div class="addbar"><b>ביטול</b><em>הוסף</em></div><div class="row">&nbsp;</div></div>';
+}
+function demo(sc){
+  var n=sc.length;
+  return '<div class="demo" aria-hidden="true">'+sc.map(function(s,i){
+    return '<div class="scn" style="animation-name:scn'+n+';animation-duration:'+(n*3)+'s;animation-delay:'+(i*3)+'s">'+scene(s)+'</div>';
+  }).join("")+'</div>';
+}
+function how(items,n){
+  return '<ol class="how">'+items.map(function(t,i){
+    return '<li'+(i<n?' class="hl" style="animation-name:hl'+n+';animation-duration:'+(n*3)+'s;animation-delay:'+(i*3)+'s"':'')+'><span>'+t+'</span></li>';
+  }).join("")+'</ol>';
+}
+function iosBlock(){
+  var where=isIPad?'בראש המסך':'בתחתית המסך', sc, it;
+  var last='סגרו את הדפדפן ופתחו את האפליקציה מהאייקון החדש.';
+  if(iosV>=26){
+    sc=[{t:"bar",ic:ICON_MORE,top:isIPad},{t:"menu",l:"שיתוף"},{t:"menu",l:"הוסף למסך הבית"},{t:"add"}];
+    it=['לחצו על '+ICON_MORE+' (שלוש נקודות) '+where+'.','בחרו <b>״שיתוף״</b>.','גללו ובחרו <b>״הוסף למסך הבית״</b>.','לחצו <b>״הוסף״</b>. אם מופיע מתג ״Open as Web App״, להשאיר אותו דלוק.',last];
+  } else {
+    sc=[{t:"bar",ic:ICON_SHARE,top:isIPad},{t:"menu",l:"הוסף למסך הבית"},{t:"add"}];
+    it=['לחצו על כפתור השיתוף '+ICON_SHARE+' '+where+'. אם אין כפתור כזה, לחצו על '+ICON_MORE+' ואז על <b>״שיתוף״</b>.','גללו ובחרו <b>״הוסף למסך הבית״</b>.','לחצו <b>״הוסף״</b>.',last];
+  }
+  return demo(sc)+how(it,sc.length);
+}
+function confetti(){
+  var c=["#18669B","#14804a","#f0b35a","#e5484d","#7b61ff"], h='<div class="confetti" aria-hidden="true">';
+  for(var i=0;i<22;i++) h+='<i style="left:'+(Math.random()*100|0)+'%;background:'+c[i%5]+';--dx:'+(Math.random()*120-60|0)+'px;--rt:'+(Math.random()*720-360|0)+'deg;animation-delay:'+(Math.random()*.35).toFixed(2)+'s"></i>';
+  return h+'</div>';
+}
+var HINT=["בואו נתחיל, זה קצר","עוד רגע ואתם בפנים","שלב אחרון, כמעט שם","סיימתם"];
+function renderStepper(){
+  var h="";
+  STEPS.forEach(function(s,i){
+    var st=status(s.id), cls="", sym=i+1;
+    if(s.id==="welcome") st = S.step>0 ? "done" : null;
+    if(s.id==="done") st = null;
+    if(st==="done"){cls="done";sym="✓"}
+    else if(st==="skip"){cls="skip";sym="!"}
+    if(i===S.step) cls+=" cur";
+    h+='<li class="'+cls+'"'+(i===S.step?' aria-current="step"':'')+'><span class="dot'+(NEWLY[s.id]?' pop':'')+'">'+sym+'</span>'+s.label+'</li>';
+  });
+  document.getElementById("steps").innerHTML=h;
+  document.getElementById("fill").style.width=(S.step/(STEPS.length-1)*100)+"%";
+  document.getElementById("count").textContent="שלב "+(S.step+1)+" מתוך "+STEPS.length+": "+HINT[S.step];
+}
+
+function logo(id){return "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 320\" role=\"img\" aria-label=\"שיבוץ מתנדבים\"><defs><radialGradient id=\""+id+"\" cx=\"50%\" cy=\"50%\" r=\"70%\"><stop offset=\"0\" stop-color=\"#0d2441\"/><stop offset=\"1\" stop-color=\"#050f1c\"/></radialGradient></defs><rect width=\"320\" height=\"320\" rx=\"70\" fill=\"url(#"+id+")\"/><g transform=\"translate(35 35) scale(0.96)\"><polygon fill=\"#D2DBE5\" points=\"104.228,0.0 125.0,35.978 99.302,80.489 47.905,80.489 27.133,44.511 78.53,44.511\"/><polygon fill=\"#054775\" points=\"222.867,44.511 202.095,80.489 150.698,80.489 125.0,35.978 145.772,0.0 171.47,44.511\"/><polygon fill=\"#18669B\" points=\"243.639,169.511 202.095,169.511 176.397,125.0 202.095,80.489 243.639,80.489 217.941,125.0\"/><polygon fill=\"#5E89B1\" points=\"145.772,250.0 125.0,214.022 150.698,169.511 202.095,169.511 222.867,205.489 171.47,205.489\"/><polygon fill=\"#96ADC5\" points=\"27.133,205.489 47.905,169.511 99.302,169.511 125.0,214.022 104.228,250.0 78.53,205.489\"/><polygon fill=\"#C4CFD9\" points=\"6.361,80.489 47.905,80.489 73.603,125.0 47.905,169.511 6.361,169.511 32.059,125.0\"/><g transform=\"translate(125 125) scale(2) translate(-125 -125)\" fill=\"#dc2626\"><path fill-rule=\"evenodd\" d=\"M125 91L154.445 142H95.555ZM125 99.5L102.919 137.75H147.081Z\"/><path fill-rule=\"evenodd\" d=\"M125 159L95.555 108H154.445ZM125 150.5L147.081 112.25H102.919Z\"/></g></g></svg>"}
+var V = {
+  welcome:function(){return '<div class="hero">'+logo("lgW")+'</div>'+
+    '<h2 class="center">חצי דקה ואתם מסודרים</h2><p class="center">רק אפליקציה מותקנת נותנת חוויה מלאה:</p><ul class="ben"><li>נפתחת במסך מלא, בלי סרגל דפדפן</li><li>אייקון משלה במסך הבית</li><li>עדכוני שיבוץ והתראות ישר לנייד</li></ul>'+
+    '<ul class="chk"><li><b style="background:var(--tint);color:var(--br)">1</b>התקנת האפליקציה<span class="est">כ-20 שניות</span></li><li><b style="background:var(--tint);color:var(--br)">2</b>אישור התראות<span class="est">כ-10 שניות</span></li></ul>'+
+    '<div class="spacer"></div><div class="actions"><button class="pri pulse" data-a="next">התחלה</button><p class="center" style="font-size:13px">אפשר לדלג על כל שלב ולחזור אליו בהמשך.</p></div>'},
+
+  install:function(){
+    var st=status("install"), body;
+    var msg = instMsg==="accepted"||instMsg==="installed"
+      ? '<div class="note ok">ההתקנה הושלמה. יש לפתוח את האפליקציה מהאייקון החדש במסך הבית, ושם להמשיך להתראות.</div>'
+      : instMsg==="dismissed" ? '<div class="note warn">ההתקנה בוטלה. אפשר להתקין ידנית מתפריט הדפדפן, או לדלג ולחזור לזה בהמשך.</div>'
+      : instMsg==="error" ? '<div class="note err">לא הצלחנו לפתוח את חלון ההתקנה. אפשר להתקין ידנית מתפריט הדפדפן.</div>' : '';
+    var env = !isSecureContext ? '<div class="note err">הדף נפתח בחיבור לא מאובטח (http), ולכן התקנה והתראות לא יעבדו. יש להיכנס דרך כתובת https.</div>'
+      : IN_APP ? '<div class="note warn">נראה שהדף פתוח בתוך אפליקציה אחרת (וואטסאפ, פייסבוק ועוד). יש לפתוח אותו בדפדפן הרגיל '+(isIOS?'(Safari)':'(Chrome)')+' כדי להתקין.</div><button class="sec" data-a="copy">העתקת קישור</button>' : '';
+    if(st==="done"){
+      body=(msg||'<div class="note ok">האפליקציה מותקנת ופועלת ממסך הבית.</div>');
+    } else if(isIOS){
+      body=(isSafari?'':'<div class="note warn">הכי בטוח להתקין מ-Safari. אפשר להעתיק את הקישור ולהדביק אותו שם.</div><button class="sec" data-a="copy">העתקת קישור</button>')+iosBlock();
+    } else if(deferredPrompt){
+      body='<p>הדפדפן מאפשר התקנה בלחיצה אחת.</p><button class="pri pulse" data-a="install">התקנת האפליקציה</button>';
+    } else {
+      body=msg+'<div class="note warn"><b>חשוב:</b> יש לבחור ״התקנת אפליקציה״ ולא ״הוספה למסך הבית״. הוספה למסך הבית יוצרת קיצור דרך בלבד, והאפליקציה לא מותקנת.</div>'+
+        demo([{t:"bar",top:true,ic:ICON_MENU},{t:"menu",l:"התקנת אפליקציה"}])+
+        how(['פתחו את תפריט הדפדפן '+ICON_MENU+' בפינה העליונה.','בחרו <b>״התקנת אפליקציה״</b> (Install app).','אשרו, ופתחו את האפליקציה מהאייקון החדש.'],2)+
+        '<p style="font-size:14px">אם אין בתפריט ״התקנת אפליקציה״, יש לרענן את הדף ולוודא שהוא פתוח ב-Chrome.</p>';
+    }
+    var act = st==="done"
+      ? '<button class="pri" data-a="next">המשך</button>'
+      : '<button class="pri" data-a="installed">התקנתי, להמשיך</button><button class="lnk" data-a="skip">אולי אחר כך</button>';
+    return '<h2>התקנת האפליקציה</h2>'+(st==="done"?'':'<p>בערך 20 שניות. רק התקנה נותנת חוויית אפליקציה מלאה: מסך מלא, אייקון משלה והתראות.</p>')+env+body+'<div class="spacer"></div><div class="actions">'+act+'<button class="lnk" data-a="back">חזרה</button></div>';
+  },
+
+  notif:function(){
+    var p=notifPerm(), body, act;
+    if(p==="granted"){
+      body='<div class="note ok">ההתראות מאושרות. תקבלו עדכון על שיבוצים ושינויים.</div>';
+      act='<button class="pri" data-a="next">המשך</button>';
+    } else if(p==="unsupported"){
+      body='<div class="note warn">'+(iosOld?'התראות באייפון דורשות iOS 16.4 ומעלה. יש לעדכן את המערכת: הגדרות ← כללי ← עדכון תוכנה.':isIOS?'באייפון ההתראות זמינות רק אחרי התקנה למסך הבית. יש להתקין, לפתוח מהאייקון ולחזור לכאן.':'הדפדפן הזה לא תומך בהתראות. אפשר לנסות דפדפן אחר.')+'</div>';
+      act=(isIOS&&!iosOld&&!isInstalled()?'<button class="pri" data-a="toinstall">חזרה להתקנה</button>':'')+'<button class="lnk" data-a="skip">אולי אחר כך</button>';
+    } else if(!isSecureContext){
+      body='<div class="note err">ההתראות דורשות חיבור מאובטח (https).</div>';
+      act='<button class="lnk" data-a="skip">אולי אחר כך</button>';
+    } else if(p==="denied"){
+      body='<div class="note err">ההתראות חסומות. כדי לאפשר: הגדרות המכשיר ← האפליקציה או הדפדפן ← התראות ← אפשרו.</div>';
+      act='<button class="sec" data-a="recheck">בדקתי, לבדוק שוב</button><button class="lnk" data-a="skip">אולי אחר כך</button>';
+    } else {
+      body=(notifMsg==="dismissed"?'<div class="note warn">החלון נסגר בלי בחירה. אפשר ללחוץ שוב ולבחור ״אפשר״.</div>':'')+(notifMsg==="error"?'<div class="note err">לא הצלחנו לבקש אישור. יש לנסות שוב, או להפעיל התראות בהגדרות המכשיר.</div>':'')+'<p>בחלון שייפתח לחצו על <b>״אפשר״</b>.</p>'+(isIOS&&!isInstalled()?'<div class="note info">באייפון ההתראות עובדות רק מאפליקציה שנפתחה מהאייקון במסך הבית.</div>':'');
+      act='<button class="pri pulse" data-a="ask">אישור התראות</button><button class="lnk" data-a="skip">אולי אחר כך</button>';
+    }
+    var fl=flash==='related'?'<div class="note ok">האפליקציה כבר מותקנת. מומלץ לפתוח אותה מהאייקון במסך הבית.</div>':flash?'<div class="note ok">האפליקציה מותקנת. נשאר רק לאשר התראות.</div>':'';
+    return '<h2>אישור התראות</h2>'+fl+(p==='default'?'<p>בערך 10 שניות.</p>':'')+body+'<div class="spacer"></div><div class="actions">'+act+'<button class="lnk" data-a="back">חזרה</button></div>';
+  },
+
+  done:function(){
+    var a=status("install")==="done", b=status("notif")==="done", all=a&&b;
+    function row(ok,t,f){return '<li class="'+(ok?'y':'n')+'"><b>'+(ok?'✓':'!')+'</b><span>'+t+(ok?'':' <small style="color:var(--mut)">· '+f+'</small>')+'</span></li>'}
+    var mark='<svg class="big" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="var(--ok)" stroke-width="3"/><path class="ck" pathLength="1" d="M15 27l8 8 14-16" fill="none" stroke="var(--ok)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    return (FRESH&&all?confetti():'')+mark+'<h2 class="center">'+(all?'הכול מוכן, כל הכבוד!':'כמעט מוכן')+'</h2>'+
+      '<ul class="chk">'+row(a,'האפליקציה מותקנת','עדיין לא הותקנה')+row(b,'התראות מאושרות','עדיין לא אושרו')+'</ul>'+
+      (all?'':'<div class="note warn">אפשר להשלים את מה שנשאר מתי שנוח.</div>')+
+      '<div class="spacer"></div><div class="actions"><button class="pri'+(all?' pulse':'')+'" data-a="finish">כניסה לאפליקציה</button>'+
+      (all?'':'<button class="sec" data-a="fix">השלמת שלבים</button>')+'<button class="lnk" data-a="back">חזרה</button></div>';
+  }
+};
+
+function render(){
+  var cur={welcome:S.step>0?"done":null,install:status("install"),notif:status("notif")}, any=false;
+  NEWLY={};
+  if(prevSt){for(var k in cur){if(cur[k]==="done"&&prevSt[k]!=="done"){NEWLY[k]=1;any=true}}}
+  FRESH = lastStep!==S.step || any;
+  prevSt=cur; lastStep=S.step;
+  renderStepper();
+  var pn=document.getElementById("panel");
+  pn.className="panel"+(FRESH?" fresh":"");
+  pn.innerHTML=V[STEPS[S.step].id]();
+}
+
+document.getElementById("panel").addEventListener("click",function(e){
+  var a=e.target.closest("[data-a]"); if(!a) return;
+  var id=STEPS[S.step].id;
+  switch(a.dataset.a){
+    case "next": goNext(); break;
+    case "back": go(S.step-1); break;
+    case "install": doInstall(); break;
+    case "installed": mark("install","done"); go(S.step+1); break;
+    case "skip": mark(id,"skip"); go(S.step+1); break;
+    case "ask": askNotif(); break;
+    case "recheck": render(); break;
+    case "toinstall": go(1); break;
+    case "fix": go(status("install")==="done"?2:1); break;
+    case "finish": finish(); break;
+    case "copy": copyLink(a); break;
+  }
+});
+
+/* בחזרה לדף (למשל אחרי שינוי הרשאה בהגדרות) מרעננים את המצב */
+document.addEventListener("visibilitychange",function(){if(!document.hidden){checkInstalled();render()}});
+addEventListener("focus",checkInstalled);
+try{matchMedia("(display-mode: standalone)").addEventListener("change",function(e){if(e.matches)onInstalled("mode")})}catch(e){}
+if(isInstalled() && S.step<2){S.step=2; save(); flash="installed"}   // נפתח מהאייקון: ממשיכים ישר להתראות
+document.getElementById("brandLogo").innerHTML=logo("lgH");
+try{sessionStorage.removeItem("vsw_gate")}catch(e){}   // האשף נטען: מאפסים את מונה ההגנה מלולאת הפניות
+render();
+checkInstalled(); fpsGuard(); batteryGuard();
+</script>
+</body>
+</html>
