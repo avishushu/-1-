@@ -168,6 +168,16 @@ input[type=checkbox]{width:22px;min-height:22px;margin:0 0 0 10px;vertical-align
 /* hamburger button + side drawer (a div.back, so the phone back button closes it like any sheet) */
 .bar .mbtn{width:40px;height:40px;border-radius:13px;border:0;background:var(--tint);color:var(--br);display:grid;place-items:center;flex:none;transition:transform .15s}.bar .mbtn:active{transform:scale(.93)}
 .back.menu{align-items:stretch;justify-content:flex-end}
+/* notification center: bell in the header + the list sheet */
+.bar .bell{position:relative}.bell .bdg{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--rd);color:var(--bg);font-size:.7rem;font-weight:800;line-height:19px;font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--bg);pointer-events:none}.bell .bdg[hidden]{display:none}
+.nlist{display:flex;flex-direction:column;gap:8px;margin-top:6px}.nday{font-weight:800;font-size:.85rem;color:var(--mut);margin:14px 4px 0}.nday:first-child{margin-top:8px}
+.nit{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:start;padding:12px;border:1px solid var(--ln);border-radius:16px;background:var(--sf);color:inherit;position:relative}.nit:active{background:var(--tint)}
+.nit.un{border-color:color-mix(in srgb,var(--br) 45%,var(--ln));background:color-mix(in srgb,var(--br) 7%,var(--sf))}.nit.un::after{content:"";position:absolute;top:13px;left:12px;width:9px;height:9px;border-radius:50%;background:var(--br)}
+.nic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none}.nic .ico{width:21px;height:21px}
+.nic.nb{background:var(--tint);color:var(--br)}.nic.ng{background:var(--mnb);color:var(--mn)}.nic.nr{background:var(--rdb);color:var(--rd)}.nic.na{background:var(--amb);color:var(--am)}
+.ntx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.ntx b{font-size:.98rem}.ntx span{color:var(--mut);font-size:.9rem;line-height:1.45}.ntm{color:var(--mut);font-size:.75rem;flex:none;margin-top:3px;padding-inline-end:16px}
+.nlist .empty .ico{display:block;margin:0 auto 10px}.nlist .empty b{display:block;margin-bottom:4px}
+.nfoot{display:flex;flex-direction:column;gap:2px;margin-top:6px}.nfoot .btn.ghost[hidden]{display:none}
 .drawer{background:var(--bg);width:min(82vw,300px);overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px;padding:calc(16px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));border-radius:0 20px 20px 0;box-shadow:0 0 40px rgba(0,0,0,.3);animation:dslide .22s ease-out}
 @keyframes dslide{from{transform:translateX(-32px);opacity:.6}}@media(prefers-reduced-motion:reduce){.drawer{animation:none}}
 .dtop{display:flex;align-items:center;gap:12px;padding:0 6px 16px;margin-bottom:4px;border-bottom:1px solid var(--ln)}.dtop .av{width:46px;height:46px;font-size:1rem;background:linear-gradient(135deg,var(--br),var(--br2));color:var(--on)}
@@ -541,7 +551,7 @@ input[type=checkbox]{width:22px;min-height:22px;margin:0 0 0 10px;vertical-align
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, getDoc, setDoc, serverTimestamp, runTransaction, deleteField, collection, getDocs, query, limit, where, writeBatch, Timestamp, arrayUnion, arrayRemove, terminate, clearIndexedDbPersistence }
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, getDoc, setDoc, serverTimestamp, runTransaction, deleteField, collection, getDocs, query, limit, where, writeBatch, Timestamp, arrayUnion, arrayRemove, onSnapshot, terminate, clearIndexedDbPersistence }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* ---------- config (single place) ---------- */
@@ -610,6 +620,7 @@ const IC = {
   sun: "M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0zM12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42",
   moon: "M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z",
   menu: "M3 6h18M3 12h18M3 18h18",
+  bell: "M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0",
   out: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9",
   install: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3",
   mail: "M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6"
@@ -678,7 +689,7 @@ if (!FIREBASE_CONFIG.projectId) {
   const now0 = new Date();
   let cur = { y: now0.getFullYear(), m: now0.getMonth() };
 
-  onAuthStateChanged(auth, u => { user = u; member = null; if (!u) devConsole(false); Promise.resolve(u ? route() : screenLogin("in")).finally(splashReady); });
+  onAuthStateChanged(auth, u => { user = u; member = null; if (!u) { devConsole(false); inboxStop(); } Promise.resolve(u ? route() : screenLogin("in")).finally(splashReady); });
 
   async function route() {
     show(h("div", { class: "auth" }, logo(), loading()));
@@ -689,7 +700,7 @@ if (!FIREBASE_CONFIG.projectId) {
       const m = hit >= 0 ? snaps[hit] : snaps[0];
       if (m.exists()) {
         member = m.data();
-        return member.status === "active" ? (pushRefresh(), shell()) : screenMsg("החשבון אינו פעיל", "פנה למנהל המערכת.");
+        return member.status === "active" ? (pushRefresh(), inboxWatch(), shell(), inboxFromHash()) : screenMsg("החשבון אינו פעיל", "פנה למנהל המערכת.");
       }
       const r = await getDoc(doc(db, NS + "_requests", user.uid));
       return r.exists() ? screenPending() : screenRegister();
@@ -1068,7 +1079,7 @@ if (!FIREBASE_CONFIG.projectId) {
     const main = h("main", { class: "main" });
     const first = String(member?.n || "").trim().split(/\s+/)[0];
     show(h("header", { class: "bar" }, logo(), h("div", { class: "bt" }, h("b", {}, "שיבוץ מתנדבים"), h("small", {}, "לוקחי דמים | מיון שע״צ")),
-        h("button", { class: "mbtn", "aria-label": "תפריט", "aria-haspopup": "dialog", onclick: openMenu }, ico("menu"))),
+        bellBtn(), h("button", { class: "mbtn", "aria-label": "תפריט", "aria-haspopup": "dialog", onclick: openMenu }, ico("menu"))),
       main, h("nav", { class: "tabs", "aria-label": "ניווט ראשי" }, h("div", { class: "dock" }, h("span", { class: "disc", "aria-hidden": "true" }, ""), ...tabsFor().map(([k, l, i]) =>
         h("button", { class: "tab" + (k === tab ? " on" : ""), "data-k": k, "aria-current": k === tab ? "page" : null, onclick: () => { tab = k; shell(); } }, ico(i), l)))));
     placeDisc();
@@ -1359,6 +1370,85 @@ if (!FIREBASE_CONFIG.projectId) {
       list.replaceChildren(...out);
     })();
   }
+    /* ---------- notification center: the bell in the header opens the list of notifications sent to me (written by SzmcPusher.gs into szmc/{gid}/inbox/{uid}.items).
+     The app only ever writes `seen` (last time I looked) and `clr` (cleared up to); the Rules forbid touching `items`. One doc, one listener = about one read per new notification. ---------- */
+  const NT = { rem: ["clock", "nb"], add: ["check", "ng"], rm: ["x", "nr"], gap: ["alert", "na"], reg: ["user", "ng"], cancel: ["x", "nr"], chg: ["list", "nb"], sum: ["list", "nb"], vsum: ["list", "nb"] };
+  let inbox = { items: [], seen: 0, clr: 0 }, inboxUnsub = null, inboxDraw = null;
+  const inboxRef = () => doc(db, NS, GROUP, "inbox", user.uid);
+  const inboxVisible = () => inbox.items.filter(x => x.t > inbox.clr);
+  const inboxUnread = () => inboxVisible().filter(x => x.t > inbox.seen).length;
+  function bellSync(one) {
+    const n = inboxUnread();
+    (one ? [one] : document.querySelectorAll(".bell")).forEach(b => {
+      const g = b.querySelector(".bdg"); if (!g) return;
+      g.hidden = !n; g.textContent = n > 9 ? "9+" : String(n);
+      b.setAttribute("aria-label", n ? `התראות, ${n} חדשות` : "התראות");
+    });
+  }
+  const bellBtn = () => { const b = h("button", { class: "mbtn bell", "aria-haspopup": "dialog", onclick: openInbox }, ico("bell"), h("i", { class: "bdg", hidden: true })); bellSync(b); return b; };
+  function inboxStop() { try { inboxUnsub?.(); } catch {} inboxUnsub = null; inbox = { items: [], seen: 0, clr: 0 }; inboxDraw = null; bellSync(); }
+  function inboxWatch() {
+    inboxStop();
+    inboxUnsub = onSnapshot(inboxRef(), s => {
+      const d = s.exists() ? s.data() : {};
+      inbox = { items: (Array.isArray(d.items) ? d.items : []).filter(x => x && typeof x.t === "number"), seen: +d.seen || 0, clr: +d.clr || 0 };
+      bellSync(); inboxDraw?.();
+    }, e => console.warn("inbox listener", e));
+  }
+  const inboxStamp = () => Math.max(Date.now(), ...inbox.items.map(x => x.t));   // server clock may run ahead of this phone
+  function inboxMarkSeen() {
+    const m = inboxStamp(); if (m <= inbox.seen) return;
+    inbox.seen = m; bellSync();
+    setDoc(inboxRef(), { seen: m }, { merge: true }).catch(e => console.warn("inbox seen", e));
+  }
+  function inboxFromHash() {   // a tapped push opens the app at ./#notifs
+    if (location.hash !== "#notifs") return;
+    try { history.replaceState(history.state, "", location.pathname + location.search); } catch {}
+    setTimeout(openInbox, 400);
+  }
+  async function inboxGo(x) {   // open the day sheet of the shift the notification is about
+    const mt = /^(\d{4})-(\d{2})$/.exec(x.m || ""), kt = /^d(\d+)_s([1-3])$/.exec(x.k || ""); if (!mt || !kt) return;
+    const y = +mt[1], m0 = +mt[2] - 1, d = +kt[1], j = +kt[2];
+    try { await getMonth(x.m, y * 12 + m0); } catch {}
+    if (!shOf(x.m, d, j)) { toast("המשמרת כבר לא קיימת"); return; }
+    openDay(y, m0, d, j - 1);
+  }
+  function openInbox() {
+    if (!user || !member) return;
+    document.querySelector(".back.inb")?.remove();
+    const close = () => { inboxDraw = null; back.remove(); }, prev = inbox.seen, list = h("div", { class: "nlist" });
+    let armed = 0;
+    const clr = h("button", { class: "btn ghost", onclick: () => {
+      if (!armed) { armed = setTimeout(() => { armed = 0; clr.textContent = "ניקוי כל ההתראות"; }, 4000); clr.textContent = "לאישור: לחיצה נוספת"; return; }
+      clearTimeout(armed); armed = 0; const m = inboxStamp(); inbox.clr = m; inbox.seen = m; bellSync(); draw();
+      setDoc(inboxRef(), { seen: m, clr: m }, { merge: true }).catch(() => toast("הניקוי לא נשמר. אפשר לנסות שוב"));
+    } }, "ניקוי כל ההתראות");
+    const setPush = h("button", { class: "btn ghost", onclick: () => { close(); tab = "me"; shell(); } }, "הפעלת התראות גם כשהאפליקציה סגורה");
+    const dayLbl = ms => { const d = new Date(ms), t0 = new Date(); t0.setHours(0, 0, 0, 0); const diff = Math.round((t0 - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5);
+      return diff <= 0 ? "היום" : diff === 1 ? "אתמול" : d.toLocaleDateString("he-IL", { weekday: "long", day: "numeric", month: "long" }); };
+    const draw = () => {
+      const items = inboxVisible().slice().sort((a, b) => b.t - a.t);
+      clr.hidden = !items.length; setPush.hidden = !(pushSupported() && !pushOn());
+      if (!items.length) { list.replaceChildren(h("div", { class: "empty" }, ico("bell"), h("b", {}, "אין התראות"), h("p", { class: "mut sm" }, "כאן יופיעו עדכוני שיבוץ, חוסרים ותזכורות למשמרות."))); return; }
+      let last = "", out = [];
+      items.forEach(x => {
+        const lb = dayLbl(x.t); if (lb !== last) { last = lb; out.push(h("div", { class: "nday" }, lb)); }
+        const [ic, cl] = NT[x.y] || NT.sum, go = !!(x.m && x.k);
+        out.push(h("button", { class: "nit" + (x.t > prev ? " un" : ""), onclick: () => go && inboxGo(x), "aria-label": `${x.a}. ${x.b}` },
+          h("span", { class: "nic " + cl }, ico(ic)), h("div", { class: "ntx" }, h("b", {}, x.a || ""), h("span", {}, x.b || "")),
+          h("small", { class: "ntm" }, new Date(x.t).toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" }))));
+      });
+      list.replaceChildren(...out);
+    };
+    const body = h("div", { class: "sheet", role: "dialog", "aria-modal": "true", "aria-label": "התראות" }, h("div", { class: "grab" }),
+      h("div", { class: "row" }, h("h2", {}, "התראות"), h("button", { class: "x", "aria-label": "סגירה", onclick: close }, ico("x"))),
+      list, h("div", { class: "nfoot" }, setPush, clr));
+    const back = h("div", { class: "back inb", onclick: ev => ev.target === back && close() }, body); document.body.append(back); swipeClose(back, body, close);
+    let tm = 0; inboxDraw = () => { draw(); clearTimeout(tm); tm = setTimeout(inboxMarkSeen, 600); };
+    draw(); tm = setTimeout(inboxMarkSeen, 600);   // everything I am looking at counts as read after a moment; items that were new stay highlighted until I close the screen
+  }
+  navigator.serviceWorker?.addEventListener("message", e => { if (e.data?.t === "szmc-open-notifs") openInbox(); });   // a tapped push while the app is open
+
   /* ---------- settings: a header + titled sections. To add a setting later: add one sect("title", row(...) or any node) call below ---------- */
   async function savePhone(ph) {
     await setDoc(doc(db, NS, GROUP, "members", user.uid), { ph }, { merge: true });   // the Rules let a member change only n / ph of their own doc
