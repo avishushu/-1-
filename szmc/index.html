@@ -1372,7 +1372,7 @@ if (!FIREBASE_CONFIG.projectId) {
   }
     /* ---------- notification center: the bell in the header opens the list of notifications sent to me (written by SzmcPusher.gs into szmc/{gid}/inbox/{uid}.items).
      The app only ever writes `seen` (last time I looked) and `clr` (cleared up to); the Rules forbid touching `items`. One doc, one listener = about one read per new notification. ---------- */
-  const NT = { rem: ["clock", "nb"], add: ["check", "ng"], rm: ["x", "nr"], gap: ["alert", "na"], reg: ["user", "ng"], cancel: ["x", "nr"], chg: ["list", "nb"], sum: ["list", "nb"], vsum: ["list", "nb"] };
+  const NT = { rem: ["clock", "nb"], add: ["check", "ng"], rm: ["x", "nr"], gap: ["alert", "na"], reg: ["user", "ng"], cancel: ["x", "nr"], chg: ["list", "nb"], sum: ["list", "nb"], vsum: ["list", "nb"], fill: ["check", "ng"] };
   let inbox = { items: [], seen: 0, clr: 0 }, inboxUnsub = null, inboxDraw = null;
   const inboxRef = () => doc(db, NS, GROUP, "inbox", user.uid);
   const inboxVisible = () => inbox.items.filter(x => x.t > inbox.clr);
@@ -1401,10 +1401,15 @@ if (!FIREBASE_CONFIG.projectId) {
     inbox.seen = m; bellSync();
     setDoc(inboxRef(), { seen: m }, { merge: true }).catch(e => console.warn("inbox seen", e));
   }
-  function inboxFromHash() {   // a tapped push opens the app at ./#notifs
-    if (location.hash !== "#notifs") return;
+  function inboxOpenHash(h) {   // #notifs = the list, #shift=2026-12:d28_s1 = that shift's day sheet (a tapped push)
+    if (!user || !member) return;
+    if (h === "#notifs") return openInbox();
+    const m = /^#shift=(\d{4}-\d{2}):(d\d+_s[1-3])$/.exec(h || ""); if (m) inboxGo({ m: m[1], k: m[2] });
+  }
+  function inboxFromHash() {   // a tapped push opens the app at ./#notifs or ./#shift=...
+    const h = location.hash; if (!/^#(notifs|shift=)/.test(h)) return;
     try { history.replaceState(history.state, "", location.pathname + location.search); } catch {}
-    setTimeout(openInbox, 400);
+    setTimeout(() => inboxOpenHash(h), 400);
   }
   async function inboxGo(x) {   // open the day sheet of the shift the notification is about
     const mt = /^(\d{4})-(\d{2})$/.exec(x.m || ""), kt = /^d(\d+)_s([1-3])$/.exec(x.k || ""); if (!mt || !kt) return;
@@ -1447,7 +1452,7 @@ if (!FIREBASE_CONFIG.projectId) {
     let tm = 0; inboxDraw = () => { draw(); clearTimeout(tm); tm = setTimeout(inboxMarkSeen, 600); };
     draw(); tm = setTimeout(inboxMarkSeen, 600);   // everything I am looking at counts as read after a moment; items that were new stay highlighted until I close the screen
   }
-  navigator.serviceWorker?.addEventListener("message", e => { if (e.data?.t === "szmc-open-notifs") openInbox(); });   // a tapped push while the app is open
+  navigator.serviceWorker?.addEventListener("message", e => { if (e.data?.t === "szmc-open") inboxOpenHash(e.data.hash || "#notifs"); });   // a tapped push while the app is open
 
   /* ---------- settings: a header + titled sections. To add a setting later: add one sect("title", row(...) or any node) call below ---------- */
   async function savePhone(ph) {
@@ -1567,17 +1572,18 @@ if (!FIREBASE_CONFIG.projectId) {
     const box = h("div"), swt = (title, sub, on, onchg, dis) => { const i = h("input", { type: "checkbox", role: "switch" }); i.checked = !!on; i.disabled = !!dis; i.addEventListener("change", () => onchg(i)); return h("label", { class: "swt", style: "margin-top:10px" }, h("span", { class: "stx" }, h("b", {}, title), h("small", {}, sub)), i, h("i", { class: "trk" })); };
     const savePrefs = async np => { try { await pushWrite({ notifPrefs: np }); pushDoc = { ...(pushDoc || {}), notifPrefs: np }; toast("נשמר"); } catch (er) { toast(er?.code === "permission-denied" ? "אין הרשאה לשמור" : "השמירה נכשלה. אפשר לנסות שוב.", 3200); } paint(); };
     const paint = () => {
-      if (!pushSupported()) return void box.replaceChildren(h("p", { class: "mut sm", style: "margin:0" }, "הדפדפן הזה לא תומך בהתראות. באייפון צריך קודם להוסיף את האפליקציה למסך הבית ולפתוח אותה משם."));
-      const denied = Notification.permission === "denied", on = pushOn(), kids = [];
-      kids.push(h("p", { class: "mut sm", style: "margin:0 0 4px" }, "תזכורות לפני משמרות ועדכונים מהצוות. ההפעלה נשמרת לכל מכשיר בנפרד, והבחירות למטה חלות על כל המכשירים שלך."));
-      kids.push(swt("התראות במכשיר הזה", denied ? "חסום בהגדרות המכשיר או הדפדפן" : on ? "פעיל" : "כבוי", on, async i => {
+      const sup = pushSupported(), denied = sup && Notification.permission === "denied", on = sup && pushOn(), kids = [];
+      kids.push(h("p", { class: "mut sm", style: "margin:0 0 4px" }, "תזכורות לפני משמרות ועדכונים מהצוות מופיעים תמיד במסך ההתראות (הפעמון בראש המסך). אפשר לקבל אותם גם כהתראת פוש, כשהאפליקציה סגורה."));
+      if (!sup) kids.push(h("p", { class: "mut sm", style: "margin:0" }, "הדפדפן הזה לא תומך בהתראות פוש. באייפון צריך קודם להוסיף את האפליקציה למסך הבית ולפתוח אותה משם."));
+      else kids.push(swt("התראות פוש במכשיר הזה", denied ? "חסום בהגדרות המכשיר או הדפדפן" : on ? "פעיל. ההפעלה נשמרת לכל מכשיר בנפרד" : "כבוי", on, async i => {
         i.disabled = true;
         try { if (i.checked) await pushEnable(); else await pushDisable(); toast(i.checked ? "ההתראות הופעלו" : "ההתראות כובו"); }
         catch (er) { i.checked = !i.checked; toast(er?.message === "denied" ? "ההרשאה לא ניתנה. אפשר לאשר אותה בהגדרות המכשיר." : er?.message === "unsupported" ? "המכשיר הזה לא תומך בהתראות." : er?.code === "permission-denied" ? "אין הרשאה לשמור" : "הפעולה נכשלה. אפשר לנסות שוב.", 3600); }
         paint();
       }, denied));
-      if (on && !pushDoc) { kids.push(h("p", { class: "mut sm" }, "טוען העדפות…")); pushLoad().then(paint).catch(() => { pushDoc = {}; paint(); }); }
-      else if (on) {
+      if (!pushDoc) { kids.push(h("p", { class: "mut sm" }, "טוען העדפות…")); pushLoad().then(paint).catch(() => { pushDoc = {}; paint(); }); }
+      else {
+        kids.push(h("p", { class: "mut sm", style: "margin:10px 0 0" }, "אילו התראות לקבל (חל על כל המכשירים שלך):"));
         const p = pushPrefsOf(pushDoc), sr = p.shiftReminder, up = o => savePrefs({ shiftReminder: { ...sr, ...(o.shiftReminder || {}) }, gapAlert: { ...p.gapAlert, ...(o.gapAlert || {}) }, staffAlerts: { ...p.staffAlerts, ...(o.staffAlerts || {}) }, volChanges: { ...p.volChanges, ...(o.volChanges || {}) } });
         if (member?.role !== "instructor") {
           kids.push(swt("עדכוני שיבוץ", "כשהצוות מסיר אותי ממשמרת או משבץ אותי", p.staffAlerts.enabled, i => up({ staffAlerts: { enabled: i.checked } })));
@@ -1585,7 +1591,7 @@ if (!FIREBASE_CONFIG.projectId) {
           if (sr.enabled) kids.push(h("div", { class: "seg", role: "radiogroup", "aria-label": "כמה זמן לפני המשמרת" }, ...PUSH_LEADS.map(([m, l]) => h("button", { class: "so", role: "radio", "aria-checked": String(sr.minutesBefore === m), onclick: () => sr.minutesBefore !== m && up({ shiftReminder: { minutesBefore: m } }) }, l, h("small", {}, "לפני המשמרת")))));
         }
         if (member?.role !== "instructor") kids.push(swt("התראות על חוסרים", "כשמדריך שולח התראה על משמרת שחסרים בה מתנדבים", p.gapAlert.enabled, i => up({ gapAlert: { enabled: i.checked } })));
-        if (isStaff()) kids.push(swt("הרשמות וביטולים של מתנדבים", "כשמתנדב נרשם למשמרת, מבטל או משנה הרשמה", p.volChanges.enabled, i => up({ volChanges: { enabled: i.checked } })));
+        if (isStaff()) kids.push(swt("הרשמות וביטולים של מתנדבים", member?.role === "instructor" ? "כשמתנדב נרשם למשמרת, מבטל או משנה הרשמה, וכשחוסר אוייש" : "כשמתנדב נרשם למשמרת, מבטל או משנה הרשמה", p.volChanges.enabled, i => up({ volChanges: { enabled: i.checked } })));
       }
       box.replaceChildren(...kids);
     };
