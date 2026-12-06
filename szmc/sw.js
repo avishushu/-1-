@@ -1,4 +1,4 @@
-const V = "szmc-shell-v3.1.8";
+const V = "szmc-shell-v3.2.0";
 const CORE = ["./", "./index.html", "./manifest.json"];
 const ICONS = ["./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png", "./icons/notif-icon.png", "./icons/notif-badge.png"];
 const fresh = u => new Request(u, { cache: "reload" });   // עוקף את מטמון ה-HTTP (ב-GitHub Pages הוא עד 10 דקות)
@@ -23,14 +23,14 @@ self.addEventListener("push", e => {
     data: { url: d.url || "./" }
   }));
 });
-// Tap: focus the open app if there is one, otherwise open it.
+// Tap: the app opens on its notification center. Window already open -> focus it and ask it to show the center; otherwise open the app at ./#notifs.
 self.addEventListener("notificationclick", e => {
   e.notification.close();
-  const target = new URL((e.notification.data && e.notification.data.url) || "./", self.registration.scope);
+  const u = e.notification.data && e.notification.data.url, target = new URL(u && u !== "./" ? u : "./#notifs", self.registration.scope);
   e.waitUntil((async () => {
     const all = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
     for (const c of all) {
-      if (new URL(c.url).origin === target.origin) { try { await c.focus(); return; } catch (_) {} }
+      if (new URL(c.url).origin === target.origin) { try { await c.focus(); c.postMessage({ t: "szmc-open-notifs" }); return; } catch (_) {} }
     }
     await self.clients.openWindow(target.href);
   })());
