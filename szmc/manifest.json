@@ -1,7 +1,7 @@
 {
-  "id": "szmc",
-  "name": "שיבוץ מתנדבים",
-  "short_name": "שיבוץ",
+  "id": "szmcDev",
+  "name": "שיבוץ מתנדבים ניהול",
+  "short_name": "Szmc Dev",
   "lang": "he",
   "dir": "rtl",
   "start_url": "./",
