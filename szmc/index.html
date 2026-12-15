@@ -656,45 +656,51 @@ main.hm .mcard{touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .act-more{margin-top:8px}
 .act-mo{margin:14px 2px 6px;font-size:.85rem;font-weight:800;color:var(--mut)}
 main.hm .tb .h.gpl{justify-self:center;margin-top:4px;color:var(--am);font-weight:650;font-size:.88rem}
-/* ---------- week view (calendar card): one continuous rail, shifts in sequence morning > evening > night > next morning ---------- */
+/* ---------- week view: a horizontal table, Sunday on the right; day / shift / status bar (half-shift resolution, equal neighbours merge into one line) / shortage or crew + names ---------- */
 main.hm .vsw{display:flex;gap:2px;margin:0 16px 12px;padding:3px;width:max-content;background:var(--tint);border-radius:12px}
 main.hm .vsw button{border:0;background:none;min-height:30px;padding:0 16px;border-radius:9px;font:inherit;font-size:.82rem;font-weight:700;color:var(--mut)}
 main.hm .vsw button.on{background:var(--sf);color:var(--tx);box-shadow:var(--sh)}
+main.hm .mcard.wkmode{touch-action:auto}
 main.hm .mcard.wkmode .nav h2{font-size:1.15rem}
-main.hm .grid.wkv{display:block;position:relative;border:0;margin:0;padding:0 0 6px}
-main.hm .grid.wkv::before{content:"";position:absolute;inset-block:18px 12px;inset-inline-start:27px;width:2px;background:var(--ln);border-radius:1px}
-main.hm .wsk{height:62px;margin:10px 16px;border-radius:12px;background:var(--tint)}
+main.hm .grid.wkv{display:block;border:0;margin:0;padding:0}
 main.hm .grid.wkv>*{border-left:0;border-right:0}
-main.hm .wdy+.wdy{border-top:1px solid var(--ln)}
-main.hm .wdy>header{position:relative;display:flex;align-items:center;gap:8px;padding:12px 16px 4px 16px;padding-inline-start:52px;font-size:.9rem}
-main.hm .wdy>header span{color:var(--mut)}
-main.hm .wdy>header em{font-style:normal;font-size:.72rem;font-weight:800;color:var(--br);background:var(--tint);border-radius:99px;padding:2px 8px}
-main.hm .wdy>header small{margin-inline-start:auto;font-size:.78rem;font-weight:700;color:var(--am)}
-main.hm .wdy>header small.s2{color:var(--rd)}
-main.hm .wdt{position:absolute;inset-inline-start:22px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--sf);box-shadow:inset 0 0 0 2px var(--gl)}
-main.hm .wdy.today>header .wdt{background:var(--br);box-shadow:none}
-main.hm .wsh{position:relative;display:flex;align-items:flex-start;gap:10px;width:100%;min-height:52px;padding:8px 16px;padding-inline-start:52px;border:0;background:none;font:inherit;color:inherit;text-align:start}
-main.hm .wsh:active{background:var(--tint)}
-main.hm .wsh .wdt{top:14px;inset-inline-start:24px;width:8px;height:8px;background:var(--br);box-shadow:none}
-main.hm .wsh.s1 .wdt{background:var(--am)}
-main.hm .wsh.s2 .wdt{background:var(--rd)}
-main.hm .wsh.pn .wdt{background:var(--sf);box-shadow:inset 0 0 0 1.5px var(--gl)}
-main.hm .wsh.s2{background:var(--rdb)}
-main.hm .wsh.mine{background:color-mix(in srgb,var(--mn) 9%,transparent)}
-main.hm .wsh.mine .wdt{background:var(--mn);box-shadow:none}
-main.hm .wm{flex:1;min-width:0;display:grid;gap:2px}
-main.hm .wt{display:flex;align-items:baseline;gap:8px}
-main.hm .wt b{font-size:.95rem}
-main.hm .wt small{font-size:.76rem;color:var(--mut)}
-main.hm .wn{font-size:.84rem;line-height:1.5}
-main.hm .wn .me{color:var(--mn);font-weight:700}
-main.hm .wn .hh{font-size:.72rem;color:var(--mut)}
-main.hm .wnone{margin:0;font-size:.82rem;color:var(--mut)}
-main.hm .wdy>.wnone{padding:2px 16px 10px;padding-inline-start:52px}
-main.hm .ws{flex:none;font-size:.78rem;font-weight:700;white-space:nowrap;color:var(--mut);padding-top:2px}
-main.hm .wsh.s1 .ws{color:var(--am)}
-main.hm .wsh.s2 .ws{color:var(--rd)}
-main.hm .wdy.past>header,main.hm .wdy.past .wsh{opacity:.55}
+main.hm .wsk{height:62px;margin:10px 16px;border-radius:12px;background:var(--tint)}
+main.hm .wov{padding:0 16px 8px}
+main.hm .wbar{display:grid;grid-template-columns:repeat(42,1fr);height:10px}
+main.hm .wb{display:block;height:100%;margin:0 1px;border-radius:5px;background:var(--br)}
+main.hm .wb.p1{background:var(--am)}
+main.hm .wb.p2{background:repeating-linear-gradient(135deg,var(--rd) 0 4px,color-mix(in srgb,var(--rd) 55%,var(--sf)) 4px 8px)}
+main.hm .wb.pm{background:var(--mn)}
+main.hm .wb.pn{background:transparent;box-shadow:inset 0 0 0 1px var(--gl)}
+main.hm .wdl{display:grid;grid-template-columns:repeat(7,1fr);margin-top:4px}
+main.hm .wdb{display:flex;flex-direction:column;align-items:center;min-height:42px;padding:3px 0;border:0;background:none;font:inherit;color:var(--mut);border-radius:10px}
+main.hm .wdb b{font-size:.82rem;color:var(--tx)}
+main.hm .wdb small{font-size:.68rem}
+main.hm .wdb.t b{color:var(--br)}
+main.hm .wdb:active{background:var(--tint)}
+main.hm .wsc{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;border-top:1px solid var(--gl);padding-bottom:6px}
+main.hm .wtab{display:grid;grid-template-columns:repeat(42,40px);width:max-content}
+main.hm .wtab .wb{height:14px;align-self:center;margin:9px 1px}
+main.hm .wdh{grid-column:span 6;display:flex;align-items:center;gap:6px;padding:10px 12px;border:0;border-inline-start:1px solid var(--gl);border-bottom:1px solid var(--ln);background:none;font:inherit;color:inherit;text-align:start;white-space:nowrap}
+main.hm .wdh b{font-size:.9rem}
+main.hm .wdh span{font-size:.82rem;color:var(--mut)}
+main.hm .wdh em{font-style:normal;font-size:.7rem;font-weight:800;color:var(--br);background:var(--tint);border-radius:99px;padding:2px 8px}
+main.hm .wdh small{margin-inline-start:auto;font-size:.76rem;font-weight:700;color:var(--am)}
+main.hm .wdh small.s2{color:var(--rd)}
+main.hm .wsn{grid-column:span 2;display:flex;flex-direction:column;padding:6px 8px 2px;border-inline-start:1px solid var(--ln);font-size:.8rem;font-weight:700}
+main.hm .wsn small{font-size:.66rem;font-weight:500;color:var(--mut)}
+main.hm .wdt{grid-column:span 2;display:flex;flex-direction:column;align-items:stretch;gap:2px;min-height:64px;padding:4px 8px 10px;border:0;border-inline-start:1px solid var(--ln);background:none;font:inherit;color:inherit;text-align:start}
+main.hm .wdt:active{background:var(--tint)}
+main.hm .wsn.ds,main.hm .wdt.ds{border-inline-start-color:var(--gl)}
+main.hm .wdt.me{background:color-mix(in srgb,var(--mn) 10%,transparent)}
+main.hm .wg{font-size:.72rem;font-weight:700;white-space:nowrap;color:var(--mut)}
+main.hm .wg.s1{color:var(--am)}
+main.hm .wg.s2{color:var(--rd)}
+main.hm .wp{font-size:.78rem;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main.hm .wp small{font-size:.66rem;color:var(--mut)}
+main.hm .wp.me{color:var(--mn);font-weight:700}
+main.hm .wnone{font-size:.8rem;color:var(--mut)}
+main.hm .wdh.past,main.hm .wsn.past,main.hm .wdt.past{opacity:.55}
 main.hm .lgd .dd{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--br)}
 main.hm .lgd .dd.p1{background:var(--am)}main.hm .lgd .dd.p2{background:var(--rd)}main.hm .lgd .dd.pm{background:var(--mn)}
 main.hm .lgd .dd.pn{background:var(--sf);box-shadow:inset 0 0 0 1.5px var(--gl)}
@@ -2779,7 +2785,7 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
     const vsw = h("div", { class: "vsw", role: "tablist", "aria-label": "תצוגת לוח" }, h("button", { role: "tab", onclick: () => setView("m") }, "חודש"), h("button", { role: "tab", onclick: () => setView("w") }, "שבוע"));
     const lgd = h("div", { class: "lgd" });
     const legM = () => (isStaff() ? [h("span", {}, h("i", { class: "pm" }), "חוסר שהתמלא"), h("span", {}, h("i"), "מתנדב משובץ"), h("span", {}, h("i", { class: "p1" }), "חוסר"), h("span", {}, h("i", { class: "p2" }), "דחוף"), h("span", {}, h("i", { class: "pn" }), "ריק")] : [h("span", {}, h("i"), "מאויש"), h("span", {}, h("i", { class: "p1" }), "חוסר"), h("span", {}, h("i", { class: "p2" }), "חוסר דחוף"), h("span", {}, h("i", { class: "pn" }), "ללא דרישה"), h("span", {}, h("i", { class: "pm" }), "אני רשום")]);
-    const legW = () => [h("span", {}, h("b", { class: "dd" }), "מאויש"), h("span", {}, h("b", { class: "dd p1" }), "חוסר"), h("span", {}, h("b", { class: "dd p2" }), "דחוף"), isStaff() ? h("span", {}, h("b", { class: "dd pn" }), "ללא דרישה") : h("span", {}, h("b", { class: "dd pm" }), "אני רשום")];
+    const legW = () => isStaff() ? [h("span", {}, h("b", { class: "dd" }), "מאויש"), h("span", {}, h("b", { class: "dd p1" }), "חוסר"), h("span", {}, h("b", { class: "dd p2" }), "דחוף"), h("span", {}, h("b", { class: "dd pm" }), "התמלא"), h("span", {}, h("b", { class: "dd pn" }), "ללא דרישה")] : [h("span", {}, h("b", { class: "dd" }), "מאויש"), h("span", {}, h("b", { class: "dd p1" }), "חוסר"), h("span", {}, h("b", { class: "dd p2" }), "דחוף"), h("span", {}, h("b", { class: "dd pn" }), "ללא דרישה"), h("span", {}, h("b", { class: "dd pm" }), "אני רשום")];
     function syncUI() {
       const w = view === "w";
       main.querySelector(".mcard")?.classList.toggle("wkmode", w);
@@ -2814,7 +2820,7 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
       let sx = 0, sy = 0, t0 = 0, on = false, drag = false, lastSw = 0, busy = false, W = 1;
       const set = (tx, op, ms) => { grid.style.transition = ms ? `transform ${ms}ms var(--e-out), opacity ${ms}ms` : "none"; grid.style.transform = tx ? `translate3d(${tx}px,0,0)` : ""; grid.style.opacity = op; };
       const snap = () => { set(0, "", 220); setTimeout(() => { grid.style.transition = ""; busy = false; }, 240); };
-      card.addEventListener("pointerdown", e => { if (busy || e.pointerType === "mouse" || !e.isPrimary) return; on = true; drag = false; sx = e.clientX; sy = e.clientY; t0 = performance.now(); W = card.offsetWidth || 1; });
+      card.addEventListener("pointerdown", e => { if (busy || view === "w" || e.pointerType === "mouse" || !e.isPrimary) return; on = true; drag = false; sx = e.clientX; sy = e.clientY; t0 = performance.now(); W = card.offsetWidth || 1; });
       card.addEventListener("pointermove", e => {
         if (!on) return;
         const dx = e.clientX - sx, dy = e.clientY - sy;
@@ -2864,7 +2870,7 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
       const mn = d => d.toLocaleDateString("he-IL", { month: a.getMonth() === z.getMonth() ? "long" : "short" });
       title.replaceChildren(...(a.getMonth() === z.getMonth() ? [h("bdi", { dir: "ltr" }, `${a.getDate()}–${z.getDate()}`), ` ${mn(a)}`] : [`${a.getDate()} ${mn(a)} – ${z.getDate()} ${mn(z)}`]), " ", h("span", {}, String(z.getFullYear())));
       todayBtn.hidden = days.some(d => d.toDateString() === tdy);
-      grid.replaceChildren(...Array.from({ length: 5 }, () => h("div", { class: "wsk" })));
+      grid.replaceChildren(h("div", { class: "wsk" }), h("div", { class: "wsk" }));
       const ms = [...new Set(days.map(d => d.getFullYear() * 12 + d.getMonth()))].map(v => [Math.floor(v / 12), v % 12]);   // a week can straddle two months = two month documents (cached like any other)
       let es;
       try { es = await Promise.all(ms.map(([y, m]) => load(y, m, force))); }
@@ -2872,27 +2878,36 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
       if (my !== seq) return;
       info.textContent = `נכון ל-${tm(es[0].t)}${es.some(x => x.stale) ? " (מהמטמון)" : ""}`;
       if (es.some(x => x.v && x.v.cfg?.v !== 3)) { grid.replaceChildren(h("p", { class: "msg" }, "אחד החודשים נוצר בפורמט ישן ועדיין לא עודכן. המנהל צריך ליצור אותו מחדש במסך הניהול.")); stats.replaceChildren(); hero.replaceChildren(); hero.className = ""; return; }
+      const hs = stf ? staffHalf : volHalf, halves = [];
+      const dn = days.map(d => { const e = es[ms.findIndex(q => q[0] === d.getFullYear() && q[1] === d.getMonth())]; return { d, sh: [1, 2, 3].map(i => e?.v?.shifts?.[`d${d.getDate()}_s${i}`]) }; });
       let gapN = 0, mineN = 0;
-      const row = (s, i, d) => {
-        const en = Object.entries(s.s || {}).sort((p, q) => p[0] === user.uid ? -1 : q[0] === user.uid ? 1 : String(p[1].n || "").localeCompare(String(q[1].n || ""), "he"));
-        const me = !!s.s?.[user.uid], ms_ = miss(s), st = ms_ ? shiftState(s) : 0, nd = need(s) > 0, pst = past(s), t0 = startMs(s);
-        if (ms_) gapN++; if (!pst && (stf ? en.length : me)) mineN += stf ? en.length : 1;
-        const names = en.flatMap(([u, e], k) => [k ? ", " : null, u === user.uid ? h("span", { class: "me" }, "אני") : (e.n || "—"), e.h === "a" || e.h === "b" ? h("small", { class: "hh" }, e.h === "a" ? " (חצי א׳)" : " (חצי ב׳)") : null]);
-        return h("button", { class: "wsh" + (ms_ ? " s" + st : "") + (me ? " mine" : "") + (nd ? "" : " pn"), onclick: () => openDay(d.getFullYear(), d.getMonth(), d.getDate(), i),
-          "aria-label": `${NAMES[i]}, ${d.toLocaleDateString("he-IL", { weekday: "long", day: "numeric", month: "long" })}${me ? ", אני רשום" : ""}${ms_ ? `, חסרים ${ms_}` : ""}${en.length ? `, משובצים: ${en.map(([, e]) => e.n).join(", ")}` : ""}` },
-          h("i", { class: "wdt", "aria-hidden": "true" }),
-          h("span", { class: "wm" }, h("span", { class: "wt" }, h("b", {}, NAMES[i].replace("משמרת ", "")), h("small", {}, tr(t0, t0 + 8 * 36e5), pre(i))),
-            en.length ? h("span", { class: "wn" }, names) : h("span", { class: "wnone" }, pst ? "ללא משובצים" : nd ? "אין משובצים עדיין" : "—")),
-          ms_ ? h("span", { class: "ws" }, `חסרים ${ms_}`) : null);
-      };
-      const secs = days.map(d => {
-        const e = es[ms.findIndex(q => q[0] === d.getFullYear() && q[1] === d.getMonth())], sh = [1, 2, 3].map(i => e?.v?.shifts?.[`d${d.getDate()}_s${i}`]), has = sh.some(Boolean), isT = d.toDateString() === tdy;
-        const dm = sh.reduce((t, s) => t + (s ? miss(s) : 0), 0), dst = has ? Math.max(...sh.filter(Boolean).map(shiftState)) : 0;
-        return h("section", { class: "wdy" + (isT ? " today" : "") + (has && sh.filter(Boolean).every(past) ? " past" : "") },
-          h("header", {}, h("i", { class: "wdt", "aria-hidden": "true" }), h("b", {}, d.toLocaleDateString("he-IL", { weekday: "long" })), h("span", {}, `${d.getDate()}.${d.getMonth() + 1}`), isT ? h("em", {}, "היום") : null, dm ? h("small", { class: "s" + dst }, `חסרים ${dm}`) : null),
-          has ? sh.map((s, i) => s ? row(s, i, d) : null) : h("p", { class: "wnone" }, "אין משמרות"));
+      for (const { sh } of dn) for (const s of sh) { halves.push(hs(s, "a"), hs(s, "b")); if (s) { if (miss(s) > 0) gapN++; if (!past(s)) { const c = Object.keys(s.s || {}).length; if (stf) mineN += c; else if (s.s?.[user.uid]) mineN++; } } }
+      const runs = []; for (const st of halves) { const r = runs[runs.length - 1]; if (r && r.st === st) r.n++; else runs.push({ st, n: 1 }); }   // neighbours with the same state become ONE line, also across shift and day borders
+      const bar = () => runs.map(r => h("i", { class: "wb " + (r.st || ""), style: `grid-column:span ${r.n}`, "aria-hidden": "true" }));
+      const sc = h("div", { class: "wsc", role: "region", "aria-label": "טבלת משמרות שבועית, גללו הצידה" });
+      const jump = (k, smooth) => { const el = sc.querySelector(`[data-k="${k}"]`); if (el) sc.scrollBy({ left: el.getBoundingClientRect().right - sc.getBoundingClientRect().right, behavior: smooth ? "smooth" : "auto" }); };
+      const sn = n => { const p = String(n || "").trim().split(/\s+/); return p.length > 1 ? `${p[0]} ${p[p.length - 1][0]}׳` : p[0] || "—"; };
+      const cells = [], tIdx = days.findIndex(d => d.toDateString() === tdy);
+      dn.forEach(({ d, sh }, k) => {
+        const dm = sh.reduce((t, s) => t + (s ? miss(s) : 0), 0), dst = Math.max(0, ...sh.filter(Boolean).map(shiftState)), isT = k === tIdx, pd = sh.some(Boolean) && sh.filter(Boolean).every(past);
+        cells.push(h("button", { class: "wdh" + (isT ? " t" : "") + (pd ? " past" : ""), "data-k": k, onclick: () => openDay(d.getFullYear(), d.getMonth(), d.getDate()) }, h("b", {}, d.toLocaleDateString("he-IL", { weekday: "long" })), h("span", {}, `${d.getDate()}.${d.getMonth() + 1}`), isT ? h("em", {}, "היום") : null, dm ? h("small", { class: "s" + dst }, `חסרים ${dm}`) : null));
       });
-      grid.replaceChildren(...secs);
+      dn.forEach(({ sh }, k) => sh.forEach((s, i) => cells.push(h("div", { class: "wsn" + (i === 0 ? " ds" : "") + (k === tIdx ? " t" : "") + (sh.some(Boolean) && sh.filter(Boolean).every(past) ? " past" : "") }, NAMES[i].replace("משמרת ", ""), h("small", {}, s ? tr(startMs(s), startMs(s) + 8 * 36e5) : "")))));
+      cells.push(...bar());
+      dn.forEach(({ d, sh }, k) => sh.forEach((s, i) => {
+        const pd = sh.some(Boolean) && sh.filter(Boolean).every(past), base = (i === 0 ? " ds" : "") + (k === tIdx ? " t" : "") + (pd ? " past" : "");
+        if (!s) { cells.push(h("div", { class: "wdt" + base }, h("span", { class: "wnone" }, "—"))); return; }
+        const en = Object.entries(s.s || {}).sort((p, q) => p[0] === user.uid ? -1 : q[0] === user.uid ? 1 : String(p[1].n || "").localeCompare(String(q[1].n || ""), "he")), ms_ = miss(s), me = !!s.s?.[user.uid];
+        cells.push(h("button", { class: "wdt" + base + (me ? " me" : ""), onclick: () => openDay(d.getFullYear(), d.getMonth(), d.getDate(), i),
+          "aria-label": `${NAMES[i]}, ${d.toLocaleDateString("he-IL", { weekday: "long", day: "numeric", month: "long" })}${me ? ", אני רשום" : ""}${ms_ ? `, חסרים ${ms_}` : ""}${en.length ? `, משובצים: ${en.map(([, e]) => e.n).join(", ")}` : ""}` },
+          ms_ ? h("span", { class: "wg s" + shiftState(s) }, `חסרים ${ms_}`) : en.length ? h("span", { class: "wg" }, en.length === 1 ? "משובץ אחד" : `${en.length} משובצים`) : h("span", { class: "wnone" }, "—"),
+          en.map(([u, e]) => h("span", { class: "wp" + (u === user.uid ? " me" : "") }, u === user.uid ? "אני" : sn(e.n), e.h === "a" || e.h === "b" ? h("small", {}, e.h === "a" ? " א׳" : " ב׳") : null))));
+      }));
+      sc.append(h("div", { class: "wtab" }, cells));
+      const ov = h("div", { class: "wov" }, h("div", { class: "wbar", "aria-hidden": "true" }, bar()),
+        h("div", { class: "wdl" }, days.map((d, k) => h("button", { class: "wdb" + (k === tIdx ? " t" : ""), "aria-label": d.toLocaleDateString("he-IL", { weekday: "long", day: "numeric", month: "long" }), onclick: () => jump(k, true) }, h("b", {}, "אבגדהוש"[k]), h("small", {}, String(d.getDate()))))));
+      grid.replaceChildren(ov, sc);
+      if (tIdx > 0) requestAnimationFrame(() => jump(tIdx, false));
       if (mdx) fx(grid, mdx);
       grid._pd = 1; mdx = 0;
       paintHero(nextShift(), gapN);
