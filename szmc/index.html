@@ -561,6 +561,7 @@ main.hm .tk.none:before,main.hm .tk.none:after{display:none}
 main.hm .tk.none .tb{border:0}
 main.hm .tk .go{justify-self:center;margin-top:12px;padding:10px 20px;border:0;border-radius:99px;background:var(--br);color:var(--on);font:inherit;font-size:.85rem;font-weight:700}
 
+main.hm{--gl:color-mix(in srgb,var(--mut) 40%,var(--sf))}
 main.hm .mcard{overflow:hidden;border-radius:18px;background:var(--sf);box-shadow:var(--sh)}
 main.hm .mcard .nav{display:flex;justify-content:space-between;align-items:center;margin:0;padding:12px 16px 8px}
 main.hm .mcard .nav h2{display:flex;align-items:baseline;gap:6px;margin:0;font-size:1.45rem;font-weight:700;letter-spacing:-.4px}
@@ -572,13 +573,13 @@ main.hm .nv .tdy{width:auto;height:30px;padding:0 12px;margin-inline-end:6px;bor
 main.hm .nv .tdy[hidden]{display:none}
 
 main.hm .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin:0 0 -1px;padding:0}
-main.hm .grid>.wd,main.hm .grid>.bk,main.hm .grid>.sk{border-top:1px solid var(--ln);border-left:1px solid var(--ln);border-radius:0}
+main.hm .grid>.wd,main.hm .grid>.bk,main.hm .grid>.sk{border-top:1px solid var(--gl);border-left:1px solid var(--gl);border-radius:0}
 main.hm .grid>.wd{padding:7px 0;font-size:.72rem;font-weight:600;color:var(--mut);text-align:center}
 main.hm .grid>.bk,main.hm .grid>.sk{min-height:64px}
 main.hm .grid>.sk{aspect-ratio:auto;margin:0}
-main.hm .grid>:nth-child(7n){border-left:0}
-main.hm .day{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;aspect-ratio:auto;min-height:64px;padding:6px;gap:0;border:0;border-top:1px solid var(--ln);border-left:1px solid var(--ln);border-radius:0;background:none;box-shadow:none;text-align:start;color:var(--tx)}
-main.hm .grid>.day:nth-child(7n){border-left:0}
+main.hm .grid>:nth-child(7n+1){border-right:1px solid var(--gl)}
+main.hm .day{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;aspect-ratio:auto;min-height:64px;padding:6px;gap:0;border:0;border-top:1px solid var(--gl);border-left:1px solid var(--gl);border-radius:0;background:none;box-shadow:none;text-align:start;color:var(--tx)}
+main.hm .grid>.day:nth-child(7n+1){border-right:1px solid var(--gl)}
 main.hm .day>b{align-self:flex-start;min-width:22px;height:22px;line-height:22px;padding:0;border-radius:11px;background:none;font-size:.82rem;font-weight:600;text-align:center}
 main.hm .day.today>b{background:var(--br);color:var(--on)}
 main.hm .day.past>b{font-weight:500;color:var(--mut)}
@@ -595,13 +596,13 @@ main.hm .hf u{flex:1;text-decoration:none;background:var(--br)}
 main.hm :is(.cp,.lgd) :is(i,u).pm{background:var(--mn)}
 main.hm :is(.cp,.lgd) :is(i,u).p1{background:var(--am)}
 main.hm :is(.cp,.lgd) :is(i,u).p2{background:repeating-linear-gradient(135deg,var(--rd) 0 4px,color-mix(in srgb,var(--rd) 60%,var(--sf)) 4px 7px)}
-main.hm :is(.cp,.lgd) :is(i,u).pn{background:transparent;box-shadow:inset 0 0 0 1px var(--ln)}
+main.hm :is(.cp,.lgd) :is(i,u).pn{background:transparent;box-shadow:inset 0 0 0 1px var(--gl)}
 main.hm :is(.cp,.lgd) i.hf{display:flex;overflow:hidden;background:none;box-shadow:none}
 main.hm .cp i.nx{outline:2px solid var(--tx);outline-offset:1px}
 main.hm .day.pgc .cp i{animation:cpin calc(.45s*var(--sp)) var(--e-out) backwards;animation-delay:calc(var(--i,0)*28ms);transform-origin:right}
 @keyframes cpin{from{transform:scaleX(0);opacity:0}}
 
-main.hm .lgd{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:6px;padding:12px 12px 14px;font-size:.74rem;white-space:nowrap;color:var(--mut)}
+main.hm .lgd{border-top:1px solid var(--gl);display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:6px;padding:12px 12px 14px;font-size:.74rem;white-space:nowrap;color:var(--mut)}
 main.hm .lgd span{display:inline-flex;align-items:center;gap:4px}
 main.hm .lgd i{width:14px;height:7px}
 @media (max-width:400px){main.hm .lgd{padding:12px 8px 14px;gap:3px;font-size:.68rem}main.hm .lgd span{gap:3px}main.hm .lgd i{width:10px}}
@@ -653,7 +654,50 @@ main.hm .mcard{touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .act-ch .z em{color:var(--mut);font-weight:500}.act-ch .z i{background:var(--ln);opacity:1}
 .act-sh{margin:18px 2px 8px;font-size:1rem}
 .act-more{margin-top:8px}
-main.hm .tb .h.gp{justify-self:start;margin-top:4px;padding:3px 11px;border-radius:99px;background:var(--amb);color:var(--am);font-weight:650;font-size:.82rem}
+.act-mo{margin:14px 2px 6px;font-size:.85rem;font-weight:800;color:var(--mut)}
+main.hm .tb .h.gpl{justify-self:center;margin-top:4px;color:var(--am);font-weight:650;font-size:.88rem}
+/* ---------- week view (calendar card): one continuous rail, shifts in sequence morning > evening > night > next morning ---------- */
+main.hm .vsw{display:flex;gap:2px;margin:0 16px 12px;padding:3px;width:max-content;background:var(--tint);border-radius:12px}
+main.hm .vsw button{border:0;background:none;min-height:30px;padding:0 16px;border-radius:9px;font:inherit;font-size:.82rem;font-weight:700;color:var(--mut)}
+main.hm .vsw button.on{background:var(--sf);color:var(--tx);box-shadow:var(--sh)}
+main.hm .mcard.wkmode .nav h2{font-size:1.15rem}
+main.hm .grid.wkv{display:block;position:relative;border:0;margin:0;padding:0 0 6px}
+main.hm .grid.wkv::before{content:"";position:absolute;inset-block:18px 12px;inset-inline-start:27px;width:2px;background:var(--ln);border-radius:1px}
+main.hm .wsk{height:62px;margin:10px 16px;border-radius:12px;background:var(--tint)}
+main.hm .grid.wkv>*{border-left:0;border-right:0}
+main.hm .wdy+.wdy{border-top:1px solid var(--ln)}
+main.hm .wdy>header{position:relative;display:flex;align-items:center;gap:8px;padding:12px 16px 4px 16px;padding-inline-start:52px;font-size:.9rem}
+main.hm .wdy>header span{color:var(--mut)}
+main.hm .wdy>header em{font-style:normal;font-size:.72rem;font-weight:800;color:var(--br);background:var(--tint);border-radius:99px;padding:2px 8px}
+main.hm .wdy>header small{margin-inline-start:auto;font-size:.78rem;font-weight:700;color:var(--am)}
+main.hm .wdy>header small.s2{color:var(--rd)}
+main.hm .wdt{position:absolute;inset-inline-start:22px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--sf);box-shadow:inset 0 0 0 2px var(--gl)}
+main.hm .wdy.today>header .wdt{background:var(--br);box-shadow:none}
+main.hm .wsh{position:relative;display:flex;align-items:flex-start;gap:10px;width:100%;min-height:52px;padding:8px 16px;padding-inline-start:52px;border:0;background:none;font:inherit;color:inherit;text-align:start}
+main.hm .wsh:active{background:var(--tint)}
+main.hm .wsh .wdt{top:14px;inset-inline-start:24px;width:8px;height:8px;background:var(--br);box-shadow:none}
+main.hm .wsh.s1 .wdt{background:var(--am)}
+main.hm .wsh.s2 .wdt{background:var(--rd)}
+main.hm .wsh.pn .wdt{background:var(--sf);box-shadow:inset 0 0 0 1.5px var(--gl)}
+main.hm .wsh.s2{background:var(--rdb)}
+main.hm .wsh.mine{background:color-mix(in srgb,var(--mn) 9%,transparent)}
+main.hm .wsh.mine .wdt{background:var(--mn);box-shadow:none}
+main.hm .wm{flex:1;min-width:0;display:grid;gap:2px}
+main.hm .wt{display:flex;align-items:baseline;gap:8px}
+main.hm .wt b{font-size:.95rem}
+main.hm .wt small{font-size:.76rem;color:var(--mut)}
+main.hm .wn{font-size:.84rem;line-height:1.5}
+main.hm .wn .me{color:var(--mn);font-weight:700}
+main.hm .wn .hh{font-size:.72rem;color:var(--mut)}
+main.hm .wnone{margin:0;font-size:.82rem;color:var(--mut)}
+main.hm .wdy>.wnone{padding:2px 16px 10px;padding-inline-start:52px}
+main.hm .ws{flex:none;font-size:.78rem;font-weight:700;white-space:nowrap;color:var(--mut);padding-top:2px}
+main.hm .wsh.s1 .ws{color:var(--am)}
+main.hm .wsh.s2 .ws{color:var(--rd)}
+main.hm .wdy.past>header,main.hm .wdy.past .wsh{opacity:.55}
+main.hm .lgd .dd{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--br)}
+main.hm .lgd .dd.p1{background:var(--am)}main.hm .lgd .dd.p2{background:var(--rd)}main.hm .lgd .dd.pm{background:var(--mn)}
+main.hm .lgd .dd.pn{background:var(--sf);box-shadow:inset 0 0 0 1.5px var(--gl)}
 </style>
 <style id="chat-ui">
 /* chat UI v1 */
@@ -1701,7 +1745,7 @@ function erudaSync() {
         h("button", { class: "x", "aria-label": "סגירה", onclick: close }, ico("x"))),
       h("nav", { class: "dnav", "aria-label": "תפריט" },
         ...(member?.role === "volunteer" ? [h("button", { class: "ditem", onclick: () => { close(); openActivity(); } }, ico("list"), h("span", { class: "dtt" }, "הפעילות שלי", h("small", { class: "dsub" }, "משמרות, שעות והיסטוריה")), ico("cl"))] : []),
-        h("button", { class: "ditem", onclick: () => { close(); navTab("me"); } }, ico("gear"), h("span", {}, "הגדרות"), ico("cl")),
+        h("button", { class: "ditem", onclick: () => { close(); navTab("me"); } }, ico("gear"), h("span", { class: "dtt" }, "הגדרות", h("small", { class: "dsub" }, "פרופיל, תצוגה והתראות")), ico("cl")),
         ...(isInst() ? [h("button", { class: "ditem", onclick: () => { close(); openVolunteers(); } }, ico("user"), h("span", { class: "dtt" }, "מתנדבים", h("small", { class: "dsub" }, "יומן פעילות")), ico("cl")), h("button", { class: "ditem", onclick: () => { close(); openReports(); } }, ico("list"), h("span", { class: "dtt" }, "דוחות", h("small", { class: "dsub" }, "חודשי ושנתי · צפייה, PDF ו-Excel")), ico("cl"))] : []),
         h("button", { class: "ditem", onclick: () => { close(); openContact(); } }, h("i", { class: "dwrap" }, ico("mail"), alOn("sup") ? h("em", { class: "rdot" }) : null), h("span", { class: "dtt" }, "צור קשר", h("small", { class: "dsub" }, "תמיכה טכנית והצעות ייעול")), ico("cl")),
         ...(member?.role === "admin" ? [h("button", { class: "ditem", onclick: () => { close(); navTab("admin"); } }, h("i", { class: "dwrap" }, ico("shield"), sysSt?.lv === "bad" ? h("em", { class: "rdot" }) : null), h("span", { class: "dtt" }, "מצב מערכת", h("small", { class: "dsub" }, SYS_LBL[sysSt?.lv] || "בודק…")), ico("cl"))] : []),
@@ -2348,11 +2392,11 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
         me.sw ? h("span", { class: "chip gray" }, "ממתינה למסירה") : ico("cl"));
     };
     const kv = (l) => h("div", {}, h("b", {}, "–"), h("span", {}, l)), kA = kv("בוצעו החודש"), kB = kv("שעות החודש"), kC = kv("סה״כ משמרות");
-    const sum = h("button", { class: "act-card act-go kp", "aria-label": "הפעילות שלי, לפירוט מלא", onclick: openActivity }, h("div", { class: "act-hd" }, h("span", {}, "הפעילות שלי"), h("span", {}, "לפירוט מלא ", ico("cl"))), h("div", { class: "act-kpi", style: "--c:3" }, kA, kB, kC));
+    const sum = h("button", { class: "act-card act-go kp", "aria-label": "הפעילות שלי, לפירוט מלא", onclick: openActivity }, h("div", { class: "act-hd" }, h("span", {}, "סיכום פעילות"), h("span", {}, "לפירוט מלא ", ico("cl"))), h("div", { class: "act-kpi", style: "--c:3" }, kA, kB, kC));
     const rec = h("div", {});
-    main.append(...[h("h1", {}, "המשמרות שלי"), sum,
+    main.append(...[h("h1", {}, "הפעילות שלי"), sum, h("h2", { class: "sec" }, "משמרות קרובות"),
       xs.length ? h("p", { class: "mut sm" }, xs.length === 1 ? "משמרת קרובה אחת" : `${xs.length} משמרות קרובות`) : empty("cal", "אין משמרות קרובות", "לא נרשמת למשמרות מהיום והלאה."),
-      ...groups.flatMap(g => [h("h2", { class: "sec" }, mlabel(g.y, g.m)), h("div", { class: "list" }, g.xs.map(row))]),
+      ...groups.flatMap(g => [h("h3", { class: "act-mo" }, mlabel(g.y, g.m)), h("div", { class: "list" }, g.xs.map(row))]),
       rec,
       months.length ? h("p", { class: "mut sm", style: "margin-top:18px" }, `מוצגים החודשים שכבר נטענו: ${months.map(z => mlabel(z.y, z.m)).join(", ")} · נכון ל-${tm(Math.min(...months.map(z => z.t)))}. כדי לכלול חודש נוסף, פתח אותו בלוח (בית).`) : null].filter(c => c != null && c !== false));
     loadHist().then(m => {   // summary + latest completed shifts (one cached read)
@@ -2713,17 +2757,41 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
     main.append(...sect("חשבון", h("button", { class: "btn ghost", style: "margin:0", onclick: async () => { mem.clear(); await pushDetach(); signOut(auth); } }, "יציאה מהחשבון")));
   }
 
+  let brdWk = null;   // week view: the Sunday of the shown week (kept across re-renders)
   function tBoard(main) {
     main.classList.add("hm");
     const stats = h("div", { class: "stats" }), hero = h("div"), title = h("h2"), grid = h("div", { class: "grid" }), info = h("span", { class: "mut sm" });
-    let mdx = 0, seq = 0; const step = (n, dx) => () => { mdx = dx ?? (n > 0 ? -24 : 24); const d = new Date(cur.y, cur.m + n, 1); cur = { y: d.getFullYear(), m: d.getMonth() }; paint(); };
+    let mdx = 0, seq = 0; const step = (n, dx) => () => { mdx = dx ?? (n > 0 ? -24 : 24); if (view === "w") { brdWk = new Date(brdWk.getFullYear(), brdWk.getMonth(), brdWk.getDate() + 7 * n); const mid = new Date(brdWk.getFullYear(), brdWk.getMonth(), brdWk.getDate() + 3); cur = { y: mid.getFullYear(), m: mid.getMonth() }; } else { const d = new Date(cur.y, cur.m + n, 1); cur = { y: d.getFullYear(), m: d.getMonth() }; } paint(); };
     const btnRef = h("button", { class: "lnk", onclick: () => canRefresh() ? paint(true) : toast("אפשר לרענן שוב בעוד מספר שניות") }, "רענן");
-    const todayBtn = h("button", { class: "tdy", hidden: true, onclick: () => { const q = new Date(); mdx = q.getFullYear() * 12 + q.getMonth() > cur.y * 12 + cur.m ? -24 : 24; cur = { y: q.getFullYear(), m: q.getMonth() }; paint(); } }, "היום");
+    const todayBtn = h("button", { class: "tdy", hidden: true, onclick: () => { const q = new Date(); if (view === "w") { const t = sun(q); mdx = t > brdWk ? -24 : 24; brdWk = t; cur = { y: q.getFullYear(), m: q.getMonth() }; paint(); return; } mdx = q.getFullYear() * 12 + q.getMonth() > cur.y * 12 + cur.m ? -24 : 24; cur = { y: q.getFullYear(), m: q.getMonth() }; paint(); } }, "היום");
+    /* ---- view switch: month grid | week rail (choice is remembered on this device) ---- */
+    let view = "m"; try { view = localStorage.getItem("brdView") === "w" ? "w" : "m"; } catch {}
+    const sun = d => new Date(d.getFullYear(), d.getMonth(), d.getDate() - d.getDay());
+    const wkFor = () => { const q = new Date(); return cur.y === q.getFullYear() && cur.m === q.getMonth() ? sun(q) : sun(new Date(cur.y, cur.m, 1)); };
+    if (view === "w" && !brdWk) brdWk = wkFor();
+    const prevB = h("button", { "aria-label": "חודש קודם", onclick: step(-1) }, ico("cr")), nextB = h("button", { "aria-label": "חודש הבא", onclick: step(1) }, ico("cl"));
+    const setView = v => {
+      if (v === view) return;
+      if (v === "w") brdWk = wkFor(); else { const mid = new Date(brdWk.getFullYear(), brdWk.getMonth(), brdWk.getDate() + 3); cur = { y: mid.getFullYear(), m: mid.getMonth() }; }
+      view = v; try { localStorage.setItem("brdView", v); } catch {}
+      mdx = 0; paint();
+    };
+    const vsw = h("div", { class: "vsw", role: "tablist", "aria-label": "תצוגת לוח" }, h("button", { role: "tab", onclick: () => setView("m") }, "חודש"), h("button", { role: "tab", onclick: () => setView("w") }, "שבוע"));
+    const lgd = h("div", { class: "lgd" });
+    const legM = () => (isStaff() ? [h("span", {}, h("i", { class: "pm" }), "חוסר שהתמלא"), h("span", {}, h("i"), "מתנדב משובץ"), h("span", {}, h("i", { class: "p1" }), "חוסר"), h("span", {}, h("i", { class: "p2" }), "דחוף"), h("span", {}, h("i", { class: "pn" }), "ריק")] : [h("span", {}, h("i"), "מאויש"), h("span", {}, h("i", { class: "p1" }), "חוסר"), h("span", {}, h("i", { class: "p2" }), "חוסר דחוף"), h("span", {}, h("i", { class: "pn" }), "ללא דרישה"), h("span", {}, h("i", { class: "pm" }), "אני רשום")]);
+    const legW = () => [h("span", {}, h("b", { class: "dd" }), "מאויש"), h("span", {}, h("b", { class: "dd p1" }), "חוסר"), h("span", {}, h("b", { class: "dd p2" }), "דחוף"), isStaff() ? h("span", {}, h("b", { class: "dd pn" }), "ללא דרישה") : h("span", {}, h("b", { class: "dd pm" }), "אני רשום")];
+    function syncUI() {
+      const w = view === "w";
+      main.querySelector(".mcard")?.classList.toggle("wkmode", w);
+      [...vsw.children].forEach((b, k) => { const on = (k === 1) === w; b.className = on ? "on" : ""; b.setAttribute("aria-selected", String(on)); });
+      prevB.setAttribute("aria-label", w ? "שבוע קודם" : "חודש קודם"); nextB.setAttribute("aria-label", w ? "שבוע הבא" : "חודש הבא");
+      if (lgd.dataset.v !== view) { lgd.dataset.v = view; lgd.replaceChildren(...(w ? legW() : legM())); }
+    }
     const first = String(member?.n || "").trim().split(/\s+/)[0];
     const hr = new Date().getHours(), gt = hr >= 5 && hr < 12 ? ["בוקר טוב", "sun"] : hr >= 12 && hr < 17 ? ["צהריים טובים", "sun"] : hr >= 17 && hr < 22 ? ["ערב טוב", "moon"] : ["לילה טוב", "moon"];
     main.append(...(first ? [h("div", { class: "greet" }, h("span", { class: "gi" }, ico(gt[1])), h("div", { style: "min-width:0" }, h("small", {}, new Date().toLocaleDateString("he-IL", { weekday: "long", day: "numeric", month: "long" }).replace(", ", " · ")), h("h1", {}, gt[0] + ", " + first)), ...(guidePill() ? [h("button", { class: "sty", "aria-label": "מדריך שימוש קצר באפליקציה, חדש. לחצו לצפייה", onclick: openGuide }, h("i", {}, h("span", { class: "pd" }, ico("play")), h("span", { class: "pt" }, h("b", {}, "מדריך קצר"), h("small", {}, "לחצו לצפייה"))), h("em", { class: "nw" }, "חדש"))] : []))] : []), hero, h("section", { class: "mcard", "aria-label": "לוח שיבוצים" },
-        h("div", { class: "nav" }, title, h("div", { class: "nv" }, todayBtn, h("button", { "aria-label": "חודש קודם", onclick: step(-1) }, ico("cr")), h("button", { "aria-label": "חודש הבא", onclick: step(1) }, ico("cl")))), grid,
-        h("div", { class: "lgd" }, ...(isStaff() ? [h("span", {}, h("i", { class: "pm" }), "חוסר שהתמלא"), h("span", {}, h("i"), "מתנדב משובץ"), h("span", {}, h("i", { class: "p1" }), "חוסר"), h("span", {}, h("i", { class: "p2" }), "דחוף"), h("span", {}, h("i", { class: "pn" }), "ריק")] : [h("span", {}, h("i"), "מאויש"), h("span", {}, h("i", { class: "p1" }), "חוסר"), h("span", {}, h("i", { class: "p2" }), "חוסר דחוף"), h("span", {}, h("i", { class: "pn" }), "ללא דרישה"), h("span", {}, h("i", { class: "pm" }), "אני רשום")]))),
+        h("div", { class: "nav" }, title, h("div", { class: "nv" }, todayBtn, prevB, nextB)), vsw, grid,
+        lgd),
       stats, h("div", { class: "hinf" }, info, btnRef));
     swipeMonth(main.querySelector(".mcard"));
     if (!guidePill()) stP.then(m => {   // unseen update stories: same pill spot as the guide
@@ -2786,11 +2854,54 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
           hero.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
         }
       } else if (!inst) {
-        hero.append(h("div", { class: "tb" }, h("div", { class: "t" }, "עדיין אין שיבוץ עתידי"), gapN ? h("div", { class: "h gp" }, `${gapN} משמרות מחכות למתנדבים`) : h("div", { class: "h" }, "כרגע אין חוסרים"),
+        hero.append(h("div", { class: "tb" }, h("div", { class: "t" }, "עדיין אין שיבוץ עתידי"), gapN ? h("div", { class: "h gpl" }, `${gapN} משמרות מחכות למתנדבים`) : h("div", { class: "h" }, "כרגע אין חוסרים"),
           ...(gapN ? [h("button", { class: "go", onclick: () => navTab("gaps") }, "השתבץ עכשיו • מסך חוסרים")] : [])));
       }
     }
+    async function paintWeek(force) {
+      const my = ++seq, now = new Date(), tdy = now.toDateString(), stf = isStaff(), d0 = brdWk, days = Array.from({ length: 7 }, (_, k) => new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + k)), a = days[0], z = days[6];
+      syncUI(); grid.className = "grid wkv";
+      const mn = d => d.toLocaleDateString("he-IL", { month: a.getMonth() === z.getMonth() ? "long" : "short" });
+      title.replaceChildren(...(a.getMonth() === z.getMonth() ? [h("bdi", { dir: "ltr" }, `${a.getDate()}–${z.getDate()}`), ` ${mn(a)}`] : [`${a.getDate()} ${mn(a)} – ${z.getDate()} ${mn(z)}`]), " ", h("span", {}, String(z.getFullYear())));
+      todayBtn.hidden = days.some(d => d.toDateString() === tdy);
+      grid.replaceChildren(...Array.from({ length: 5 }, () => h("div", { class: "wsk" })));
+      const ms = [...new Set(days.map(d => d.getFullYear() * 12 + d.getMonth()))].map(v => [Math.floor(v / 12), v % 12]);   // a week can straddle two months = two month documents (cached like any other)
+      let es;
+      try { es = await Promise.all(ms.map(([y, m]) => load(y, m, force))); }
+      catch { if (my !== seq) return; grid.replaceChildren(h("p", { class: "msg" }, "לא ניתן לטעון את השבוע. בדוק חיבור או הרשאות.")); return; }
+      if (my !== seq) return;
+      info.textContent = `נכון ל-${tm(es[0].t)}${es.some(x => x.stale) ? " (מהמטמון)" : ""}`;
+      if (es.some(x => x.v && x.v.cfg?.v !== 3)) { grid.replaceChildren(h("p", { class: "msg" }, "אחד החודשים נוצר בפורמט ישן ועדיין לא עודכן. המנהל צריך ליצור אותו מחדש במסך הניהול.")); stats.replaceChildren(); hero.replaceChildren(); hero.className = ""; return; }
+      let gapN = 0, mineN = 0;
+      const row = (s, i, d) => {
+        const en = Object.entries(s.s || {}).sort((p, q) => p[0] === user.uid ? -1 : q[0] === user.uid ? 1 : String(p[1].n || "").localeCompare(String(q[1].n || ""), "he"));
+        const me = !!s.s?.[user.uid], ms_ = miss(s), st = ms_ ? shiftState(s) : 0, nd = need(s) > 0, pst = past(s), t0 = startMs(s);
+        if (ms_) gapN++; if (!pst && (stf ? en.length : me)) mineN += stf ? en.length : 1;
+        const names = en.flatMap(([u, e], k) => [k ? ", " : null, u === user.uid ? h("span", { class: "me" }, "אני") : (e.n || "—"), e.h === "a" || e.h === "b" ? h("small", { class: "hh" }, e.h === "a" ? " (חצי א׳)" : " (חצי ב׳)") : null]);
+        return h("button", { class: "wsh" + (ms_ ? " s" + st : "") + (me ? " mine" : "") + (nd ? "" : " pn"), onclick: () => openDay(d.getFullYear(), d.getMonth(), d.getDate(), i),
+          "aria-label": `${NAMES[i]}, ${d.toLocaleDateString("he-IL", { weekday: "long", day: "numeric", month: "long" })}${me ? ", אני רשום" : ""}${ms_ ? `, חסרים ${ms_}` : ""}${en.length ? `, משובצים: ${en.map(([, e]) => e.n).join(", ")}` : ""}` },
+          h("i", { class: "wdt", "aria-hidden": "true" }),
+          h("span", { class: "wm" }, h("span", { class: "wt" }, h("b", {}, NAMES[i].replace("משמרת ", "")), h("small", {}, tr(t0, t0 + 8 * 36e5), pre(i))),
+            en.length ? h("span", { class: "wn" }, names) : h("span", { class: "wnone" }, pst ? "ללא משובצים" : nd ? "אין משובצים עדיין" : "—")),
+          ms_ ? h("span", { class: "ws" }, `חסרים ${ms_}`) : null);
+      };
+      const secs = days.map(d => {
+        const e = es[ms.findIndex(q => q[0] === d.getFullYear() && q[1] === d.getMonth())], sh = [1, 2, 3].map(i => e?.v?.shifts?.[`d${d.getDate()}_s${i}`]), has = sh.some(Boolean), isT = d.toDateString() === tdy;
+        const dm = sh.reduce((t, s) => t + (s ? miss(s) : 0), 0), dst = has ? Math.max(...sh.filter(Boolean).map(shiftState)) : 0;
+        return h("section", { class: "wdy" + (isT ? " today" : "") + (has && sh.filter(Boolean).every(past) ? " past" : "") },
+          h("header", {}, h("i", { class: "wdt", "aria-hidden": "true" }), h("b", {}, d.toLocaleDateString("he-IL", { weekday: "long" })), h("span", {}, `${d.getDate()}.${d.getMonth() + 1}`), isT ? h("em", {}, "היום") : null, dm ? h("small", { class: "s" + dst }, `חסרים ${dm}`) : null),
+          has ? sh.map((s, i) => s ? row(s, i, d) : null) : h("p", { class: "wnone" }, "אין משמרות"));
+      });
+      grid.replaceChildren(...secs);
+      if (mdx) fx(grid, mdx);
+      grid._pd = 1; mdx = 0;
+      paintHero(nextShift(), gapN);
+      stats.replaceChildren(h("div", { class: "stat" }, h("b", {}, String(mineN)), h("span", {}, stf ? "משובצים למשמרות הבאות" : "המשמרות הקרובות שלי")),
+        h("button", { class: "stat" + (gapN ? " warn" : ""), onclick: () => navTab("gaps") }, h("b", {}, String(gapN)), h("span", {}, "משמרות עם חוסר")));
+    }
     async function paint(force) {
+      if (view === "w") return paintWeek(force);
+      grid.className = "grid"; syncUI();
       const { y, m } = cur, now = new Date(), my = ++seq;
       title.replaceChildren(new Date(y, m, 1).toLocaleDateString("he-IL", { month: "long" }), " ", h("span", {}, String(y))); todayBtn.hidden = y === now.getFullYear() && m === now.getMonth();
       grid.replaceChildren(...Array.from({ length: 35 }, () => h("div", { class: "sk" })));
