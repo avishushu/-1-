@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>סידור משמרות שבועי</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #334155;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --ok: #10b981;
+      --ok-bg: rgba(16, 185, 129, 0.14);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.16);
+      --err: #ef4444;
+      --err-bg: rgba(239, 68, 68, 0.18);
+      --accent: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 10px;
+      max-width: 480px;
+      margin: 0 auto;
+      overflow-x: hidden;
+    }
+
+    /* סרגל עליון וסיכום */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 6px;
+    }
+
+    .week-title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .filter-btn.active {
+      background: var(--err-bg);
+      border-color: var(--err);
+      color: #fca5a5;
+      font-weight: 600;
+    }
+
+    /* מדדי מצב מהירים */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1rem;
+      font-weight: 800;
+      display: block;
+    }
+
+    .stat-val.danger { color: var(--err); }
+    .stat-val.warn { color: var(--warn); }
+    .stat-val.ok { color: var(--ok); }
+
+    .stat-lbl {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    /* כותרות טבלה */
+    .grid-header {
+      display: grid;
+      grid-template-columns: 44px repeat(3, 1fr);
+      gap: 4px;
+      margin-bottom: 4px;
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* שורות הימים */
+    .week-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .day-row {
+      display: grid;
+      grid-template-columns: 44px repeat(3, 1fr);
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.1s;
+    }
+
+    .day-row.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .day-row.hidden {
+      display: none;
+    }
+
+    /* עמודת יום */
+    .day-cell {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      border-left: 1px solid var(--border);
+      padding-left: 2px;
+      position: relative;
+    }
+
+    .day-name {
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .day-date {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+    }
+
+    .seam-badge {
+      margin-top: 2px;
+      font-size: 0.58rem;
+      background: var(--err);
+      color: #fff;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    /* תא משמרת מחולק ל-2 חצאים */
+    .shift-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .half-slot {
+      border-radius: 4px;
+      padding: 2px 4px;
+      font-size: 0.65rem;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .half-slot.ok {
+      background: var(--ok-bg);
+      color: #a7f3d0;
+      border-right: 3px solid var(--ok);
+    }
+
+    .half-slot.deficit {
+      background: var(--err-bg);
+      color: #fecaca;
+      border-right: 3px solid var(--err);
+      font-weight: 700;
+    }
+
+    .half-slot.seam-link {
+      outline: 1px dashed var(--warn);
+    }
+
+    .slot-names {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .slot-tag {
+      font-size: 0.6rem;
+      background: var(--err);
+      color: white;
+      padding: 0 3px;
+      border-radius: 3px;
+      margin-right: 2px;
+      flex-shrink: 0;
+    }
+
+    /* כרטיס פירוט יום נבחר */
+    .detail-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .detail-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .detail-shifts {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .detail-shift-box {
+      background: rgba(15, 23, 42, 0.5);
+      border-radius: 6px;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+    }
+
+    .detail-shift-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .detail-half-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      padding: 2px 0;
+    }
+
+    .missing-text {
+      color: #fca5a5;
+      font-weight: 700;
+    }
+
+    .ok-text {
+      color: #6ee7b7;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="week-title">לוח שבועי • 14–20 דצמבר</div>
+    <button id="toggleDeficitBtn" class="filter-btn">הצג רק ימים עם חוסר</button>
+  </div>
+
+  <div class="stats-strip">
+    <div class="stat-card">
+      <span id="statTotalDeficits" class="stat-val danger">0</span>
+      <span class="stat-lbl">חצאי משמרת חסרים</span>
+    </div>
+    <div class="stat-card">
+      <span id="statSeamCount" class="stat-val warn">0</span>
+      <span class="stat-lbl">רצפי חוסר (תפרים)</span>
+    </div>
+    <div class="stat-card">
+      <span id="statFullDays" class="stat-val ok">0/7</span>
+      <span class="stat-lbl">ימים מאוישים מלא</span>
+    </div>
+  </div>
+
+  <div class="grid-header">
+    <div>יום</div>
+    <div>בוקר</div>
+    <div>ערב</div>
+    <div>לילה</div>
+  </div>
+
+  <div id="weekGrid" class="week-grid"></div>
+
+  <div id="detailPanel" class="detail-panel"></div>
+
+  <script>
+    // מבנה נתונים שבועי: לכל משמרת תקן נדרש (required) ושני מערכי חצאים (h1, h2)
+    const weekData = [
+      {
+        id: 'sun', dayName: "א'", date: '14/12',
+        shifts: {
+          morning: { required: 2, h1: ['דני', 'נועה'], h2: ['דני', 'נועה'] },
+          evening: { required: 2, h1: ['יואב', 'רוני'], h2: ['יואב', 'רוני'] },
+          night:   { required: 2, h1: ['תומר', 'מאיה'], h2: ['תומר'] } // חוסר בחצי שני של לילה
+        }
+      },
+      {
+        id: 'mon', dayName: "ב'", date: '15/12',
+        shifts: {
+          morning: { required: 2, h1: ['שירה'], h2: ['עידן', 'שירה'] }, // חוסר בחצי ראשון של בוקר -> יוצר תפר עם א' לילה!
+          evening: { required: 2, h1: ['דני', 'נועה'], h2: ['דני', 'נועה'] },
+          night:   { required: 2, h1: ['יואב', 'רוני'], h2: ['יואב', 'רוני'] }
+        }
+      },
+      {
+        id: 'tue', dayName: "ג'", date: '16/12',
+        shifts: {
+          morning: { required: 2, h1: ['תומר', 'מאיה'], h2: ['תומר', 'מאיה'] },
+          evening: { required: 2, h1: ['עידן', 'שירה'], h2: ['עידן'] }, // חוסר בחצי שני ערב
+          night:   { required: 2, h1: ['דני', 'נועה'], h2: ['דני', 'נועה'] }
+        }
+      },
+      {
+        id: 'wed', dayName: "ד'", date: '17/12',
+        shifts: {
+          morning: { required: 2, h1: ['יואב', 'רוני'], h2: ['יואב', 'רוני'] },
+          evening: { required: 2, h1: ['תומר', 'מאיה'], h2: ['תומר', 'מאיה'] },
+          night:   { required: 2, h1: ['עידן', 'שירה'], h2: ['עידן', 'שירה'] }
+        }
+      },
+      {
+        id: 'thu', dayName: "ה'", date: '18/12',
+        shifts: {
+          morning: { required: 2, h1: ['דני', 'נועה'], h2: ['דני', 'נועה'] },
+          evening: { required: 2, h1: ['יואב', 'רוני'], h2: ['יואב', 'רוני'] },
+          night:   { required: 2, h1: [], h2: ['תומר'] } // חוסר כפול בלילה
+        }
+      },
+      {
+        id: 'fri', dayName: "ו'", date: '19/12',
+        shifts: {
+          morning: { required: 2, h1: ['מאיה', 'שירה'], h2: ['מאיה', 'שירה'] },
+          evening: { required: 2, h1: ['עידן', 'רוני'], h2: ['עידן', 'רוני'] },
+          night:   { required: 2, h1: ['דני', 'יואב'], h2: ['דני', 'יואב'] }
+        }
+      },
+      {
+        id: 'sat', dayName: "ש'", date: '20/12',
+        shifts: {
+          morning: { required: 2, h1: ['תומר', 'נועה'], h2: ['תומר', 'נועה'] },
+          evening: { required: 2, h1: ['מאיה', 'שירה'], h2: ['מאיה', 'שירה'] },
+          night:   { required: 2, h1: ['עידן', 'רוני'], h2: ['עידן', 'רוני'] }
+        }
+      }
+    ];
+
+    const shiftKeys = ['morning', 'evening', 'night'];
+    const shiftLabels = { morning: 'בוקר', evening: 'ערב', night: 'לילה' };
+
+    let selectedDayId = 'sun';
+    let filterDeficitsOnly = false;
+
+    // אלגוריתם ניתוח חוסרים וזיהוי רצפי חוסר (תפרים) בין חצאי משמרות עוקבים
+    function analyzeWeek(data) {
+      const timeline = [];
+      let totalDeficitSlots = 0;
+      let fullDaysCount = 0;
+
+      data.forEach((day, dIdx) => {
+        let dayHasDeficit = false;
+        day.hasSeamAlert = false;
+
+        shiftKeys.forEach((sKey) => {
+          const shift = day.shifts[sKey];
+          ['h1', 'h2'].forEach((hKey) => {
+            const deficit = Math.max(0, shift.required - shift[hKey].length);
+            if (deficit > 0) {
+              totalDeficitSlots++;
+              dayHasDeficit = true;
+            }
+            timeline.push({
+              dayIdx: dIdx,
+              dayId: day.id,
+              shiftKey: sKey,
+              halfKey: hKey,
+              deficit,
+              isSeam: false
+            });
+          });
+        });
+
+        day.hasDeficit = dayHasDeficit;
+        if (!dayHasDeficit) fullDaysCount++;
+      });
+
+      // בדיקת רצפים עוקבים בציר הזמן (למשל סוף לילה א' + תחילת בוקר ב')
+      let seamSequences = 0;
+      const seamMap = {};
+
+      for (let i = 0; i < timeline.length - 1; i++) {
+        const curr = timeline[i];
+        const next = timeline[i + 1];
+        if (curr.deficit > 0 && next.deficit > 0) {
+          if (!curr.isSeam) seamSequences++;
+          curr.isSeam = true;
+          next.isSeam = true;
+          data[curr.dayIdx].hasSeamAlert = true;
+          data[next.dayIdx].hasSeamAlert = true;
+        }
+      }
+
+      timeline.forEach(item => {
+        seamMap[`${item.dayId}_${item.shiftKey}_${item.halfKey}`] = item.isSeam;
+      });
+
+      return { totalDeficitSlots, seamSequences, fullDaysCount, seamMap };
+    }
+
+    function renderSlotHTML(dayId, shiftKey, halfKey, shiftObj, seamMap) {
+      const names = shiftObj[halfKey];
+      const deficit = Math.max(0, shiftObj.required - names.length);
+      const isSeam = seamMap[`${dayId}_${shiftKey}_${halfKey}`];
+      const halfLabel = halfKey === 'h1' ? "א'" : "ב'";
+
+      const statusClass = deficit > 0 ? 'deficit' : 'ok';
+      const seamClass = isSeam ? 'seam-link' : '';
+      const displayNames = names.length ? names.join(', ') : 'ריק';
+
+      return `
+        <div class="half-slot ${statusClass} ${seamClass}" title="חצי ${halfLabel}: ${displayNames}">
+          <span class="slot-names">${displayNames}</span>
+          ${deficit > 0 ? `<span class="slot-tag">-${deficit}</span>` : ''}
+        </div>
+      `;
+    }
+
+    function renderDetailPanel(day, seamMap) {
+      const panel = document.getElementById('detailPanel');
+      const shiftsHTML = shiftKeys.map(sKey => {
+        const s = day.shifts[sKey];
+        const def1 = Math.max(0, s.required - s.h1.length);
+        const def2 = Math.max(0, s.required - s.h2.length);
+        const seam1 = seamMap[`${day.id}_${sKey}_h1`];
+        const seam2 = seamMap[`${day.id}_${sKey}_h2`];
+
+        return `
+          <div class="detail-shift-box">
+            <div class="detail-shift-name">משמרת ${shiftLabels[sKey]} (תקן: ${s.required})</div>
+            <div class="detail-half-row">
+              <span>חצי ראשון: ${s.h1.join(', ') || 'אין משובצים'}</span>
+              <span class="${def1 > 0 ? 'missing-text' : 'ok-text'}">
+                ${def1 > 0 ? `חסר ${def1}${seam1 ? ' (רצף!)' : ''}` : 'תקין'}
+              </span>
+            </div>
+            <div class="detail-half-row">
+              <span>חצי שני: ${s.h2.join(', ') || 'אין משובצים'}</span>
+              <span class="${def2 > 0 ? 'missing-text' : 'ok-text'}">
+                ${def2 > 0 ? `חסר ${def2}${seam2 ? ' (רצף!)' : ''}` : 'תקין'}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      panel.innerHTML = `
+        <div class="detail-header">
+          <span class="detail-title">פירוט יום ${day.dayName} (${day.date})</span>
+          <span style="font-size:0.75rem; color: var(--text-muted)">
+            ${day.hasDeficit ? 'נדרשת השלמה' : 'מאויש מלא'}
+          </span>
+        </div>
+        <div class="detail-shifts">${shiftsHTML}</div>
+      `;
+    }
+
+    function renderApp() {
+      const analysis = analyzeWeek(weekData);
+
+      document.getElementById('statTotalDeficits').textContent = analysis.totalDeficitSlots;
+      document.getElementById('statSeamCount').textContent = analysis.seamSequences;
+      document.getElementById('statFullDays').textContent = `${analysis.fullDaysCount}/7`;
+
+      const grid = document.getElementById('weekGrid');
+      grid.innerHTML = '';
+
+      weekData.forEach(day => {
+        const row = document.createElement('div');
+        row.className = 'day-row';
+        if (day.id === selectedDayId) row.classList.add('selected');
+        if (filterDeficitsOnly && !day.hasDeficit) row.classList.add('hidden');
+
+        row.innerHTML = `
+          <div class="day-cell">
+            <span class="day-name">${day.dayName}</span>
+            <span class="day-date">${day.date}</span>
+            ${day.hasSeamAlert ? `<span class="seam-badge">רצף</span>` : ''}
+          </div>
+          ${shiftKeys.map(sKey => `
+            <div class="shift-cell">
+              ${renderSlotHTML(day.id, sKey, 'h1', day.shifts[sKey], analysis.seamMap)}
+              ${renderSlotHTML(day.id, sKey, 'h2', day.shifts[sKey], analysis.seamMap)}
+            </div>
+          `).join('')}
+        `;
+
+        row.addEventListener('click', () => {
+          selectedDayId = day.id;
+          renderApp();
+        });
+
+        grid.appendChild(row);
+      });
+
+      const currentDay = weekData.find(d => d.id === selectedDayId) || weekData[0];
+      renderDetailPanel(currentDay, analysis.seamMap);
+    }
+
+    document.getElementById('toggleDeficitBtn').addEventListener('click', (e) => {
+      filterDeficitsOnly = !filterDeficitsOnly;
+      e.target.classList.toggle('active', filterDeficitsOnly);
+      renderApp();
+    });
+
+    renderApp();
+  </script>
+</body>
+</html>
