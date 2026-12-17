@@ -184,6 +184,7 @@ a.legal{color:var(--br);font-weight:700;text-decoration:underline;text-underline
 .ntx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.ntx b{font-size:.98rem}.ntx span{color:var(--mut);font-size:.9rem;line-height:1.45}.ntm{color:var(--mut);font-size:.75rem;flex:none;margin-top:3px;padding-inline-end:16px}
 .nlist .empty .ico{display:block;margin:0 auto 10px}.nlist .empty b{display:block;margin-bottom:4px}
 .nfoot{display:flex;flex-direction:column;gap:2px;margin-top:6px}.nfoot .btn{margin-top:10px}.nfoot .btn[hidden]{display:none}
+.ntools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 4px}.nbt{min-width:0;height:44px;padding:0 10px;border-radius:12px;border:0;background:var(--tint);color:var(--br);display:flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:.9rem;font-weight:700;white-space:nowrap}.nbt .ico{width:20px;height:20px;flex:none}.nbt span{overflow:hidden;text-overflow:ellipsis}.nbt.del{background:var(--rdb);color:var(--rd)}.nbt:disabled{opacity:.4}.nbt:not(:disabled):active{transform:scale(.97)}
 .drawer{background:var(--bg);width:min(82vw,300px);overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px;padding:calc(16px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));border-radius:0 20px 20px 0;box-shadow:0 0 40px rgba(0,0,0,.3);animation:dslide .28s cubic-bezier(.2,.8,.2,1)}
 @keyframes dslide{from{transform:translateX(-100%);opacity:.85}}
 .dtop{display:flex;align-items:center;gap:12px;padding:0 6px 16px;margin-bottom:4px;border-bottom:1px solid var(--ln)}.dtop .av{width:46px;height:46px;font-size:1rem;background:linear-gradient(135deg,var(--br),var(--br2));color:var(--on)}
@@ -198,6 +199,7 @@ a.legal{color:var(--br);font-weight:700;text-decoration:underline;text-underline
 .back{position:fixed;inset:0;z-index:10;background:rgba(5,15,30,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:var(--bg);width:100%;max-width:560px;max-height:90vh;overflow:auto;border-radius:22px 22px 0 0;border:1.5px solid var(--ln);border-bottom:0;border-color:color-mix(in srgb,var(--mut) 55%,transparent);border-bottom-width:0;padding:8px 16px calc(20px + env(safe-area-inset-bottom));animation:up .22s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:.6}}
+.back,.sheet,.dlg{overscroll-behavior:contain}
 .grab{width:40px;height:4px;border-radius:2px;background:var(--ln);margin:4px auto 12px;touch-action:none}
 .back,.sheet{overscroll-behavior:contain}
 .sheet.dsh{display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}
@@ -225,6 +227,29 @@ a.legal{color:var(--br);font-weight:700;text-decoration:underline;text-underline
 .pips.st .cap i.p1::after,.pips.st .cap i.p2::after{width:2px;height:6px;background:linear-gradient(var(--on) 3.5px,transparent 3.5px 4.5px,var(--on) 4.5px)}
 .sbody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -3px;padding:0 3px calc(20px + env(safe-area-inset-bottom))}
 .spane{display:grid}.spanel{grid-area:1/1;min-width:0}.spanel.off{visibility:hidden}
+/* volunteer day sheet: one flat list, a row per shift */
+.dsh.vol .spane{display:block;padding-top:2px}
+.vsum{flex:none;margin:4px 2px 0;font-weight:600}
+.vrow{padding:22px 2px 18px;border-top:1px solid color-mix(in srgb,var(--mut) 30%,var(--ln))}.vrow:first-child{border-top:0}.vrow.end,.vrow.none{opacity:.5}
+.vh{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px}.vt{min-width:0;display:flex;align-items:baseline;gap:10px}.vt b{font-size:1.25rem;font-weight:800;line-height:1.15;color:var(--br)}.vt small{margin:0;color:var(--mut);font-weight:600;font-size:.84rem}
+.vst{display:inline-flex;align-items:center;gap:5px;color:var(--mut);font-weight:700;font-size:.88rem;flex:none}.vst.mine{color:var(--mn)}.vst .ico{width:16px;height:16px}
+.vbtn{flex:none;min-height:38px;padding:0 22px;border:0;border-radius:10px;background:var(--br);color:var(--on);font-weight:700;font-size:.92rem}.vbtn.gap{background:var(--am)}.vbtn.red{background:var(--rd)}.vbtn:disabled{opacity:.45}
+.vg{flex:none;font-weight:700}.vg.gap{color:var(--am)}.vg.red{color:var(--rd)}
+.vlb{display:flex;align-items:center;gap:8px;margin:4px 2px 0;font-size:.8rem;font-weight:800;color:var(--mut)}
+.vrow .wl{background:none;border:0;padding:0;margin-top:0}.vrow .who{padding:9px 0;border-top:0}
+.vjoin{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;font-size:.9rem;color:var(--mut)}
+.vsplit{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-top:8px}
+.vsc{min-width:0}.vsh{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:38px}.vsl2{min-width:0}.vsl2 b{display:block;font-size:.88rem;color:var(--tx)}.vsl2 small{display:block;color:var(--mut);font-size:.76rem;font-weight:600}
+.vbtn.sm{min-height:34px;padding:0 14px;font-size:.86rem}
+.vtrk{height:6px;border-radius:99px;background:color-mix(in srgb,var(--br) 18%,transparent);overflow:hidden;margin-top:8px}.vtrk i{display:block;height:100%;border-radius:99px;background:var(--br)}
+.vtrk.gap{background:color-mix(in srgb,var(--am) 24%,transparent)}.vtrk.gap i{background:var(--am)}.vtrk.red{background:color-mix(in srgb,var(--rd) 24%,transparent)}.vtrk.red i{background:var(--rd)}
+.vss{margin-top:6px;font-size:.78rem;color:var(--mut);font-weight:600}.vss .vg{font-size:.78rem}
+.cl{display:flex;align-items:center;gap:6px}.cl .d{color:var(--mut);font-size:.7rem;line-height:1}
+.vcp{display:flex;flex:none;width:44px;height:12px;border-radius:6px;overflow:hidden;background:var(--ln)}
+.vrow>:not(.vh){margin-inline-start:44px}   /* everything under a shift title is indented so the titles stand out */.vcp i{flex:1;display:block}.vcp i.f{background:var(--br)}
+.vjt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lock.nx{font-weight:700;background:color-mix(in srgb,var(--am) 16%,transparent);border-color:color-mix(in srgb,var(--am) 55%,transparent);color:var(--tx)}.lock.nx .ico{color:var(--am)}
+.vmine{display:flex;gap:6px;flex:none}.vb2{min-height:32px;padding:0 12px;border-radius:9px;border:1.5px solid currentColor;background:none;font-weight:700;font-size:.82rem;color:var(--br)}.vb2.rm{color:var(--rd)}.vb2.dis{opacity:.4}.vb2:disabled{opacity:.4}
 .ph{display:flex;align-items:baseline;justify-content:space-between;gap:10px;white-space:nowrap;margin-top:14px}.ph b{font-size:1.1rem;overflow:hidden;text-overflow:ellipsis}.ph .tm{color:var(--mut);font-size:.9rem;font-weight:600;flex:none}
 .gp{display:flex;align-items:center;gap:12px;background:var(--amb);color:var(--am);border-radius:14px;padding:10px 12px;margin-top:10px}.gp.red{background:var(--rdb);color:var(--rd)}
 .gp>.ico{width:22px;height:22px}.gp .gt{flex:1;min-width:0}.gp .gt b{display:block;line-height:1.3;font-size:.92rem}.gp .gt small{display:block;opacity:.85;font-weight:600}.gp .gb{min-height:40px;padding:6px 14px;flex:none}
@@ -266,18 +291,32 @@ a.legal{color:var(--br);font-weight:700;text-decoration:underline;text-underline
 .acts2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .kv2{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--ln)}
 .setp{padding:6px 18px 14px}.setp .kv{align-items:center;gap:10px}.setp .kv:first-child,.setp .kv2:first-child{border-top:0}.kvv{display:flex;align-items:center;gap:6px;min-width:0}.kvv b{overflow-wrap:anywhere;text-align:end}.setp .lnk{padding:6px 8px;min-height:40px}.main>h2.sec{margin-top:20px}
-.chip.gray{background:var(--ln);color:var(--mut)}.gcard.sw{border-inline-start-color:var(--br)}.who .b2{min-height:40px;padding:6px 16px;flex:none}.gch.tp{cursor:pointer}.cts{display:flex;gap:8px;flex:none}.call.wa{background:rgba(37,211,102,.18);color:#128c4a}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .call.wa{color:#3ddc84}}:root[data-theme=dark] .call.wa{color:#3ddc84}.chip.mn{background:var(--mnb);color:var(--mn)}.legend i.pn{background:var(--ln)}
+.chip.gray{background:var(--ln);color:var(--mut)}.who .b2{min-height:40px;padding:6px 16px;flex:none}.gch.tp{cursor:pointer}.cts{display:flex;gap:8px;flex:none}.call.wa{background:rgba(37,211,102,.18);color:#128c4a}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .call.wa{color:#3ddc84}}:root[data-theme=dark] .call.wa{color:#3ddc84}.chip.mn{background:var(--mnb);color:var(--mn)}.legend i.pn{background:var(--ln)}
 .step{display:flex;align-items:center;gap:10px;direction:ltr}.step button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--br);background:none;color:var(--br);font-size:1.3rem;font-weight:700}.step b{min-width:28px;text-align:center;font-size:1.2rem}
 .panel.dc{padding:0;margin-top:12px;overflow:hidden}.dh{padding:10px 14px;font-weight:800;border-bottom:1px solid var(--ln)}
 .srow{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border:0;border-top:1px solid var(--ln);background:none;text-align:start}.dh+.srow{border-top:0}.srow .tx{flex:1;min-width:0}.srow .tx b{display:block}
 .hrow{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid var(--ln);font-size:.92rem}
 .sec2{margin:18px 0 2px;font-size:.95rem;font-weight:800}.addp{margin-top:8px}.addp input{margin-bottom:8px}
 .gsum{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:16px;margin-top:12px}.gsum .gh{display:flex;align-items:center;gap:14px}.gsum .gn{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:2rem;font-weight:800;flex:none;background:var(--amb);color:var(--am)}.gsum.red .gn{background:var(--rdb);color:var(--rd)}.gsum.ok .gn{background:var(--mnb);color:var(--mn)}.gsum.none .gn{background:var(--tint);color:var(--mut)}.gsum .gn .ico{width:30px;height:30px}.gsum .gt{min-width:0}.gsum .gt b{display:block;font-size:1.15rem;line-height:1.25}.gsum .gp2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.gsum .r{display:flex;justify-content:space-between;font-size:.85rem;font-weight:700}.gsum .bar2 i.ok{background:var(--mn)}
-.who.tap{width:100%;border:0;border-top:1px solid var(--ln);background:none;text-align:start;color:inherit}.who.tap .ico{color:var(--mut)}.gday{display:flex;align-items:center;gap:10px;margin:20px 2px 8px;font-size:.82rem;font-weight:800;color:var(--mut)}.gday::after{content:"";flex:1;height:1px;background:var(--ln)}
-.gcard{display:block;width:100%;text-align:start;background:var(--sf);border:1px solid var(--ln);border-inline-start:4px solid var(--am);border-radius:16px;padding:12px 12px 12px 14px;margin-bottom:10px;box-shadow:var(--sh)}.gcard.u{border-inline-start-color:var(--rd)}.gcard.ok{background:var(--mnb);border-color:var(--mn)}.gcard .gch{display:flex;align-items:center;justify-content:space-between;gap:10px}.gcard .gch .tx{min-width:0}.gcard .gch .tx b{display:block}.gseg{display:flex;align-items:center;gap:10px;border-radius:12px;padding:9px 11px;margin-top:8px;background:var(--amb)}.gseg .ico{width:20px;height:20px;color:var(--am)}.gseg b{display:block;line-height:1.25;font-size:.95rem}.gseg small{color:var(--mut);font-size:.8rem}.gseg.u{background:var(--rdb)}.gseg.u .ico{color:var(--rd)}.gseg.f{background:var(--mnb)}.gseg.f .ico{color:var(--mn)}.gcard.ok .gseg.f{background:var(--sf)}
-.gstat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 4px}.gst{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;min-width:0;border:1.5px solid var(--ln);background:var(--sf);border-radius:14px;padding:10px 4px 8px;color:inherit}.gst b{font-size:clamp(1.25rem,6vw,1.6rem);line-height:1.1;font-weight:800}.gst span{font-size:clamp(.64rem,2.9vw,.76rem);line-height:1.2;font-weight:700;color:var(--mut);text-align:center;overflow-wrap:anywhere}.gst.ok b{color:var(--mn)}.gst.o b{color:var(--rd)}.gst[aria-pressed=true]{border-color:var(--br);background:var(--tint);box-shadow:0 0 0 1.5px var(--br)}
+.who.tap{width:100%;border:0;border-top:1px solid var(--ln);background:none;text-align:start;color:inherit}.who.tap .ico{color:var(--mut)}.gday{display:flex;align-items:center;gap:10px;margin:22px 2px 10px;font-size:.84rem;font-weight:800;color:var(--br)}.gtag{background:var(--br);color:var(--on);border-radius:99px;padding:1px 10px;font-size:.74rem;font-weight:800}.gday::after{content:"";flex:1;height:1px;background:var(--ln)}
+/* shortages tab: one grouped card per day; each shift is a compact row (title + chip, then half-shift tags and registered people) */
+.gl .sec{display:flex;align-items:center;gap:10px;margin:26px 2px 10px;font-size:1.02rem;font-weight:800;color:var(--tx)}.sec .si{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;flex:none}.sec .si .ico{width:16px;height:16px}.sec.sgp .si{background:var(--amb);color:var(--am)}.sec.ss .si{background:var(--tint);color:var(--br)}
+.gov{padding:2px 2px 0;margin:10px 0 0}.gov .gm{display:flex;align-items:center;gap:14px}.gov .gn{display:grid;place-items:center;min-width:56px;font-size:3rem;line-height:1;font-weight:800;letter-spacing:-.02em;color:var(--rd)}.gov.z .gn{color:var(--mn)}.gov .gn .ico{width:40px;height:40px}.gov .gt{flex:1;min-width:0}.gov .gt b{display:block;font-size:1.05rem;line-height:1.25}.gov .gt span{display:block;margin-top:2px;color:var(--mut);font-size:.84rem}
+.gbarp{display:flex;height:6px;border-radius:99px;overflow:hidden;margin-top:14px;background:color-mix(in srgb,var(--rd) 30%,transparent)}.gbarp i{display:block;height:100%;width:var(--p);background:var(--mn)}.gcap{display:flex;gap:16px;margin-top:8px;color:var(--mut);font-size:.8rem}.gcap span{display:inline-flex;align-items:center;gap:6px}.gcap i{width:8px;height:8px;border-radius:50%;background:var(--mn)}.gcap i.r{background:var(--rd)}
+.gg{background:var(--sf);border:1px solid var(--ln);border-radius:18px;box-shadow:var(--sh);overflow:hidden;margin-bottom:6px}
+.gr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:6px;padding:11px 12px}.gr+.gr{border-top:1px solid var(--ln)}
+.gmain{min-width:0;cursor:pointer;border-radius:10px}.gmain:focus-visible,.swn:focus-visible,.gsd summary:focus-visible{outline:2px solid var(--br);outline-offset:2px}
+.gch{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;min-height:40px}.gch>b{flex:none;font-size:.98rem;line-height:1.25;white-space:nowrap}.gnm{flex:1 1 84px;min-width:0;color:var(--mn);font-size:.82rem;font-weight:600;line-height:1.25}
+.gic{width:10px;height:10px;border-radius:50%;flex:none;background:var(--am)}.gic .ico{display:none}.gr.u .gic{background:var(--rd)}.gr.ok .gic{background:var(--mn)}
+.gr .chip{flex:none}.gr .chip.red{background:var(--rdb);color:var(--rd)}
+.gside{display:flex;align-items:flex-end;gap:8px}.gcs{display:flex;flex-direction:column;align-items:flex-end}.gln{display:flex;align-items:center;min-height:28px}.gln:first-child{min-height:40px}.gr .chip{white-space:nowrap}
+.gnb{position:relative;display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;border:1px solid var(--ln);border-radius:50%;background:none;color:var(--br)}.gnb .ico{width:21px;height:21px}.gnb:active{transform:scale(.92)}.gnb.on{color:var(--mn)}.gnk{position:absolute;inset-block-start:-3px;inset-inline-end:-3px;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--mn);color:var(--on);border:2px solid var(--sf)}.gnk .ico{width:9px;height:9px;stroke-width:3.6}
+.gside .chip{padding:0;border-radius:0;font-size:.86rem;font-weight:800}.gside .chip.amber{background:none;color:var(--am)}.gside .chip.red{background:none;color:var(--rd)}.gside .chip.mn{background:none;color:var(--mn)}
+.gg.sw .gr{align-items:center}.swn{min-width:0;cursor:pointer;border-radius:10px}.swn b{display:block;line-height:1.25;font-size:.92rem}.swn small{display:block;color:var(--mut);font-size:.78rem}.gg.sw .b2{min-height:34px;padding:4px 14px;border-radius:10px;font-size:.82rem}
+.gsd summary{cursor:pointer;list-style:none}.gsd summary::-webkit-details-marker{display:none}.gsd summary::after{content:"";margin-inline-start:auto;width:8px;height:8px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}.gsd[open] summary::after{transform:rotate(-135deg)}.gsd .gg{margin-top:0}
+.gstat{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}.gst{display:inline-flex;align-items:center;gap:8px;width:auto;min-height:40px;padding:0 8px 0 14px;border:1px solid var(--ln);background:var(--sf);border-radius:99px;color:var(--tx);font-size:.86rem;font-weight:700}.gst b{display:grid;place-items:center;min-width:24px;height:24px;padding:0 7px;border-radius:99px;background:var(--bg);font-size:.78rem;font-weight:800}.gst.ok b{color:var(--mn)}.gst.o b{color:var(--rd)}.gst[aria-pressed=true]{background:var(--br);border-color:var(--br);color:var(--on)}.gst[aria-pressed=true] b{background:color-mix(in srgb,var(--on) 22%,transparent);color:var(--on)}
 .hf{color:var(--rd);font-weight:800}.pill.hf{color:var(--rd)}
-.gtop{display:flex;align-items:center;justify-content:space-between;gap:12px}.fab{width:46px;height:46px;border-radius:50%;border:0;background:var(--br);color:var(--on);display:grid;place-items:center;box-shadow:var(--sh);flex:none}.fab .ico{width:24px;height:24px}
+.gtop{display:flex;align-items:center;justify-content:space-between;gap:12px}.fab{width:46px;height:46px;border-radius:50%;border:0;background:var(--br);color:var(--on);display:grid;place-items:center;box-shadow:var(--sh);flex:none}.fab .ico{width:24px;height:24px}.fab.t{background:var(--tint);color:var(--br);box-shadow:none}
 .tl{display:block;width:100%;text-align:start;border:1.5px solid var(--ln);background:var(--sf);border-radius:14px;padding:10px 12px;font-weight:700}.tl small{display:block;font-weight:600;color:var(--mut);font-size:.8rem}.tl[aria-checked=true]{border-color:var(--br);background:var(--tint);box-shadow:0 0 0 1.5px var(--br)}.tl.big{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 16px;font-size:1.2rem;min-height:84px}.tl.big small{font-size:.86rem;margin-top:2px}.tl2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.tl2 .tl{font-size:.92rem}
 .seg.s3{grid-template-columns:repeat(3,1fr)}.step button:disabled{opacity:.35}.chip .ico{width:14px;height:14px}
 .ppl{margin-top:12px;border-top:1px solid var(--ln)}.ppl summary{padding:12px 0;font-weight:700;cursor:pointer}
@@ -566,20 +605,20 @@ main.hm .mcard{overflow:hidden;border-radius:18px;background:var(--sf);box-shado
 main.hm .mcard .nav{display:flex;justify-content:space-between;align-items:center;margin:0;padding:12px 16px 8px}
 main.hm .mcard .nav h2{display:flex;align-items:baseline;gap:6px;margin:0;font-size:1.45rem;font-weight:700;letter-spacing:-.4px}
 main.hm .mcard .nav h2 span{font-size:.9rem;font-weight:500;color:var(--mut)}
-main.hm .nv{display:flex;align-items:center;gap:2px}
-main.hm .nv button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:none;color:var(--br)}
-main.hm .nv button:active{background:var(--tint)}
-main.hm .nv .tdy{width:auto;height:30px;padding:0 12px;margin-inline-end:6px;border:1px solid var(--br);border-radius:99px;font:inherit;font-size:.82rem;font-weight:700}
-main.hm .nv .tdy[hidden]{display:none}
+main.hm .mnav{display:flex;justify-content:center;align-items:center;gap:6px;padding:2px 16px 14px}
+main.hm .mnav button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:none;color:var(--br)}
+main.hm .mnav button:active{background:var(--tint)}
+main.hm .mnav .tdy{width:auto;height:32px;padding:0 14px;margin:0 4px;border:1px solid var(--br);border-radius:99px;font:inherit;font-size:.82rem;font-weight:700}
+main.hm .mnav .tdy[hidden]{display:none}
 
 main.hm .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin:0 0 -1px;padding:0}
 main.hm .grid>.wd,main.hm .grid>.bk,main.hm .grid>.sk{border-top:1px solid var(--gl);border-left:1px solid var(--gl);border-radius:0}
 main.hm .grid>.wd{padding:7px 0;font-size:.72rem;font-weight:600;color:var(--mut);text-align:center}
 main.hm .grid>.bk,main.hm .grid>.sk{min-height:64px}
 main.hm .grid>.sk{aspect-ratio:auto;margin:0}
-main.hm .grid>:nth-child(7n+1){border-right:1px solid var(--gl)}
+main.hm .grid>:nth-child(7n){border-left:0}
 main.hm .day{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;aspect-ratio:auto;min-height:64px;padding:6px;gap:0;border:0;border-top:1px solid var(--gl);border-left:1px solid var(--gl);border-radius:0;background:none;box-shadow:none;text-align:start;color:var(--tx)}
-main.hm .grid>.day:nth-child(7n+1){border-right:1px solid var(--gl)}
+main.hm .grid>.day:nth-child(7n){border-left:0}
 main.hm .day>b{align-self:flex-start;min-width:22px;height:22px;line-height:22px;padding:0;border-radius:11px;background:none;font-size:.82rem;font-weight:600;text-align:center}
 main.hm .day.today>b{background:var(--br);color:var(--on)}
 main.hm .day.past>b{font-weight:500;color:var(--mut)}
@@ -625,6 +664,18 @@ main.hm .day.s2{background:var(--rdb);box-shadow:inset 0 0 0 1px var(--rd)}
 main.hm .day.mine{box-shadow:inset 0 0 0 2px var(--mn)}
 main.hm .day.mine.s1{box-shadow:inset 0 0 0 2px var(--mn),inset 0 0 0 3px var(--am)}
 main.hm .day.mine.s2{box-shadow:inset 0 0 0 2px var(--mn),inset 0 0 0 3px var(--rd)}
+/* month grid: every cell enclosed on 4 sides; past days fade content only, borders stay full strength */
+main.hm{--gw:color-mix(in srgb,var(--gl) 45%,transparent);--gs:color-mix(in srgb,var(--mut) 70%,var(--sf))}
+/* no outer left/right vertical lines; lines between inactive cells are weak; active days + weekday header get a strong 4-side outline */
+main.hm .grid:not(.wkv){border-bottom:1px solid var(--gw)}
+main.hm .grid:not(.wkv)>*{border-top-color:var(--gw);border-left-color:var(--gw);position:relative}
+main.hm .grid:not(.wkv)>.wd::after,main.hm .grid:not(.wkv)>.day:not(.past):not(:disabled)::after{content:"";position:absolute;inset:-1px;border:1px solid var(--gs);pointer-events:none;z-index:2;box-sizing:border-box}
+main.hm .grid:not(.wkv)>:nth-child(7n+1):is(.wd,.day)::after{right:0;border-right:0}
+main.hm .grid:not(.wkv)>:nth-child(7n):is(.wd,.day)::after{left:0;border-left:0}
+main.hm .day.past,main.hm .day:disabled{opacity:1}
+main.hm .day.past.s2{background:color-mix(in srgb,var(--rdb) 50%,transparent)}
+main.hm .day.past.s1:not(.mine){box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--am) 50%,transparent)}
+main.hm .day.past.s2:not(.mine){box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rd) 50%,transparent)}
 /* month swipe: vertical scrolling stays native, horizontal drags belong to the calendar */
 main.hm .mcard{touch-action:pan-y;-webkit-user-select:none;user-select:none}
 
@@ -657,8 +708,8 @@ main.hm .mcard{touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .act-mo{margin:14px 2px 6px;font-size:.85rem;font-weight:800;color:var(--mut)}
 main.hm .tb .h.gpl{justify-self:center;margin-top:4px;color:var(--am);font-weight:650;font-size:.88rem}
 /* ---------- week view: 7x3 coverage grid (fits the screen) + continuous gaps + the selected day's crew ---------- */
-main.hm .vsw{display:flex;gap:2px;margin:0 16px 12px;padding:3px;width:max-content;background:var(--tint);border-radius:12px}
-main.hm .vsw button{border:0;background:none;min-height:30px;padding:0 16px;border-radius:9px;font:inherit;font-size:.82rem;font-weight:700;color:var(--mut)}
+main.hm .vsw{display:flex;gap:2px;margin:0;padding:3px;width:max-content;background:var(--tint);border-radius:12px}
+main.hm .nav .vsw button{display:block;width:auto;height:auto;border:0;background:none;min-height:30px;padding:0 16px;border-radius:9px;font:inherit;font-size:.82rem;font-weight:700;color:var(--mut)}
 main.hm .vsw button.on{background:var(--sf);color:var(--tx);box-shadow:var(--sh)}
 main.hm .mcard.wkmode .nav h2{font-size:1.15rem;white-space:nowrap}
 @media (max-width:380px){main.hm .mcard.wkmode .nav h2{font-size:1rem}main.hm .wbr b{font-size:.84rem}}
@@ -668,7 +719,7 @@ main.hm .wsk{height:62px;margin:10px 0;border-radius:12px;background:var(--tint)
 main.hm .wgrid{display:grid;grid-template-columns:28px repeat(7,minmax(0,1fr));gap:2px;align-items:start}
 main.hm .wlab{display:flex;flex-direction:column;gap:4px}
 main.hm .wlab i{display:block;height:46px}
-main.hm .wlab span{display:flex;align-items:center;height:40px;font-size:.68rem;font-weight:700;color:var(--mut)}
+main.hm .wlab span{display:flex;align-items:center;height:45px;font-size:.68rem;font-weight:700;color:var(--mut)}
 main.hm .wcol{display:flex;flex-direction:column;gap:4px;min-width:0;padding:4px 2px;border:0;border-radius:12px;background:none;font:inherit;color:inherit}
 main.hm .wcol.sel,main.hm .wcol:active{background:var(--tint)}
 main.hm .wcol.past{opacity:.55}
@@ -677,12 +728,26 @@ main.hm .wch small{font-size:.68rem;font-weight:700;line-height:1;color:var(--mu
 main.hm .wcol.sel .wch small{color:var(--br)}
 main.hm .wch b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:.84rem;font-variant-numeric:tabular-nums}
 main.hm .wcol.t .wch b{background:var(--br);color:var(--on)}
-main.hm .wc{display:flex;gap:1px;height:40px;border-radius:9px;overflow:hidden}
-main.hm .wg1{flex:1;display:grid;place-items:center;min-width:0;background:var(--br);color:var(--on);font-size:.74rem;font-weight:800;font-variant-numeric:tabular-nums}
-main.hm .wg1.p1{background:var(--am)}
-main.hm .wg1.p2{background:var(--rd)}
-main.hm .wg1.pm{background:var(--mn)}
-main.hm .wg1.pn{background:transparent;box-shadow:inset 0 0 0 1px var(--ln);color:var(--mut)}
+main.hm .wcs{display:flex;flex-direction:column}
+main.hm .wseg{position:relative;display:grid;place-items:center;height:22px;margin-top:1px;padding:0 1px;border-radius:9px;background:var(--br);color:var(--on);font-size:.62rem;font-weight:800;line-height:1;white-space:nowrap;text-align:center}
+main.hm .wseg.f2{height:45px}
+main.hm .wseg.hf1{border-radius:9px 9px 3px 3px}
+main.hm .wseg.hf2{border-radius:3px 3px 9px 9px}
+main.hm .wseg.n0{margin-top:0}
+main.hm .wseg.n4{margin-top:4px}
+main.hm .wseg.jt{margin-top:4px;border-top-left-radius:0;border-top-right-radius:0}
+main.hm .wseg.jt::before{content:"";position:absolute;left:0;right:0;top:-4px;height:4px;background:inherit}
+main.hm .wseg.jb{border-bottom-left-radius:0;border-bottom-right-radius:0}
+main.hm .wseg.p1{background:var(--am)}
+main.hm .wseg.p2{background:var(--rd)}
+main.hm .wseg.pm{background:var(--mn)}
+main.hm .wseg.pn{background:transparent;box-shadow:inset 0 0 0 1px var(--ln);color:var(--mut)}
+main.hm .wacc{margin-top:14px;border-top:1px solid var(--ln)}
+main.hm .wacc>summary{display:flex;align-items:center;gap:8px;padding:13px 2px;list-style:none;font-size:.92rem;font-weight:800;cursor:pointer}
+main.hm .wacc>summary::-webkit-details-marker{display:none}
+main.hm .wacc>summary em{font-style:normal;font-size:.72rem;font-weight:800;color:var(--am);background:var(--amb);border-radius:99px;padding:2px 9px}
+main.hm .wacc>summary::after{content:"";margin-inline-start:auto;width:8px;height:8px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+main.hm .wacc[open]>summary::after{transform:rotate(-135deg)}
 main.hm .wleg{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:6px;margin-top:8px;padding:8px 2px 0;border-top:0;font-size:.7rem;white-space:nowrap;color:var(--mut)}
 main.hm .wleg span{display:inline-flex;align-items:center;gap:4px}
 main.hm .lgd .dd{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--br)}
@@ -1067,6 +1132,24 @@ const h = (tag, attrs = {}, ...kids) => {
 };
 const $app = document.getElementById("app");
 const show = (...nodes) => $app.replaceChildren(...nodes);
+/* modal open (.back): a touch move that the modal's own content cannot scroll (a centered dialog, a short sheet, or a list already at its end) must not scroll the page behind it */
+{
+  let ty = 0, tx = 0;
+  const canScroll = (el, dx, dy) => {
+    const cs = getComputedStyle(el);
+    if (Math.abs(dy) >= Math.abs(dx)) return /(auto|scroll)/.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 1 && (dy > 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1);
+    return /(auto|scroll)/.test(cs.overflowX) && el.scrollWidth > el.clientWidth + 1;
+  };
+  document.addEventListener("touchstart", e => { if (e.touches.length === 1) { ty = e.touches[0].clientY; tx = e.touches[0].clientX; } }, { passive: true });
+  document.addEventListener("touchmove", e => {
+    if (!e.cancelable || e.touches.length !== 1) return;
+    const bks = document.querySelectorAll(".back:not(.bk-ghost)"), bk = bks[bks.length - 1];
+    if (!bk || !bk.contains(e.target)) return;   // no modal, or the touch is outside it (e.g. the dev console)
+    const dx = e.touches[0].clientX - tx, dy = e.touches[0].clientY - ty;
+    for (let el = e.target; el && el !== bk; el = el.parentElement) if (el.nodeType === 1 && canScroll(el, dx, dy)) return;   // something inside the modal can scroll this way: let it
+    e.preventDefault();
+  }, { passive: false });
+}
 /* motion helpers: fx() replays the enter animation on an element (dx = start offset in px, negative = from the left); the class is removed afterwards so no transform lingers */
 const fx = (el, dx = 0) => { if (!el) return; el.style.setProperty("--dx", dx + "px"); el.classList.remove("fx"); void el.offsetWidth; el.classList.add("fx"); clearTimeout(el._fx); el._fx = setTimeout(() => el.classList.remove("fx"), 450); };
 const SP = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sp")) || 1, ENTER = 700 * SP;   // ENTER: how long a page entrance lasts (ms)
@@ -1144,6 +1227,9 @@ const IC = {
   home: "M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10",
   arr: "M19 12H5m6-6-6 6 6 6",
   plus: "M12 5v14M5 12h14",
+  bolt: "M13 2L3 14h9l-1 8 10-12h-9z",
+  minus: "M5 12h14",
+  candles: "M6 12h3v9H6zM15 12h3v9h-3zM4 21h16M7.5 9v3M16.5 9v3M7.5 3.5c1.3 1.4 1.6 2.6 0 4-1.6-1.4-1.3-2.6 0-4zM16.5 3.5c1.3 1.4 1.6 2.6 0 4-1.6-1.4-1.3-2.6 0-4z",
   gear: "M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z",
   sun: "M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0zM12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42",
   moon: "M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z",
@@ -1153,7 +1239,9 @@ const IC = {
   out: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9",
   install: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3",
   send: "M22 2 11 13M22 2l-7 20-4-9-9-4z",
-  mail: "M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6"
+  mail: "M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6",
+  dcheck: "M18 6L7 17l-5-5M22 10l-7.5 7.5L13 16",
+  trash: "M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"
 };
 const ico = n => {
   const NS_ = "http://www.w3.org/2000/svg", s = document.createElementNS(NS_, "svg"), p = document.createElementNS(NS_, "path");
@@ -1210,7 +1298,7 @@ if (!FIREBASE_CONFIG.projectId) {
 } else {
   const app = initializeApp(FIREBASE_CONFIG);
   const auth = getAuth(app);
-  const db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
+  const db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }), experimentalForceLongPolling: true });   // plain long-polling: works where a VPN / filter / proxy blocks the WebChannel stream
   let user = null, member = null, tab = "board", authMode = null;   // authMode: "in" | "up" on the login screen, else null
   const mem = new Map();
   let histC = null;   // personal history cache { t, m }
@@ -1218,6 +1306,10 @@ if (!FIREBASE_CONFIG.projectId) {
   const canRefresh = () => { const n = Date.now(); if (n - lastRefresh < REFRESH_MIN_MS) return false; lastRefresh = n; return true; };
   const now0 = new Date();
   let cur = { y: now0.getFullYear(), m: now0.getMonth() };
+
+  /* connection failures: send the person to the connection check (plugs/diag.html) automatically, with a clear explanation */
+  const DIAG_URL = "plugs/diag.html", DIAG_CODES = ["unavailable", "deadline-exceeded", "auth/network-request-failed"];
+  let diagTimer = 0;
 
   onAuthStateChanged(auth, u => { user = u; member = null; if (!u) { inboxStop(); } Promise.resolve(u ? route() : screenLogin("in")).finally(splashReady); });
 
@@ -1235,7 +1327,7 @@ if (!FIREBASE_CONFIG.projectId) {
       }
       const r = await getDoc(doc(db, NS + "_requests", user.uid));
       return r.exists() ? screenPending() : screenRegister();
-    } catch (e) { screenMsg("שגיאה בטעינה", "בדוק חיבור לרשת ונסה שוב.", true); }
+    } catch (e) { const c = e?.code || e?.name || "unknown"; console.error("route failed:", c, e?.message); if (DIAG_CODES.includes(c)) return screenDiag(c); screenMsg("שגיאה בטעינה", (c === "permission-denied" ? "אין הרשאת גישה לנתונים. פנה למנהל המערכת." : "בדוק חיבור לרשת ונסה שוב.") + " (קוד: " + c + ")" + (c === "permission-denied" ? "" : " " + String(e?.message || "").slice(0, 140)), true); }
   }
 
   /* ---------- auth screens ---------- */
@@ -1249,6 +1341,24 @@ if (!FIREBASE_CONFIG.projectId) {
     authBox(logo(), h("h1", {}, title), h("p", { class: "sub" }, body),
       retry && h("button", { class: "btn", onclick: () => canRefresh() && route() }, "נסה שוב"),
       h("button", { class: "btn ghost", onclick: () => signOut(auth) }, "יציאה"));
+  }
+  function screenDiag(c) {
+    if (!navigator.onLine) return screenMsg("אין חיבור לאינטרנט", "בדוק Wi-Fi או נתונים סלולריים ונסה שוב.", true);
+    authMode = null; clearInterval(diagTimer);
+    let last = 0; try { last = +localStorage.getItem("diagAt") || 0; } catch {}
+    const again = Date.now() - last < 600000;   // already sent to the check in the last 10 minutes: don't bounce the person again
+    let n = 10, t = 0;
+    const go = () => { clearInterval(diagTimer); try { localStorage.setItem("diagAt", String(Date.now())); } catch {} location.href = DIAG_URL + "?from=app&c=" + encodeURIComponent(c); };
+    const cd = h("p", { class: "sub", style: "font-weight:700" }, again ? "" : "מעבירים אותך לבדיקה בעוד " + n + " שניות…");
+    authBox(logo(), h("h1", {}, "אין חיבור לשרת"),
+      h("p", { class: "sub", style: "white-space:pre-line" }, again
+        ? "בדקנו את החיבור לפני רגע ועדיין אין חיבור.\nאפשר לנסות שוב, או להריץ את הבדיקה ולשלוח את הלוג למפתח."
+        : "האפליקציה לא הצליחה להתחבר לשרת. זה לא קשור לשם המשתמש או לסיסמה.\nמה לעשות:\n1. נעביר אותך לבדיקה קצרה (כחצי דקה).\n2. בסיומה לחץ על 'שלח לוג למפתח' ושלח את ההודעה שנפתחת בוואטסאפ.\n3. אחר כך חזור לאפליקציה."),
+      cd,
+      h("button", { class: "btn", onclick: go }, "בדיקת חיבור עכשיו"),
+      h("button", { class: "btn ghost", onclick: () => { clearInterval(diagTimer); canRefresh() && route(); } }, "נסה שוב"),
+      h("button", { class: "btn ghost", onclick: () => { clearInterval(diagTimer); signOut(auth); } }, "יציאה"));
+    if (!again) diagTimer = setInterval(() => { if (++t > 3 && !cd.isConnected) return clearInterval(diagTimer); if (--n <= 0) return go(); cd.textContent = "מעבירים אותך לבדיקה בעוד " + n + " שניות…"; }, 1000);
   }
   function warnPw(go) {
     const no = h("button", { class: "btn ghost", onclick: () => cf.remove() }, "חזרה");
@@ -1379,7 +1489,7 @@ if (!FIREBASE_CONFIG.projectId) {
       const startT = s.start.toMillis(), lockT = startT - (m.cfg?.lockH ?? 24) * 36e5, nowT = Date.now();
       const shrink = ["a", "b"].some(x => has(old, x) && !(half && (half === "ab" || half === x)));
       const leaving = !!old && (!half || shrink || old.sw === true);   // same rule as the Firestore Rules
-      if (leaving ? lockT <= nowT : startT <= nowT) throw new Error(leaving ? "locked" : "started");
+      if (leaving ? lockT <= nowT : startT + 8 * 36e5 <= nowT) throw new Error(leaving ? "locked" : "started");   // joining stays open until the shift ends (start + 8h); cancelling still locks lockH before the start
       const entry = half ? { n: member.n, ph: member.ph, h: half, sw: false } : null;
       const lgn = lg ? lgPush(s.lg, lgEntry(entry ? "add" : "rm", { h: entry ? half : old.h })) : s.lg;
       tx.update(ref, { lw: k, [`shifts.${k}.cnt.a`]: c.a, [`shifts.${k}.cnt.b`]: c.b,
@@ -1393,8 +1503,11 @@ if (!FIREBASE_CONFIG.projectId) {
     if (histC) { const a = histC.m[id] || (histC.m[id] = []); histC.m[id] = half ? [...a, `m3:${k}:${half}`] : a.filter(c => c !== `m3:${k}:${oldH}`); }
     bumpAct();
   }
-  const ERR = { full: "החצי הזה כבר מלא.", locked: "אי אפשר לבטל פחות מ-24 שעות לפני המשמרת.", started: "המשמרת כבר התחילה.", closed: "ההרשמה סגורה כרגע.", registered: "כבר נרשמת למשמרת הזו.", gone: "המשמרת לא נמצאה.", blk: "המשמרת חסומה להרשמה." };
+  const ERR = { full: "החצי הזה כבר מלא.", locked: "אי אפשר לבטל פחות מ-24 שעות לפני המשמרת.", started: "המשמרת כבר הסתיימה.", closed: "ההרשמה סגורה כרגע.", registered: "כבר נרשמת למשמרת הזו.", gone: "המשמרת לא נמצאה.", blk: "המשמרת חסומה להרשמה." };
   const HL = { a: "חצי ראשון", b: "חצי שני", ab: "משמרת מלאה" };
+  /* who-line under a volunteer's name: capsule (whole = full, first half = right half, second half = left half) • label */
+  const capLine = p => h("small", { class: "cl" }, h("span", { class: "vcp", "aria-hidden": "true" }, h("i", { class: p.h !== "b" ? "f" : "" }), h("i", { class: p.h !== "a" ? "f" : "" })), h("span", { class: "d", "aria-hidden": "true" }, "•"),
+    p.h === "ab" ? "משמרת מלאה" : HL[p.h], p.p ? ` (${p.p.from}–${p.p.to})` : null, p.sw ? " · להחלפה" : null);
   const hf = x => x === "a" || x === "b" ? h("span", { class: "hf" }, HL[x]) : null;   // red half-shift label; a whole shift is the default, so it gets no label
 
   /* ---------- shift swap: hand my shift over (flag sw) / take a handed-over shift. Mirrors szVolOwn + szVolSwap in the Rules ---------- */
@@ -2233,37 +2346,48 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
     }
     return { open, done };
   };
-  function gapCard(x, mode = "all") {   // mode: "ok" = only the green (filled) blocks, "open" = only the open blocks, otherwise everything
-    const s = x.s, H = 36e5, { open, done } = gapSlots(s), urg = urgent(s);
-    const span = half => half === "a" ? tr(x.st, x.st + 4 * H) : tr(x.st + 4 * H, x.st + 8 * H);
-    return h("button", { class: "gcard " + (mode === "ok" || !open.length ? "ok" : urg ? "u" : "o"), onclick: () => openDay(x.y, x.m, x.d, x.i) },
-      h("div", { class: "gch" }, h("div", { class: "tx" }, h("b", {}, NAMES[x.i]), h("span", { class: "mut sm" }, tr(x.st, x.st + 8 * H), pre(x.i), " · ", rel(x.st))),
-        mode === "ok" ? h("span", { class: "chip mn" }, ico("check"), "מולאו " + done.length) : open.length ? h("span", { class: "chip " + (urg ? "red" : "amber") }, "חסר " + open.length) : h("span", { class: "chip mn" }, ico("check"), "מולא")),
-      ...(mode === "ok" ? [] : open).map(o => h("div", { class: "gseg" + (urg ? " u" : "") }, ico("alert"), h("div", {}, h("b", {}, "חסר מתנדב"), o === "ab" ? null : h("small", {}, hf(o), " · ", span(o))))),
-      ...(mode === "open" ? [] : done).map(p => h("div", { class: "gseg f" }, ico("check"), h("div", {}, h("b", {}, p.n), (p.h !== "ab" || p.p) ? h("small", {}, hf(p.h), p.p ? ` (${p.p.from}–${p.p.to})` : null) : null))));
+  function gapCard(x, mode = "all", act = null) {   // mode: "ok" = only the filled people, "open" = only the open gaps, otherwise both; act = the round notify button (staff), shown at the far end of the row, after the chips
+    const s = x.s, { open, done } = gapSlots(s), urg = urgent(s), st = mode === "ok" || !open.length ? "ok" : urg ? "u" : "o";
+    const go = () => openDay(x.y, x.m, x.d, x.i);
+    const chips = mode === "ok" ? [h("span", { class: "chip mn" }, ico("check"), "מולאו " + done.length)]
+      : open.length ? ["ab", "a", "b"].map(k => [k, open.filter(o => o === k).length]).filter(([, n]) => n).map(([k, n]) => h("span", { class: "chip " + (urg ? "red" : "amber") }, (k === "ab" ? "" : HL[k] + " · ") + "חסר " + n))
+      : [h("span", { class: "chip mn" }, ico("check"), "מולא")];
+    const names = (mode === "open" ? [] : done).map(p => h("span", { class: "gnp" }, p.n, p.h !== "ab" ? " · " + HL[p.h] : null, p.p ? ` ${p.p.from}–${p.p.to}` : null)).flatMap((n, i) => i ? [", ", n] : [n]);
+    return h("div", { class: "gr " + st },
+      h("div", { class: "gmain", role: "button", tabindex: "0", onclick: go, onkeydown: e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } } },
+        h("div", { class: "gch" }, h("span", { class: "gic" }, ico(st === "ok" ? "check" : "alert")), h("b", {}, NAMES[x.i].replace("משמרת ", "")),   // the day heading already says it is a shift: just בוקר / ערב / לילה
+          names.length ? h("span", { class: "gnm" }, ...names) : null)),
+      h("div", { class: "gside" }, h("div", { class: "gcs" }, ...chips.map(c => h("div", { class: "gln" }, c))), act));
   }
   /* "send a push" switch shared by the shortage dialogs */
-  const pushSwitch = (on, onchg) => { const i = h("input", { type: "checkbox", role: "switch" }); i.checked = !!on; i.addEventListener("change", () => onchg(i.checked)); return h("label", { class: "swt" }, h("span", { class: "stx" }, h("b", {}, "שלח התראת פוש למתנדבים"), h("small", {}, "אפשר גם לשמור את החוסר בלי להתריע")), i, h("i", { class: "trk" })); };
+  const pushSwitch = (on, onchg, sub = "אפשר גם לשמור את החוסר בלי להתריע") => { const i = h("input", { type: "checkbox", role: "switch" }); i.checked = !!on; i.addEventListener("change", () => onchg(i.checked)); return h("label", { class: "swt" }, h("span", { class: "stx" }, h("b", {}, "שלח התראת פוש למתנדבים"), h("small", {}, sub)), i, h("i", { class: "trk" })); };
   /* shortages tab (staff): a push goes out only when someone asks for it (switch when raising a shortage, or this button). Shows when the last one was requested; sending again is always a deliberate tap + confirmation */
-  function gapPushBar(x) {
+  function gapPushBar(x) {   // small "התראה" pill (bolt; green + check once sent). Tap = when it was sent + an offer to send another
     const id = idOf(x.y, x.m), k = `d${x.d}_s${x.i + 1}`, closed = !!mem.get(id)?.v?.cfg?.closed;
     if (!gapSlots(x.s).open.length || x.s.lk || closed || x.st <= Date.now()) return null;
-    const info = h("span", { class: "mut sm" }), btn = h("button", { class: "b2" });
-    const paint = () => { const g = mem.get(id)?.v?.shifts?.[k]?.gp ?? x.s.gp; info.textContent = g ? "התראה נשלחה ב-" + new Date(g).toLocaleString("he-IL", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "עוד לא נשלחה התראה"; btn.textContent = g ? "שלח התראה נוספת" : "שלח התראת פוש"; };
-    btn.onclick = () => {
-      const no = h("button", { class: "btn ghost", onclick: () => cf.remove() }, "ביטול");
+    const sent = () => mem.get(id)?.v?.shifts?.[k]?.gp ?? x.s.gp, btn = h("button", { class: "gnb", type: "button", title: "התראה למתנדבים" });
+    const paint = () => { const g = sent(); btn.classList.toggle("on", !!g); btn.setAttribute("aria-label", g ? "התראה נשלחה, לפרטים ושליחה נוספת" : "שלח התראה למתנדבים"); btn.replaceChildren(ico("bolt"), g ? h("span", { class: "gnk" }, ico("check")) : null); };
+    btn.onclick = e => {
+      e.stopPropagation();
+      const g = sent(), no = h("button", { class: "btn ghost", onclick: () => cf.remove() }, g ? "סגור" : "ביטול");
       const go = h("button", { class: "btn", onclick: async () => {
         busy(go, true); no.disabled = true;
         try { const ts = Date.now(); await staffEdit(id, k, s0 => ({ upd: { gp: ts }, ns: { ...s0, gp: ts }, act: "gp", p: true })); cf.remove(); paint(); toast("ההתראה תישלח תוך כמה דקות", 3200); }
         catch (er) { cf.remove(); toast(er?.code === "permission-denied" ? "אין הרשאה לפעולה" : "השליחה נכשלה. נסה שוב.", 3200); }
-      } }, "שלח");
+      } }, g ? "שלח התראה נוספת" : "שלח");
+      let msg = `לשלוח התראה למתנדבים על החוסר ב${NAMES[x.i]} · ${dlabel(x.y, x.m, x.d)}?`;
+      if (g) {
+        const t0 = new Date(), d0 = new Date(g); t0.setHours(0, 0, 0, 0); d0.setHours(0, 0, 0, 0);
+        const dd = Math.round((t0 - d0) / 864e5), ago = dd <= 0 ? "היום" : dd === 1 ? "אתמול" : `לפני ${dd} ימים`;
+        msg = `ההתראה האחרונה נשלחה ב-${new Date(g).toLocaleString("he-IL", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })} (${ago}). לשלוח התראה נוספת?`;
+      }
       const dlg = h("div", { class: "dlg", role: "dialog", "aria-modal": "true", tabindex: "-1" },
-        h("div", { class: "dhd" }, h("span", { class: "dic" }, ico("alert")), h("h2", {}, "שליחת התראת פוש")),
-        h("p", { class: "mut sm" }, `לשלוח התראה למתנדבים על החוסר ב${NAMES[x.i]} · ${dlabel(x.y, x.m, x.d)}?`), h("div", { class: "dact" }, go, no));
-      const cf = h("div", { class: "back cf", onclick: e => e.target === cf && cf.remove() }, dlg); document.body.append(cf); dlg.focus();
+        h("div", { class: "dhd" }, h("span", { class: "dic" }, ico("bolt")), h("h2", {}, g ? "התראה נשלחה" : "שליחת התראה")),
+        h("p", { class: "mut sm" }, msg), h("div", { class: "dact" }, go, no));
+      const cf = h("div", { class: "back cf", onclick: e2 => e2.target === cf && cf.remove() }, dlg); document.body.append(cf); dlg.focus();
     };
     paint();
-    return h("div", { style: "display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-4px 2px 12px" }, info, btn);
+    return btn;
   }
   /* "+" in the shortages tab: add a new shortage by date + shift. Whole shift is the default; halves are the secondary choice */
   function openAddGap() {
@@ -2324,28 +2448,121 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
     const cf = h("div", { class: "back cf", onclick: e => e.target === cf && cf.remove() }, dlg);
     document.body.append(cf); dlg.focus(); onDate();
   }
+  /* weekend shortages (staff): one tap raises the standard weekend set, one whole-shift or first-half shortage per line:
+     Thu evening + first half of night, Fri morning + first half of evening, Sat evening + first half of night. Same effect as "+" for each of them */
+  const needEdit = (s1, t, n, pu) => {
+    const c1 = s1.cnt || {}, ga = Math.max(0, (s1.min?.a ?? 0) - (c1.a ?? 0)) + (t === "b" ? 0 : n), gb = Math.max(0, (s1.min?.b ?? 0) - (c1.b ?? 0)) + (t === "a" ? 0 : n);
+    const mn = { a: ga > 0 ? (c1.a ?? 0) + ga : 0, b: gb > 0 ? (c1.b ?? 0) + gb : 0 };
+    const cp = { a: Math.max(s1.cap?.a ?? 4, c1.a ?? 0, mn.a), b: Math.max(s1.cap?.b ?? 4, c1.b ?? 0, mn.b) };
+    const ts = Date.now();
+    return { upd: { "min.a": mn.a, "min.b": mn.b, "cap.a": cp.a, "cap.b": cp.b, ...(pu ? { gp: ts } : {}) }, ns: { ...s1, min: mn, cap: cp, ...(pu ? { gp: ts } : {}) }, act: "need", p: pu };
+  };
+  function openAddWeekend() {
+    const H = 36e5, now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), last = new Date(now.getFullYear(), now.getMonth() + 2, 0);
+    const PLAN = [[0, 1, "ab"], [0, 2, "a"], [1, 0, "ab"], [1, 1, "a"], [2, 1, "ab"], [2, 2, "a"]];   // [days after Thursday, shift 0 morning / 1 evening / 2 night, "ab" whole / "a" first half]
+    const addD = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+    const winter = D => { try { return /GMT\+2$/.test(new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Jerusalem", timeZoneName: "shortOffset" }).format(new Date(D.getFullYear(), D.getMonth(), D.getDate(), 12))); } catch { return D.getTimezoneOffset() >= -120; } };   // Israel winter time (GMT+2)
+    const keyOf = r => `d${r.d}_s${r.i + 1}`;
+    let items = [], push = false, skipped = false;   // items: one row per shift; n = shortages to add
+    const baseOf = T => PLAN.filter(([dd, i, ty]) => !(dd === 1 && i === 1 && ty === "a" && winter(addD(T, 1)))).map(([dd, i, type]) => {   // summer time only: Friday evening first half is added, and Saturday evening is the second half only
+      const D = addD(T, dd); if (dd === 2 && i === 1 && !winter(D)) type = "b";
+      const y = D.getFullYear(), m = D.getMonth(), d = D.getDate(), s = shOf(idOf(y, m), d, i + 1);
+      return { y, m, d, i, type, s, live: !!s && startMs(s) > Date.now() };
+    });
+    const span = r => { const o = r.type === "b" ? 4 : 0; return [startMs(r.s) + o * H, startMs(r.s) + (o + (r.type === "ab" ? 8 : 4)) * H]; };
+    const hm = (ms, night) => { const D = new Date(ms), mm = String(D.getMinutes()).padStart(2, "0"); return night ? `${D.getHours()}:${mm} בלילה` : `${String(D.getHours()).padStart(2, "0")}:${mm}`; };
+    const rng = (a, b) => `${hm(a)} עד ${hm(b, new Date(b - 1).getDate() !== new Date(a).getDate())}`;
+    const err = h("p", { class: "msg", role: "alert" }), dyn = h("div", {}, loading());
+    const season = h("span", { class: "chip", hidden: true, style: "position:static;margin-inline-start:auto;flex:none;gap:6px;padding:5px 12px;font-size:.8rem" });   // winter / summer time of the shown weekend
+    const no = h("button", { class: "btn ghost", onclick: () => cf.remove() }, "ביטול");
+    const total = () => items.reduce((u, r) => u + r.n, 0);
+    const ok = h("button", { class: "btn ok", disabled: true, onclick: async e => {
+      const todo = items.filter(r => r.n > 0); if (!todo.length) return;
+      const btn = e.currentTarget, pu = push; err.textContent = ""; no.disabled = true; busy(btn, true);
+      let done = 0; const fin = new Set();
+      try {
+        for (const r of todo) { await staffEdit(idOf(r.y, r.m), keyOf(r), s1 => needEdit(s1, r.type, r.n, pu)); fin.add(r); done += r.n; }   // every write carries the normal push request; SzmcPusher handles the grouping
+        cf.remove(); toast(pu ? `נוספו ${done} חוסרים, והתראה תישלח למתנדבים` : `נוספו ${done} חוסרים לסוף השבוע`, pu ? 3200 : 2400); shell();
+      } catch (er) {
+        err.textContent = (done ? `נוספו ${done} חוסרים לפני שהפעולה נעצרה. ` : "") + (ERR[er.message] || (er?.code === "permission-denied" ? "אין הרשאה לפעולה" : "הפעולה נכשלה. רענן ונסה שוב."));
+        busy(btn, false); no.disabled = false; if (done) { items = items.filter(r => !fin.has(r)); paint(); shell(); }
+      }
+    } }, "הוסף חוסרים");
+    const wd = r => new Date(r.y, r.m, r.d).toLocaleDateString("he-IL", { weekday: "long" }) + ` ${r.d}.${r.m + 1}`;
+    const paint = () => {
+      const n0 = total(); ok.disabled = !n0; ok.textContent = n0 ? `הוסף ${n0} ${n0 === 1 ? "חוסר" : "חוסרים"}` : "הוסף חוסרים";
+      const days = [];
+      for (const r of items) { const l = days[days.length - 1]; l && l.r.d === r.d && l.r.m === r.m ? l.rows.push(r) : days.push({ r, rows: [r] }); }
+      const hours = rows => {   // merged hours of the day's new shortages, e.g. 15:00 עד 3:00 בלילה
+        const iv = rows.filter(x => x.n > 0).map(span).sort((x, y) => x[0] - y[0]), m = [];
+        for (const v of iv) { const l = m[m.length - 1]; l && v[0] <= l[1] ? l[1] = Math.max(l[1], v[1]) : m.push([...v]); }
+        return m.map(v => rng(v[0], v[1])).join(" · ");
+      };
+      const stBtn = (lbl, ic, fn, dis) => h("button", { class: "x", style: "background:none;color:var(--br)" + (dis ? ";opacity:.35" : ""), "aria-label": lbl, disabled: !!dis, onclick: fn }, ico(ic));
+      const rowEl = r => {
+        const ex = gapSlots(r.s).open.length, min = ex ? 0 : 1;
+        const pill = h("div", { style: "display:flex;align-items:center;background:var(--tint);border-radius:999px" },
+          r.n > 0 ? stBtn("הפחת חוסר", "minus", () => { r.n--; paint(); }, r.n <= min) : null,
+          r.n > 0 ? h("b", { style: "min-width:20px;text-align:center" }, String(r.n)) : null,
+          stBtn("הוסף חוסר", "plus", () => { r.n++; paint(); }, r.n >= 20));
+        return h("div", { style: "display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0" },
+          h("div", { style: "display:grid;gap:2px;min-width:0" }, h("div", {}, h("b", { style: "font-size:1.08rem;font-weight:800" }, NAMES[r.i].replace(/^משמרת /, "")), h("span", { class: "mut sm" }, " · " + HL[r.type])),
+            ex ? h("span", { class: "mut sm", style: "color:var(--rd)" }, r.n ? `חוסר קיים · יתווסף${r.n === 1 ? " עוד אחד" : `ו עוד ${r.n}`}` : "חוסר קיים, להוספה לחץ +") : null),
+          h("div", { style: "display:flex;align-items:center;gap:6px;flex:none" }, pill,
+            h("button", { class: "x", style: "background:none;color:var(--rd)", "aria-label": "הסר את החוסר הזה", onclick: () => { items = items.filter(x => x !== r); paint(); } }, ico("x"))));
+      };
+      const sumDays = days.filter(dy => hours(dy.rows)), GR = "display:grid;grid-template-columns:1fr 1.8fr .7fr;gap:8px";
+      dyn.replaceChildren(...[
+        sumDays.length ? h("div", { style: "margin-bottom:20px" }, h("div", { class: "sec2", style: "margin:0 0 10px;font-size:1.05rem;color:var(--br)" }, "סיכום שעות"),
+          h("div", { style: "border:1px solid var(--ln);border-radius:14px;overflow:hidden" },
+            h("div", { style: GR + ";background:var(--sf);padding:8px 14px;font-size:.78rem;font-weight:700;color:var(--mut)" }, h("span", {}, "יום"), h("span", {}, "שעות"), h("span", { style: "text-align:end" }, "חוסרים")),
+            ...sumDays.map(dy => h("div", { style: GR + ";align-items:center;padding:11px 14px;border-top:1px solid var(--ln)" },
+              h("span", {}, h("b", {}, new Date(dy.r.y, dy.r.m, dy.r.d).toLocaleDateString("he-IL", { weekday: "long" })), " ", h("small", { class: "mut" }, `${dy.r.d}.${dy.r.m + 1}`)),
+              h("b", { style: "font-weight:700" }, hours(dy.rows)), h("b", { style: "text-align:end" }, String(dy.rows.reduce((u, x) => u + x.n, 0))))))) : null,
+        ...days.map((dy, j) => h("div", { style: j ? "border-top:1px solid var(--ln);margin-top:10px;padding-top:10px" : "" },
+          h("b", { style: "font-size:1.05rem;color:var(--br)" }, wd(dy.r)), h("div", { style: "padding-inline-start:16px" }, ...dy.rows.map(rowEl)))),
+        !items.length ? h("p", { class: "mut sm" }, "לא נשארו חוסרים להוספה. אפשר לבטל ולפתוח מחדש.") : null,
+        skipped ? h("p", { class: "mut sm", style: "margin:10px 0 0" }, "משמרות שכבר התחילו או שלא קיימות לא נכללו.") : null,
+        pushSwitch(push, v => { push = v; }, "תישלח התראה אחת על חוסרי סופ\"ש")].filter(c => c != null && c !== false));
+    };
+    const dlg = h("div", { class: "dlg", role: "dialog", "aria-modal": "true", tabindex: "-1" },
+      h("div", { class: "dhd", style: "flex-wrap:wrap;margin-bottom:16px" }, h("span", { class: "dic" }, ico("candles")), h("h2", { style: "font-size:1.5rem;font-weight:800;line-height:1.2;margin:0" }, "חוסרי סוף שבוע"), season), dyn, err, h("div", { class: "dact" }, ok, no));
+    const cf = h("div", { class: "back cf", onclick: e => e.target === cf && cf.remove() }, dlg);
+    document.body.append(cf); dlg.focus();
+    (async () => {
+      try { for (let k = 0; k < 2; k++) { const x = new Date(now.getFullYear(), now.getMonth() + k, 1); await load(x.getFullYear(), x.getMonth()); } } catch {}
+      let T = null;   // the nearest weekend that still has something to add
+      for (let c = addD(today, -((today.getDay() + 3) % 7)); addD(c, 2) <= last; c = addD(c, 7)) if (baseOf(c).some(r => r.live)) { T = c; break; }
+      if (!T) { dyn.replaceChildren(h("p", { class: "mut sm" }, "אין סוף שבוע קרוב שאפשר להוסיף לו חוסרים. החודש עדיין לא נוצר.")); return; }
+      const w = winter(addD(T, 1)), ic = ico(w ? "moon" : "sun"); ic.style.cssText = "width:15px;height:15px"; season.className = "chip" + (w ? "" : " amber"); season.replaceChildren(ic, w ? "שעון חורף" : "שעון קיץ"); season.hidden = false;
+      const all = baseOf(T); skipped = all.some(r => !r.live);
+      items = all.filter(r => r.live).map(r => ({ ...r, n: gapSlots(r.s).open.length ? 0 : 1 }));
+      paint();
+    })();
+  }
+  const gSec = (cls, icon, text, n) => h("h2", { class: "sec " + cls }, h("span", { class: "si" }, ico(icon)), text, n != null ? h("span", { class: "cnt" }, String(n)) : null);   // section heading: tinted icon tile + title (+ count)
   let gFilter = "all";
   /* "shifts up for handover" block at the top of the shortages tab: who hands over which shift, and a take button for everyone who may */
-  function swapSection(xs) {
+  function swapSection(xs) {   // compact: one row per handover; collapsed for the instructor (who cannot take a shift)
     if (!xs.length) return [];
     const total = xs.reduce((n, x) => n + Object.values(x.s.s || {}).filter(p => p.sw).length, 0);
-    const card = x => {
+    const rows = xs.flatMap(x => {
       const id = idOf(x.y, x.m), k = `d${x.d}_s${x.i + 1}`, closed = !!mem.get(id)?.v?.cfg?.closed;
       const canTake = !isInst() && !x.s.s?.[user.uid] && !x.s.lk && !closed && navigator.onLine;
-      const open = () => openDay(x.y, x.m, x.d, x.i);
-      return h("div", { class: "gcard sw" },
-        h("div", { class: "gch tp", onclick: open }, h("div", { class: "tx" }, h("b", {}, dlabel(x.y, x.m, x.d), " · ", NAMES[x.i]), h("span", { class: "mut sm" }, tr(x.st, x.st + 8 * 36e5), pre(x.i), " · ", rel(x.st)))),
-        ...Object.entries(x.s.s || {}).filter(([, p]) => p.sw).map(([uid, p]) => h("div", { class: "who" }, h("span", { class: "av" }, ini(p.n)),
-          h("div", { class: "wn" }, h("b", {}, p.n), h("small", {}, "מוסר", p.h !== "ab" ? [" · ", hf(p.h)] : null, p.p ? ` (${p.p.from}–${p.p.to})` : null)),
-          uid === user.uid ? h("span", { class: "chip gray" }, "המשמרת שלי") : canTake ? h("button", { class: "b2 fill", onclick: () => confirmTake({ id, k, y: x.y, m: x.m, d: x.d, i: x.i, st: x.st }, uid, p, () => shell()) }, "קח") : null)));
-    };
-    return [h("h2", { class: "sec" }, "משמרות להחלפה ", h("span", { class: "cnt" }, String(total))), h("p", { class: "mut sm", style: "margin:0 2px 8px" }, "מתנדבים שמוסרים משמרת. מי שלוקח משמרת נכנס במקומם."),
-      ...xs.map(card), h("h2", { class: "sec" }, "חוסרים")];
+      const go = () => openDay(x.y, x.m, x.d, x.i);
+      return Object.entries(x.s.s || {}).filter(([, p]) => p.sw).map(([uid, p]) => h("div", { class: "gr" },
+        h("div", { class: "swn", role: "button", tabindex: "0", onclick: go, onkeydown: e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } } },
+          h("b", {}, p.n), h("small", {}, dlabel(x.y, x.m, x.d), " · ", NAMES[x.i], p.h !== "ab" ? [" · ", HL[p.h]] : null, p.p ? ` (${p.p.from}–${p.p.to})` : null)),
+        uid === user.uid ? h("span", { class: "chip gray" }, "המשמרת שלי") : canTake ? h("button", { class: "b2 fill", onclick: () => confirmTake({ id, k, y: x.y, m: x.m, d: x.d, i: x.i, st: x.st }, uid, p, () => shell()) }, "קח") : null));
+    });
+    const list = h("div", { class: "gg sw" }, ...rows);
+    return isInst() ? [h("details", { class: "gsd" }, h("summary", { class: "sec ss" }, h("span", { class: "si" }, ico("out")), "משמרות להחלפה", h("span", { class: "cnt" }, String(total))), list)]
+      : [gSec("ss", "out", "משמרות להחלפה", total), list];
   }
   function tGaps(main) {
     gFilter = "all";
-    const list = h("div", {}, loading());
-    main.append(h("div", { class: "gtop" }, h("h1", {}, "חוסרים"), isStaff() ? h("button", { class: "fab", "aria-label": "הוסף חוסר חדש", onclick: openAddGap }, ico("plus")) : null), list);
+    const list = h("div", { class: "gl" }, loading());
+    main.append(h("div", { class: "gtop" }, h("h1", {}, "חוסרים"), isStaff() ? h("div", { style: "display:flex;align-items:center;gap:10px" }, h("button", { class: "fab t", "aria-label": "הוסף חוסרי סוף שבוע", title: "חוסרי סוף שבוע", onclick: openAddWeekend }, ico("candles")), h("button", { class: "fab", "aria-label": "הוסף חוסר חדש", onclick: openAddGap }, ico("plus"))) : null), list);
     (async () => {
       try {
         const n = Date.now(), all = await loadTwo(), xs = all.filter(x => x.st > n && need(x.s) > 0).sort((a, b) => a.st - b.st);   // started shifts are not shown
@@ -2353,25 +2570,32 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
         if (!xs.length) { fxr(list, ...swaps, empty("check", "אין חוסרים", "לא סומנו חוסרים במשמרות הקרובות.")); return; }
         const sl = xs.map(x => gapSlots(x.s)), O = sl.reduce((u, z) => u + z.open.length, 0), F = sl.reduce((u, z) => u + z.done.length, 0), S = sl.filter(z => z.open.length).length;
         const today = new Date(); today.setHours(0, 0, 0, 0);
-        const paint = fid => {
+        const hero = () => {   // summary at the top, no card: big number + label, a two-colour progress line (green = filled, red tint = still open) and a legend
+          const T = O + F, pct = T ? Math.round(F / T * 100) : 0, z = !O;
+          return h("div", { class: "gov" + (z ? " z" : "") },
+            h("div", { class: "gm" }, h("span", { class: "gn" }, z ? ico("check") : String(O)),
+              h("div", { class: "gt" }, h("b", {}, z ? "כל המשמרות מאוישות" : O === 1 ? "חוסר פתוח" : "חוסרים פתוחים"), h("span", {}, z ? `${xs.length} משמרות עם דרישה, כולן מלאות` : `ב-${S} מתוך ${xs.length} משמרות`))),
+            h("div", { class: "gbarp", role: "progressbar", "aria-label": "אחוז החוסרים שמולאו", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(pct) }, h("i", { style: `--p:${pct}%` })),
+            h("div", { class: "gcap" }, h("span", {}, h("i", {}), `מולאו ${F}`), O ? h("span", {}, h("i", { class: "r" }), `חסרים ${O}`) : null));
+        };
+        const results = h("div", {});   // only this container is rebuilt when a filter is tapped (no page reload, no entrance animation)
+        const fill = () => {
           const f = isStaff() ? gFilter : "all", out = [];
-          if (isStaff()) out.push(h("div", { class: "gstat", role: "group", "aria-label": "סינון חוסרים" }, ...[["all", "כל החוסרים", O + F, ""], ["ok", "מולאו", F, "ok"], ["open", "עדיין חסרים", O, "o"], ["shifts", "משמרות עם חוסר", S, ""]].map(([k, l, c, cl]) =>
-            h("button", { class: "gst " + cl, "aria-pressed": String(gFilter === k), "data-f": k, onclick: () => { gFilter = k; paint(k); } }, h("b", {}, String(c)), h("span", {}, l)))));
-          else out.push(h("p", { class: "mut sm", style: "margin:6px 2px 0" }, `${O} חוסרים פתוחים · ${xs.length - S} משמרות שמולאו`));
           const mode = f === "ok" ? "ok" : f === "open" ? "open" : "all";
           const show = xs.filter((x, i) => f === "ok" ? sl[i].done.length : f === "all" ? true : sl[i].open.length);
-          let last = "";
+          let last = "", grp = null;
           for (const x of show) {
             const key = `${x.y}-${x.m}-${x.d}`;
-            if (key !== last) { last = key; const dd = Math.round((new Date(x.y, x.m, x.d) - today) / 864e5); out.push(h("div", { class: "gday" }, (dd === 0 ? "היום · " : dd === 1 ? "מחר · " : "") + dlabel(x.y, x.m, x.d))); }
-            out.push(gapCard(x, mode));
-            if (isStaff() && mode !== "ok") { const pb = gapPushBar(x); if (pb) out.push(pb); }
+            if (key !== last) { last = key; const dd = Math.round((new Date(x.y, x.m, x.d) - today) / 864e5); out.push(h("div", { class: "gday" }, dd === 0 || dd === 1 ? h("span", { class: "gtag" }, dd === 0 ? "היום" : "מחר") : null, h("span", {}, dlabel(x.y, x.m, x.d))), grp = h("div", { class: "gg" })); }
+            grp.append(gapCard(x, mode, isStaff() && mode !== "ok" ? gapPushBar(x) : null));
           }
           if (!show.length) out.push(h("p", { class: "mut sm", style: "text-align:center;margin-top:24px" }, "אין כרטיסים להצגה בסינון הזה."));
-          fxr(list, ...swaps, ...out);
-          if (fid) list.querySelector(`[data-f="${fid}"]`)?.focus();
+          results.replaceChildren(...out);
         };
-        paint();
+        const bar = isStaff() ? h("div", { class: "gstat", role: "group", "aria-label": "סינון חוסרים" }, ...[["all", "כל החוסרים", O + F, ""], ["ok", "מולאו", F, "ok"], ["open", "עדיין חסרים", O, "o"]].map(([k, l, c, cl]) =>
+          h("button", { class: "gst " + cl, "aria-pressed": String(gFilter === k), "data-f": k, onclick: () => { gFilter = k; bar.querySelectorAll(".gst").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === k))); fill(); } }, h("span", {}, l), h("b", {}, String(c))))) : null;
+        fill();
+        fxr(list, hero(), ...swaps, gSec("sgp", "alert", "חוסרים"), bar, results);
       } catch { list.replaceChildren(empty("alert", "לא ניתן לטעון", "בדוק חיבור ונסה שוב.")); }
     })();
   }
@@ -2540,14 +2764,22 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
     if (!user || !member) return;
     document.querySelector(".back.inb:not(.bk-ghost)")?.remove();
     const close = () => { inboxDraw = null; document.removeEventListener("visibilitychange", onVis); clearTimeout(pc); back.remove(); }, list = h("div", { class: "nlist" });
-    let armed = 0, pc = 0;
+    let pc = 0;
     const clearPush = () => { clearTimeout(pc); pc = setTimeout(pushClearShown, 300); }, onVis = () => { if (document.visibilityState === "visible") clearPush(); };
-    const clr = h("button", { class: "btn", onclick: () => {   // 1) mark everything read  2) the same button becomes "delete history"  3) asks to press again  4) deletes
-      if (inboxVisible().some(inboxIsUnread)) { inboxMarkSeen(); draw(); return; }
-      if (!armed) { armed = setTimeout(() => { armed = 0; draw(); }, 4000); draw(); return; }
-      clearTimeout(armed); armed = 0; const m = inboxStamp(); inbox.clr = m; inbox.seen = m; inboxRd = new Set(); lss(rdKey(), null); bellSync(); draw();
+    const rd = h("button", { class: "nbt", type: "button", title: "סמן הכל כנקרא", "aria-label": "סמן הכל כנקרא", onclick: () => { if (inboxVisible().some(inboxIsUnread)) { inboxMarkSeen(); draw(); } } }, ico("dcheck"), h("span", {}, "סמן הכל כנקרא"));   // mark everything read
+    const clearAll = () => {   // deletes the history (after the confirmation below)
+      const m = inboxStamp(); inbox.clr = m; inbox.seen = m; inboxRd = new Set(); lss(rdKey(), null); bellSync(); draw();
       setDoc(inboxRef(), { seen: m, clr: m }, { merge: true }).catch(() => toast("הניקוי לא נשמר. אפשר לנסות שוב"));
-    } }, "סמן הכל כנקרא");
+    };
+    const confirmClear = () => {
+      if (!inboxVisible().length || document.querySelector(".back.cf:not(.bk-ghost)")) return;
+      const no = h("button", { class: "btn ghost", type: "button", onclick: () => cf.remove() }, "ביטול"), yes = h("button", { class: "btn rmv", type: "button", onclick: () => { cf.remove(); clearAll(); } }, "אישור");
+      const dlg = h("div", { class: "dlg", role: "alertdialog", "aria-modal": "true", "aria-labelledby": "inb-cf-t", "aria-describedby": "inb-cf-q", tabindex: "-1" },
+        h("div", { class: "dhd" }, h("span", { class: "dic bad" }, ico("trash")), h("h2", { id: "inb-cf-t" }, "מחיקת היסטוריית התראות")),
+        h("p", { class: "dq", id: "inb-cf-q" }, "היסטוריית ההתראות תימחק. אי אפשר לשחזר אותה."), h("div", { class: "dact" }, yes, no));
+      const cf = h("div", { class: "back cf", onclick: e => e.target === cf && cf.remove() }, dlg); document.body.append(cf); dlg.focus();
+    };
+    const del = h("button", { class: "nbt del", type: "button", title: "מחיקת היסטוריית התראות", "aria-label": "מחיקת היסטוריית התראות", onclick: confirmClear }, ico("trash"), h("span", {}, "מחק היסטוריה"));
     const banner = h("div", { class: "pnb", hidden: true });
     const missing = () => {   // the push types this person would get, by role and by their own switches
       const p = pushPrefsOf(pushDoc || {}), out = [];
@@ -2586,9 +2818,7 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
       return diff <= 0 ? "היום" : diff === 1 ? "אתמול" : d.toLocaleDateString("he-IL", { weekday: "long", day: "numeric", month: "long" }); };
     const draw = () => {
       const items = inboxVisible().slice().sort((a, b) => b.t - a.t);
-      clr.hidden = !items.length; drawBanner();
-      if (items.some(inboxIsUnread)) { if (armed) { clearTimeout(armed); armed = 0; } clr.className = "btn"; clr.textContent = "סמן הכל כנקרא"; }
-      else { clr.className = "btn rmv"; clr.textContent = armed ? "נא ללחוץ שוב למחיקה" : "מחיקת היסטוריית התראות"; }
+      rd.disabled = !items.some(inboxIsUnread); del.disabled = !items.length; drawBanner();
       if (!items.length) { list.replaceChildren(h("div", { class: "empty" }, ico("bell"), h("b", {}, "אין התראות"), h("p", { class: "mut sm" }, "כאן יופיעו עדכוני שיבוץ, חוסרים ותזכורות למשמרות."))); return; }
       let last = "", out = [];
       items.forEach(x => {
@@ -2602,7 +2832,7 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
     };
     const body = h("div", { class: "sheet", role: "dialog", "aria-modal": "true", "aria-label": "התראות" }, h("div", { class: "grab" }),
       h("div", { class: "row" }, h("h2", {}, "התראות"), h("button", { class: "x", "aria-label": "סגירה", onclick: close }, ico("x"))),
-      banner, list, h("div", { class: "nfoot" }, clr));
+      h("div", { class: "ntools" }, rd, del), banner, list);
     const back = h("div", { class: "back inb", onclick: ev => ev.target === back && close() }, body); document.body.append(back); swipeClose(back, body, close);
     inboxDraw = () => { draw(); clearPush(); };   // a new notification arriving while the screen is open: its push disappears too
     draw(); pushClearShown(); document.addEventListener("visibilitychange", onVis);   // entering the screen clears every push still in the tray
@@ -2817,8 +3047,8 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
     const first = String(member?.n || "").trim().split(/\s+/)[0];
     const hr = new Date().getHours(), gt = hr >= 5 && hr < 12 ? ["בוקר טוב", "sun"] : hr >= 12 && hr < 17 ? ["צהריים טובים", "sun"] : hr >= 17 && hr < 22 ? ["ערב טוב", "moon"] : ["לילה טוב", "moon"];
     main.append(...(first ? [h("div", { class: "greet" }, h("span", { class: "gi" }, ico(gt[1])), h("div", { style: "min-width:0" }, h("small", {}, new Date().toLocaleDateString("he-IL", { weekday: "long", day: "numeric", month: "long" }).replace(", ", " · ")), h("h1", {}, gt[0] + ", " + first)), ...(guidePill() ? [h("button", { class: "sty", "aria-label": "מדריך שימוש קצר באפליקציה, חדש. לחצו לצפייה", onclick: openGuide }, h("i", {}, h("span", { class: "pd" }, ico("play")), h("span", { class: "pt" }, h("b", {}, "מדריך קצר"), h("small", {}, "לחצו לצפייה"))), h("em", { class: "nw" }, "חדש"))] : []))] : []), hero, h("section", { class: "mcard", "aria-label": "לוח שיבוצים" },
-        h("div", { class: "nav" }, title, h("div", { class: "nv" }, todayBtn, prevB, nextB)), vsw, grid,
-        lgd),
+        h("div", { class: "nav" }, title, vsw), grid,
+        lgd, h("div", { class: "mnav" }, prevB, todayBtn, nextB)),
       stats, h("div", { class: "hinf" }, info, btnRef));
     swipeMonth(main.querySelector(".mcard"));
     if (!guidePill()) stP.then(m => {   // unseen update stories: same pill spot as the guide
@@ -2909,27 +3139,35 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
       }));
       const tIdx = days.findIndex(d => d.toDateString() === tdy);
       let sel = brdSelW === d0.getTime() && brdSel != null ? brdSel : tIdx >= 0 ? tIdx : 0;
-      const txt = (s, x, st, whole) => st === "pm" && !stf ? "✓" : isGap(st) ? "−" + (whole ? miss(s) : hmiss(s, x)) : st === "pn" ? "" : String(whole ? Object.keys(s.s || {}).length : hcnt(s, x));
-      const cell = (s, i) => { const A = hs(s, "a"), B = hs(s, "b"); return h("span", { class: "wc" }, A === B ? [h("span", { class: "wg1 " + A, dir: "ltr" }, s ? txt(s, "a", A, true) : "")] : [h("span", { class: "wg1 " + A, dir: "ltr" }, txt(s, "a", A)), h("span", { class: "wg1 " + B, dir: "ltr" }, txt(s, "b", B))]); };
+      const hcut = t => t.length > 6 ? t.slice(0, 5) + "…" : t, fn = n => hcut(String(n || "").trim().split(/\s+/)[0] || "—");
+      const wmiss = s => !s || past(s) ? 0 : Math.max(hmiss(s, "a"), hmiss(s, "b"));   // same rule as the day sheet: a whole shift missing in both halves = 1 missing
+      const cnt = n => n === 1 ? "חסר 1" : `חסרים ${n}`;
+      const gapTxt = s => { const ga = hmiss(s, "a"), gb = hmiss(s, "b"); return cnt(Math.max(ga, gb)) + (ga && !gb ? " · חצי א׳" : gb && !ga ? " · חצי ב׳" : ""); };
+      const ppl = (s, x) => Object.entries(s.s || {}).filter(([, e]) => !e.h || hc(e, x));
+      const nm = (s, x) => { const p = ppl(s, x); if (!p.length) return ""; if (p.some(([u]) => u === user.uid)) return p.length > 1 ? `אני +${p.length - 1}` : "אני"; return p.length > 1 ? `${fn(p[0][1].n)} +${p.length - 1}` : fn(p[0][1].n); };
+      const lab = (s, x, st) => isGap(st) ? cnt(hmiss(s, x)) : nm(s, x);
+      const segsOf = (s) => { const A = hs(s, "a"), B = hs(s, "b"), la = s ? lab(s, "a", A) : "", lb = s ? lab(s, "b", B) : ""; return A === B && la === lb ? [{ st: A, lb: la, full: 1 }] : [{ st: A, lb: la, top: 1 }, { st: B, lb: lb, bot: 1 }]; };
+      const colSegs = sh => { const out = []; sh.forEach((s, i) => segsOf(s).forEach((g, j) => { g.first = j === 0; g.i = i; out.push(g); })); out.forEach((g, q) => { const p = out[q - 1]; if (p && g.first && p.i !== g.i && isGap(g.st) && g.st === p.st) { g.jt = 1; p.jb = 1; } }); return out; };
+      const segEl = (g, q) => h("span", { class: "wseg " + g.st + (g.full ? " f2" : g.top ? " hf1" : " hf2") + (q === 0 ? " n0" : g.first && !g.jt ? " n4" : "") + (g.jt ? " jt" : "") + (g.jb ? " jb" : "") }, g.lb);
       const sorted = s => Object.entries(s.s || {}).sort((p, q) => p[0] === user.uid ? -1 : q[0] === user.uid ? 1 : String(p[1].n || "").localeCompare(String(q[1].n || ""), "he"));
-      const dayState = ({ sh }) => ({ dm: sh.reduce((t, s) => t + (s ? miss(s) : 0), 0), dst: Math.max(0, ...sh.filter(Boolean).map(shiftState)), pd: sh.some(Boolean) && sh.filter(Boolean).every(past) });
+      const dayState = ({ sh }) => ({ dm: sh.reduce((t, s) => t + wmiss(s), 0), dst: Math.max(0, ...sh.filter(Boolean).map(shiftState)), pd: sh.some(Boolean) && sh.filter(Boolean).every(past) });
       const cols = dn.map((x, k) => { const { dm, pd } = dayState(x), d = x.d;
         return h("button", { class: "wcol" + (k === tIdx ? " t" : "") + (k === sel ? " sel" : "") + (pd ? " past" : ""), "data-k": k, "aria-pressed": String(k === sel), onclick: () => select(k),
-          "aria-label": `${d.toLocaleDateString("he-IL", { weekday: "long", day: "numeric", month: "long" })}${dm ? `, חסרים ${dm}` : ""}` },
-          h("span", { class: "wch" }, h("small", {}, DL[k]), h("b", {}, String(d.getDate()))), x.sh.map((s, i) => cell(s, i))); });
+          "aria-label": `${d.toLocaleDateString("he-IL", { weekday: "long", day: "numeric", month: "long" })}${dm ? `, ${cnt(dm)}` : ""}` },
+          h("span", { class: "wch" }, h("small", {}, DL[k]), h("b", {}, String(d.getDate()))), h("span", { class: "wcs" }, colSegs(x.sh).map(segEl))); });
       const wgrid = h("div", { class: "wgrid" }, h("div", { class: "wlab", "aria-hidden": "true" }, h("i"), SH.map(n => h("span", {}, n))), cols);
       const panel = k => {
         const { d, sh } = dn[k], { dm, dst } = dayState(dn[k]), isT = k === tIdx;
-        const head = h("div", { class: "wph" }, h("b", {}, d.toLocaleDateString("he-IL", { weekday: "long" })), h("span", {}, `${d.getDate()}.${d.getMonth() + 1}`), isT ? h("em", {}, "היום") : null, dm ? h("small", { class: "s" + dst }, `חסרים ${dm}`) : null);
+        const head = h("div", { class: "wph" }, h("b", {}, d.toLocaleDateString("he-IL", { weekday: "long" })), h("span", {}, `${d.getDate()}.${d.getMonth() + 1}`), isT ? h("em", {}, "היום") : null, dm ? h("small", { class: "s" + dst }, cnt(dm)) : null);
         if (!sh.some(Boolean)) return [head, h("p", { class: "wnone", style: "margin:6px 2px" }, "אין משמרות ביום זה.")];
         return [head, ...sh.map((s, i) => { if (!s) return null;
-          const en = sorted(s), ms_ = miss(s), st = ms_ ? shiftState(s) : 0, pst = past(s), nd = need(s) > 0, me = !!s.s?.[user.uid], t0 = startMs(s);
+          const en = sorted(s), ms_ = wmiss(s), st = ms_ ? shiftState(s) : 0, pst = past(s), nd = need(s) > 0, me = !!s.s?.[user.uid], t0 = startMs(s);
           return h("button", { class: "wr" + (pst ? " past" : ""), onclick: () => openDay(d.getFullYear(), d.getMonth(), d.getDate(), i),
-            "aria-label": `${NAMES[i]}${me ? ", אני רשום" : ""}${ms_ ? `, חסרים ${ms_}` : ""}${en.length ? `, משובצים: ${en.map(([, e]) => e.n).join(", ")}` : ""}` },
+            "aria-label": `${NAMES[i]}${me ? ", אני רשום" : ""}${ms_ ? `, ${gapTxt(s)}` : ""}${en.length ? `, משובצים: ${en.map(([, e]) => e.n).join(", ")}` : ""}` },
             h("span", { class: "wbk", "aria-hidden": "true" }, h("i", { class: hs(s, "a") }), h("i", { class: hs(s, "b") })),
             h("span", { class: "wsl" }, h("b", {}, SH[i]), h("small", {}, tr(t0, t0 + 8 * 36e5))),
             en.length ? h("span", { class: "wnm" }, en.map(([u, e]) => h("span", { class: u === user.uid ? "me" : "" }, u === user.uid ? "אני" : (e.n || "—"), e.h === "a" || e.h === "b" ? h("small", {}, e.h === "a" ? " (חצי א׳)" : " (חצי ב׳)") : null))) : h("span", { class: "wnone" }, pst ? "ללא משובצים" : "אין משובצים עדיין"),
-            ms_ ? h("span", { class: "wss s" + st }, `חסרים ${ms_}`) : h("span", { class: "wss" }, nd && !pst ? "מאויש" : ""));
+            ms_ ? h("span", { class: "wss s" + st }, gapTxt(s)) : h("span", { class: "wss" }, nd && !pst ? "מאויש" : ""));
         })];
       };
       const pn = h("div", { class: "wpn" }, panel(sel));
@@ -2938,13 +3176,14 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
       const br = [];
       for (let q = 1; q <= 39; q += 2) if (isGap(halves[q]) && isGap(halves[q + 1])) { const A = fl[(q - 1) / 2], B = fl[(q + 1) / 2]; br.push({ A, B, n: Math.min(hmiss(A.s, "b"), hmiss(B.s, "a")), u: halves[q] === "p2" || halves[q + 1] === "p2" }); }
       const hh = v => String(v).padStart(2, "0") + ":00";
-      const sec = br.length ? h("div", { class: "wsec" }, h("h3", {}, "פערים רציפים", h("small", {}, "8 שעות ברצף")),
-        ...br.slice(0, 5).map(({ A, B, n, u }) => { const t0 = (BASE[A.i] + 4) % 24, t1 = (t0 + 8) % 24;
-          return h("button", { class: "wbr" + (u ? " u" : ""), onclick: () => openDay(A.d.getFullYear(), A.d.getMonth(), A.d.getDate(), A.i), "aria-label": `משמרת ביניים, ${SH[A.i]} ${DL[A.k]}׳ עד ${SH[B.i]} ${DL[B.k]}׳, חסר ${n}` },
+      const sec = br.length ? h("details", { class: "wacc" }, h("summary", {}, "משמרות מעבר השבוע", h("em", {}, String(br.length))),
+        h("p", { class: "wnone", style: "margin:0 2px 8px" }, "8 שעות ברצף שאפשר לכסות במשמרת אחת"),
+        ...br.slice(0, 6).map(({ A, B, n, u }) => { const t0 = (BASE[A.i] + 4) % 24, t1 = (t0 + 8) % 24;
+          return h("button", { class: "wbr" + (u ? " u" : ""), onclick: () => openDay(A.d.getFullYear(), A.d.getMonth(), A.d.getDate(), A.i), "aria-label": `משמרת ביניים, ${SH[A.i]} ${DL[A.k]}׳ עד ${SH[B.i]} ${DL[B.k]}׳, ${cnt(n)}` },
             h("span", { class: "wbt" }, h("b", {}, "משמרת ביניים · ", h("bdi", { dir: "ltr" }, `${hh(t0)}–${hh(t1)}`)), h("small", {}, `${SH[A.i]} ${DL[A.k]}׳ (חצי ב׳) ← ${SH[B.i]} ${DL[B.k]}׳ (חצי א׳)`)),
-            h("em", {}, `חסר ${n}`), ico("cl")); }),
-        ...(br.length > 5 ? [h("p", { class: "wnone", style: "margin:2px" }, `ועוד ${br.length - 5} פערים רציפים`)] : [])) : null;
-      grid.replaceChildren(wgrid, h("div", { class: "lgd wleg" }, ...legW()), ...(sec ? [sec] : []), pn);
+            h("em", {}, cnt(n)), ico("cl")); }),
+        ...(br.length > 6 ? [h("p", { class: "wnone", style: "margin:2px" }, `ועוד ${br.length - 6}`)] : [])) : null;
+      grid.replaceChildren(wgrid, h("div", { class: "lgd wleg" }, ...legW()), pn, ...(sec ? [sec] : []));
       if (mdx) fx(grid, mdx);
       grid._pd = 1; mdx = 0;
       paintHero(nextShift(), gapN);
@@ -3786,16 +4025,19 @@ home(); updSys(); if (!sysSt) [1200, 3000, 6000].forEach(t => setTimeout(updSys,
   /* ---------- bottom sheets: drag down to close (only when the content is scrolled to the top) ---------- */
   function swipeClose(back, body, close) {
     const reduce = false;   // animations stay on even with reduced motion
-    let y0 = 0, t0 = 0, dy = 0, mode = 0;       // mode: 0 idle, 1 pending, 2 dragging, -1 native scroll
+    let y0 = 0, x0 = 0, t0 = 0, dy = 0, mode = 0;       // mode: 0 idle, 1 pending, 2 dragging, -1 native scroll
     const atTop = t => { for (let e = t; e && e.nodeType === 1; e = e.parentElement) { if (e.scrollTop > 0) return false; if (e === body) break; } return true; };
     body.addEventListener("touchstart", e => {
       if (e.touches.length !== 1) { mode = -1; return; }
-      y0 = e.touches[0].clientY; t0 = e.timeStamp; dy = 0; mode = atTop(e.target) ? 1 : -1; body.style.transition = "none";
+      y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; t0 = e.timeStamp; dy = 0; mode = atTop(e.target) ? 1 : -1; body.style.transition = "none";
     }, { passive: true });
     body.addEventListener("touchmove", e => {
       if (mode < 1) return;
-      const y = e.touches[0].clientY;
-      if (mode === 1) { if (y - y0 < -5) { mode = -1; return; } if (y - y0 < 5) return; mode = 2; y0 = y; t0 = e.timeStamp; }
+      const y = e.touches[0].clientY, x = e.touches[0].clientX;
+      if (mode === 1) {   // a drag starts only after a clear, mostly vertical move down (12px); sideways or upward moves stay native
+        if (y - y0 < -5 || (Math.abs(x - x0) > 8 && Math.abs(x - x0) > (y - y0) * .6)) { mode = -1; return; }
+        if (y - y0 < 12) return; mode = 2; y0 = y; t0 = e.timeStamp;
+      }
       dy = Math.max(0, y - y0);
       if (e.cancelable) e.preventDefault();
       body.style.transform = `translateY(${dy}px)`;
@@ -3804,7 +4046,8 @@ home(); updSys(); if (!sysSt) [1200, 3000, 6000].forEach(t => setTimeout(updSys,
     const end = cancel => e => {
       const was = mode; mode = 0; if (was !== 2) return;
       const v = dy / Math.max(1, e.timeStamp - t0);
-      if (!cancel && (dy > Math.min(160, body.offsetHeight * .3) || (dy > 40 && v > .6))) {
+      const H = body.offsetHeight || 1;   // closes after a long drag (110-200px, about a third of the sheet) or a fast AND long flick; anything less springs back
+      if (!cancel && (dy > Math.min(Math.max(110, H * .3), 200, H * .6) || (dy > Math.min(100, H * .4) && v > .8))) {
         if (reduce) return close();
         body.style.transition = "transform .18s ease-in"; body.style.transform = "translateY(100%)";
         back.style.transition = "background-color .18s"; back.style.backgroundColor = "rgba(5,15,30,0)";
@@ -3816,7 +4059,7 @@ home(); updSys(); if (!sysSt) [1200, 3000, 6000].forEach(t => setTimeout(updSys,
 
   /* ---------- day sheet: tabs for the three shifts of the day ---------- */
   function openSheet(id, y, m, d, shifts, onDone, sel0, again) {
-    const close = () => back.remove(), cfg = mem.get(id)?.v?.cfg || {}, sid = "ds" + (openSheet.n = (openSheet.n || 0) + 1);
+    const close = () => back.remove(), cfg = mem.get(id)?.v?.cfg || {}, sid = "ds" + (openSheet.n = (openSheet.n || 0) + 1), vol = !isStaff();   // volunteers: all three shifts at once, as cards
     const live = i => shifts[i] && !past(shifts[i]), mineAt = i => shifts[i]?.s?.[user.uid];
     // opening tab: the one asked for; else a shift with a shortage (one I am not on first, most urgent first); else my upcoming shift; else the first upcoming; else any
     const gapIdx = [0, 1, 2].filter(i => live(i) && shiftState(shifts[i]) > 0).sort((p, q) => !!mineAt(p) - !!mineAt(q) || shiftState(shifts[q]) - shiftState(shifts[p]) || p - q)[0];
@@ -3826,9 +4069,9 @@ home(); updSys(); if (!sysSt) [1200, 3000, 6000].forEach(t => setTimeout(updSys,
     const choose = (i, focus) => {
       const pv = sel; sel = i;
       tabs.forEach((t, j) => { t.classList.toggle("on", j === i); t.setAttribute("aria-selected", String(j === i)); t.tabIndex = j === i ? 0 : -1; });
-      panels.forEach((p, j) => p && p.classList.toggle("off", j !== i));
-      if (pv !== i && panels[i]) fx(panels[i], (i > pv ? -1 : 1) * 12);
-      scroller.scrollTop = 0; if (focus) tabs[i].focus();
+      panels.forEach((p, j) => p && p.classList.toggle("off", !vol && j !== i));
+      if (!vol && pv !== i && panels[i]) fx(panels[i], (i > pv ? -1 : 1) * 12);
+      if (!vol) scroller.scrollTop = 0; if (focus && !vol) tabs[i].focus();
     };
     [0, 1, 2].forEach(i => {
       const s = shifts[i], dot = isStaff() ? staffPip(s) : !s || past(s) || !need(s) ? "pn" : shiftState(s) ? "p" + shiftState(s) : "";
@@ -3842,9 +4085,11 @@ home(); updSys(); if (!sysSt) [1200, 3000, 6000].forEach(t => setTimeout(updSys,
         s ? h("span", { class: "tm" }, tr(startMs(s), startMs(s) + 8 * 36e5)) : null));
     });
     const pane = h("div", { class: "spane" }), scroller = h("div", { class: "sbody" }, pane);
-    const body = h("div", { class: "sheet dsh", role: "dialog", "aria-modal": "true" }, h("div", { class: "grab" }),
+    const vN = [0, 1, 2].filter(i => live(i) && mineAt(i)).length, vG = [0, 1, 2].filter(i => live(i) && !mineAt(i) && shiftState(shifts[i]) > 0).length;
+    const vTxt = ![0, 1, 2].some(live) ? "כל המשמרות ביום הזה הסתיימו" : (vN ? (vN === 1 ? "נרשמת למשמרת אחת" : `נרשמת ל-${vN} משמרות`) : "לא נרשמת למשמרת ביום הזה") + (vG ? (vG === 1 ? " · חוסר במשמרת אחת" : ` · חוסר ב-${vG} משמרות`) : "");
+    const body = h("div", { class: "sheet dsh" + (vol ? " vol" : ""), role: "dialog", "aria-modal": "true" }, h("div", { class: "grab" }),
       h("div", { class: "row" }, h("h2", {}, dlabel(y, m, d)), h("button", { class: "x", "aria-label": "סגירה", onclick: close }, ico("x"))),
-      h("div", { class: "stabs", role: "tablist", "aria-label": "משמרות היום" }, ...tabs), scroller);
+      vol ? h("p", { class: "vsum mut sm" }, vTxt) : h("div", { class: "stabs", role: "tablist", "aria-label": "משמרות היום" }, ...tabs), scroller);
     if (again) body.style.animation = "none";
     const reopen = () => { back.dataset.nx = "1"; close(); onDone(); openSheet(id, y, m, d, [1, 2, 3].map(j => shOf(id, d, j)), onDone, sel, true); };
     const fday = ms => new Date(ms).toLocaleDateString("he-IL", { weekday: "long", day: "numeric", month: "long" });
@@ -3852,9 +4097,9 @@ home(); updSys(); if (!sysSt) [1200, 3000, 6000].forEach(t => setTimeout(updSys,
     const hh = ms => h("bdi", { dir: "ltr" }, tm(ms));
     const SPAN = { a: [0, 4], b: [4, 8], ab: [0, 8] };
     shifts.forEach((s, i) => {
-      if (!s) return;
+      if (!s) { if (vol) { panels[i] = h("section", { class: "spanel vrow none", role: "group", "aria-label": NAMES[i] }, h("div", { class: "vh" }, h("div", { class: "vt" }, h("b", {}, NAMES[i].replace(/^משמרת /, ""))), h("span", { class: "vst" }, "אין משמרת"))); pane.append(panels[i]); } return; }
       const H = 36e5, st = startMs(s), k = `d${d}_s${i + 1}`, mine = s.s?.[user.uid];
-      const lockH = cfg.lockH ?? 24, started = st <= Date.now(), inLock = st - lockH * H <= Date.now();
+      const lockH = cfg.lockH ?? 24, started = st + 8 * H <= Date.now(), inLock = st - lockH * H <= Date.now();
       const blocked = !!cfg.closed || (mine ? inLock : started || !!s.lk), off = !navigator.onLine;
       const room = x => (s.cnt?.[x] ?? 0) < (s.cap?.[x] ?? 0);
       const span = x => tr(st + SPAN[x][0] * H, st + SPAN[x][1] * H);
@@ -3870,16 +4115,16 @@ home(); updSys(); if (!sysSt) [1200, 3000, 6000].forEach(t => setTimeout(updSys,
         !blocked && !mine && !isInst() ? h("button", { class: "b2 fill gb", disabled: off || !(x === "ab" ? room("a") && room("b") : room(x)), onclick: () => confirmJoin(x, false) }, "השתבץ") : null);
 
       const people = Object.entries(s.s || {}).map(([pu, p]) => h("div", { class: "who" }, h("span", { class: "av" }, ini(p.n)),
-        h("div", { class: "wn" }, h("b", {}, p.n), (p.h !== "ab" || p.p || p.sw) ? h("small", {}, hf(p.h), p.p ? ` (${p.p.from}–${p.p.to})` : null, p.sw ? (p.h === "ab" && !p.p ? "להחלפה" : " · להחלפה") : null) : null),
+        h("div", { class: "wn" }, h("b", {}, p.n), capLine(p)),
         p === mine ? h("span", { class: "chip mn" }, "אני") : null,
         p.sw && p !== mine && !blocked && !mine && !isInst() ? h("button", { class: "b2 fill", disabled: off, onclick: () => confirmTake({ id, k, y, m, d, i, st }, pu, p, reopen) }, "קח") : null,
         p.ph && contactBtns(p.ph, p.n)));
 
       /* confirmation window. x0 = what is being joined (ab / a / b); canPartial = offer "partial" (only from the bottom button) */
-      const confirmJoin = (x0, canPartial) => {
+      const confirmJoin = (x0, canPartial, canFull) => {
         const forced = canPartial && !(room("a") && room("b"));     // only one half has room left → partial only
-        let partial = forced, pick = forced ? (room("a") ? "a" : "b") : null;
-        const cur = () => partial ? (pick || "ab") : x0;
+        let partial = forced, pick = forced ? (room("a") ? "a" : "b") : null, whole = false;   // whole = switched to the full shift (only offered when joining from a single half)
+        const cur = () => partial ? (pick || "ab") : whole ? "ab" : x0;
         const err = h("p", { class: "msg", role: "alert" }), no = h("button", { class: "btn ghost", onclick: () => cf.remove() }, "ביטול");
         const ok = h("button", { class: "btn ok", onclick: async e => {
           const btn = e.currentTarget, x = cur(); err.textContent = ""; no.disabled = true; busy(btn, true);
@@ -3893,11 +4138,13 @@ home(); updSys(); if (!sysSt) [1200, 3000, 6000].forEach(t => setTimeout(updSys,
           dyn.replaceChildren(
             h("div", { class: "dhero" }, h("div", { class: "hr1" }, h("b", {}, NAMES[i]), choose ? h("span", { class: "pill warn" }, "בחר חצי משמרת") : x === "ab" ? null : h("span", { class: "pill hf" }, HL[x])), h("div", { class: "hr2 mut" }, fday(a0))),
             h("div", { class: "tl" }, tb("התחלה", a0), h("span", { class: "ar" }, ico("arr")), tb("סיום", a1)),
-            ...(i === 2 ? [h("p", { class: "lock" }, ico("alert"), h("span", {}, x === "b" ? `שים לב: משמרת הלילה של ${fday(st)} נמשכת עד הבוקר. החצי הזה מתחיל ב-${tm(a0)} של ${fday(a0)}.` : `שים לב: משמרת הלילה מתחילה ב-${tm(a0)} של ${fday(a0)} ומסתיימת ב-${tm(a1)} של ${fday(a1)}, אחרי חצות.`))] : []));
+            ...(i === 2 ? [h("p", { class: "lock nx" }, ico("alert"), h("span", {}, x === "b" ? `שים לב: משמרת הלילה של ${fday(st)} נמשכת עד הבוקר. החצי הזה מתחיל ב-${tm(a0)} של ${fday(a0)}.` : `שים לב: משמרת הלילה מתחילה ב-${tm(a0)} של ${fday(a0)} ומסתיימת ב-${tm(a1)} של ${fday(a1)}, אחרי חצות.`))] : []));
           ok.disabled = choose;
         };
         const paintCtl = () => {
           const rows = [];
+          if (canFull && room("a") && room("b")) rows.push(h("label", { class: "swt" }, h("span", { class: "stx" }, h("b", {}, "שיבוץ מלא"), h("small", {}, "כל המשמרת, שני החצאים")),
+            h("input", { type: "checkbox", role: "switch", checked: whole, onchange: e => { whole = e.target.checked; paint(); paintCtl(); ctl.querySelector("input")?.focus(); } }), h("i", { class: "trk" })));
           if (canPartial && !forced) rows.push(h("label", { class: "swt" }, h("span", { class: "stx" }, h("b", {}, "שיבוץ חלקי"), h("small", {}, "חצי משמרת בלבד")),
             h("input", { type: "checkbox", role: "switch", checked: partial, onchange: e => { partial = e.target.checked; pick = null; paint(); paintCtl(); ctl.querySelector("input")?.focus(); } }), h("i", { class: "trk" })));
           if (partial) rows.push(h("div", { class: "seg", role: "radiogroup", "aria-label": "בחירת חצי משמרת" }, ...["a", "b"].map(x =>
@@ -3908,7 +4155,7 @@ home(); updSys(); if (!sysSt) [1200, 3000, 6000].forEach(t => setTimeout(updSys,
           h("div", { class: "dhd" }, h("span", { class: "dic" }, ico("cal")), h("h2", { id: `${sid}c${i}` }, "אישור שיבוץ")), dyn,
           list.length ? h("div", {}, h("div", { class: "lbl" }, "משובצים במשמרת", h("span", { class: "cnt" }, String(list.length))),
             h("div", { class: "chips" }, ...list.map(p => h("span", { class: "pc" }, h("span", { class: "av" }, ini(p.n)), h("b", {}, p.n), p.h !== "ab" && HL[p.h] ? h("small", { class: "hf" }, HL[p.h]) : null)))) : null,
-          ctl, inLock ? h("p", { class: "lock" }, ico("lock"), h("span", {}, `אחרי השיבוץ אי אפשר לבטל פחות מ-${lockH} שעות לפני המשמרת.`)) : null,
+          ctl, inLock ? h("p", { class: "lock" }, ico("lock"), h("span", {}, `אחרי השיבוץ אי אפשר לבטל פחות מ-${lockH} שעות לפני המשמרת. במקרים חריגים יש לפנות לאחות האחראית.`)) : null,
           err, h("div", { class: "dact" }, ok, no));
         const cf = h("div", { class: "back cf", onclick: e => e.target === cf && cf.remove() }, dlg);
         paint(); paintCtl(); document.body.append(cf); dlg.focus();
@@ -3952,17 +4199,61 @@ home(); updSys(); if (!sysSt) [1200, 3000, 6000].forEach(t => setTimeout(updSys,
         document.body.append(cf); dlg.focus();
       };
       if (blocked) act.append(h("div", { class: "lock" }, ico("lock"), h("span", {}, cfg.closed ? "ההרשמה סגורה כרגע."
-        : mine ? ["נרשמת" + (mine.h === "ab" ? ". " : ": "), hf(mine.h), mine.h === "ab" ? null : ". ", `אי אפשר לבטל פחות מ-${lockH} שעות לפני המשמרת, לשינוי פנה לאחות האחראית.`] : s.lk && !started ? "המשמרת חסומה להרשמה." : "המשמרת כבר התחילה.")));
+        : mine ? ["נרשמת" + (mine.h === "ab" ? ". " : ": "), hf(mine.h), mine.h === "ab" ? null : ". ", `אי אפשר לבטל פחות מ-${lockH} שעות לפני המשמרת, לשינוי פנה לאחות האחראית.`] : s.lk && !started ? "המשמרת חסומה להרשמה." : "המשמרת כבר הסתיימה.")));
       else if (mine) act.append(h("div", { class: "reg" }, ico("check"), h("span", { class: "rt" }, "נרשמת" + (mine.h === "ab" ? "" : ": "), hf(mine.h), i === 2 ? ` · מתחילה ב-${tm(st + SPAN[mine.h][0] * H)} של ${fday(st + SPAN[mine.h][0] * H)}, מסתיימת ב-${tm(st + SPAN[mine.h][1] * H)} של ${fday(st + SPAN[mine.h][1] * H)}` : null),
         h("div", { class: "ra" },
           h("button", { class: "b2 rm", disabled: off, onclick: confirmRemove }, "הסר משמרת"),
           h("button", { class: "b2" + (mine.sw ? "" : " fill"), disabled: off, onclick: () => confirmSwap(!mine.sw) }, mine.sw ? "בטל מסירה" : "החלף"))),
         ...(mine.sw ? [h("div", { class: "lock" }, ico("alert"), h("span", {}, "המשמרת מוצעת למסירה ועדיין שלך עד שמישהו לוקח אותה. בדוק בהמשך אם נמסרה."))] : []));
       else if (isInst()) null;
-      else if (!room("a") && !room("b")) act.append(h("button", { class: "btn full", disabled: true }, "המשמרת מלאה"));
+      else if (!room("a") && !room("b")) { if (!vol) act.append(h("button", { class: "btn full", disabled: true }, "המשמרת מלאה")); }
       else act.append(h("button", { class: "btn", disabled: off, onclick: () => confirmJoin("ab", true) }, "השתבץ למשמרת"));
 
       if (blocked && mine?.sw && !cfg.closed) act.append(h("div", { class: "reg", style: "margin-top:8px" }, ico("check"), h("span", { class: "rt" }, "המשמרת שלך מוצעת למסירה, ועדיין אפשר לקחת אותה. בדוק בהמשך אם נמסרה.")));
+      const stt = started ? ["הסתיימה", "mute"] : mine ? (mine.sw ? ["מוצעת למסירה", "gap"] : ["נרשמת", "mine"]) : cfg.closed ? ["הרשמה סגורה", "mute"] : s.lk ? ["חסומה", "mute"]
+        : !room("a") && !room("b") ? ["מלאה", "mute"] : gap("a") > 0 || gap("b") > 0 ? (urgent(s) ? ["חוסר דחוף", "red"] : ["חוסר", "gap"]) : ["פנויה", ""];
+      if (vol) {   // volunteers: row = title + time | state ; "משובצים" list (me first, my own החלף/הסר) ; last line = shortage / none + השתבץ
+        const full = !room("a") && !room("b"), tone = urgent(s) ? "red" : "gap";
+        const gTxt = gaps.map(([x, n]) => (n === 1 ? "חסר מתנדב" : `חסרים ${n} מתנדבים`) + (x === "ab" ? "" : ` (${HL[x]})`)).join(" · ");
+        const showGap = gaps.length && !mine && !started, canJoin = !started && !mine && !blocked && !full && !isInst();
+        const lockNote = () => {
+          const dlg = h("div", { class: "dlg", role: "alertdialog", "aria-modal": "true", tabindex: "-1" },
+            h("div", { class: "dhd" }, h("span", { class: "dic bad" }, ico("lock")), h("h2", {}, "אי אפשר לבטל עכשיו")),
+            h("p", { class: "dq" }, cfg.closed ? "ההרשמה סגורה כרגע." : `לא ניתן להסיר או להחליף פחות מ-${lockH} שעות לפני המשמרת. במקרים חריגים יש לפנות לאחות האחראית.`),
+            h("div", { class: "dact" }, h("button", { class: "btn", onclick: () => cf.remove() }, "הבנתי")));
+          const cf = h("div", { class: "back cf", onclick: e => e.target === cf && cf.remove() }, dlg);
+          document.body.append(cf); dlg.focus();
+        };
+        const st0 = started ? "הסתיימה" : mine ? null : cfg.closed ? "ההרשמה סגורה" : s.lk ? "חסומה" : full ? "מלאה" : null;
+        const right = mine && !started ? h("span", { class: "vst mine" }, ico("check"), mine.sw ? "מוצעת למסירה" : "נרשמת") : st0 ? h("span", { class: "vst" }, st0) : null;
+        const rows = Object.entries(s.s || {}).sort(([, p], [, q]) => (q === mine) - (p === mine)).map(([pu, p]) => h("div", { class: "who" },
+          h("div", { class: "wn" }, h("b", {}, p.n), capLine(p)),
+          p === mine ? h("span", { class: "chip mn" }, "אני") : null,
+          p === mine ? h("div", { class: "vmine" },
+            h("button", { class: "vb2" + (blocked ? " dis" : ""), "aria-disabled": blocked ? "true" : null, disabled: off, onclick: () => blocked ? lockNote() : confirmSwap(!mine.sw) }, mine.sw ? "בטל מסירה" : "החלף"),
+            h("button", { class: "vb2 rm" + (blocked ? " dis" : ""), "aria-disabled": blocked ? "true" : null, disabled: off, onclick: () => blocked ? lockNote() : confirmRemove() }, "הסר"))
+          : [p.sw && !blocked && !mine && !isInst() ? h("button", { class: "b2 fill", disabled: off, onclick: () => confirmTake({ id, k, y, m, d, i, st }, pu, p, reopen) }, "קח") : null, p.ph && contactBtns(p.ph, p.n)]));
+        const vA = gap("a"), vB = gap("b"), split = !started && !mine && need(s) > 0 && vA !== vB;   // halves differ → two columns with a fill bar and a join button each
+        const vhalf = x => {
+          const q = s.min?.[x] ?? 0, n = s.cnt?.[x] ?? 0, g = x === "a" ? vA : vB;
+          return h("div", { class: "vsc" },
+            h("div", { class: "vsh" }, h("div", { class: "vsl2" }, h("b", {}, HL[x]), h("small", {}, span(x))),
+              !room(x) ? h("span", { class: "vst" }, "מלא") : blocked || isInst() ? null
+                : h("button", { class: "vbtn sm" + (g ? " " + tone : ""), disabled: off, onclick: () => confirmJoin(x, false, true) }, "השתבץ")),
+            h("div", { class: "vtrk" + (g ? " " + tone : "") }, h("i", { style: `width:${q ? Math.min(100, n / q * 100) : 0}%` })),
+            h("div", { class: "vss" }, g ? h("span", { class: "vg " + tone }, g === 1 ? "חסר מתנדב" : `חסרים ${g} מתנדבים`) : (q ? "מאויש" : "ללא דרישה")));
+        };
+        const tailTxt = [!list.length ? h("span", {}, "אין משובצים") : null, showGap ? h("span", { class: "vg " + tone }, gTxt) : null].filter(Boolean);
+        const tail = started || mine ? null : split
+          ? h("div", {}, !list.length ? h("div", { class: "vjoin" }, h("span", {}, "אין משובצים")) : null, h("div", { class: "vsplit" }, vhalf("a"), vhalf("b")))
+          : h("div", { class: "vjoin" }, h("span", { class: "vjt" }, ...(tailTxt.length ? tailTxt : [h("span", {}, "יש מקום פנוי")])),
+            canJoin ? h("button", { class: "vbtn" + (gaps.length ? " " + tone : ""), disabled: off, onclick: () => confirmJoin("ab", true) }, "השתבץ") : null);
+        panels[i] = h("section", { class: "spanel vrow" + (started ? " end" : ""), id: `${sid}p${i}`, role: "group", "aria-label": NAMES[i] },
+          h("div", { class: "vh" }, h("div", { class: "vt" }, h("b", {}, NAMES[i].replace(/^משמרת /, "")), h("small", {}, tr(st, st + 8 * H))), right),
+          !started && rows.length ? h("div", { class: "vlb" }, "משובצים", h("span", { class: "cnt" }, String(rows.length))) : null,
+          !started && rows.length ? h("div", { class: "wl" }, ...rows) : null, tail, msg);
+        pane.append(panels[i]); return;
+      }
       panels[i] = h("section", { class: "spanel", role: "tabpanel", id: `${sid}p${i}`, "aria-labelledby": `${sid}t${i}` },
         h("div", { class: "ph" }, h("b", {}, NAMES[i]), h("span", { class: "tm" }, tr(st, st + 8 * H), pre(i))),
         gapSummary(s),
@@ -3976,6 +4267,7 @@ home(); updSys(); if (!sysSt) [1200, 3000, 6000].forEach(t => setTimeout(updSys,
     });
     const back = h("div", { class: "back", onclick: e => e.target === back && close() }, body);
     choose(sel); if (again) back.style.animation = "none"; document.body.append(back); swipeClose(back, body, close);
+    if (vol && sel > 0) requestAnimationFrame(() => panels[sel]?.scrollIntoView({ block: "start" }));
   }
   /* ---------- back button (phone "back" / browser back) ----------
      History: [base] [g = guard, where the user always sits] [o = one entry per open sheet/dialog].
