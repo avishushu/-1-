@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdn.jsdelivr.net/npm/eruda@3.4.1/eruda.js; style-src 'self' 'unsafe-inline'; font-src data:; connect-src 'self' https://*.googleapis.com https://www.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdn.jsdelivr.net/npm/eruda@3.4.1/eruda.js; style-src 'self' 'unsafe-inline'; font-src data:; connect-src 'self' https://*.googleapis.com https://fs.imhere.study https://www.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eef3f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#071626" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.json">
@@ -249,6 +249,9 @@ a.legal{color:var(--br);font-weight:700;text-decoration:underline;text-underline
 .dyic{flex:none;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--ln);background:none;color:var(--mut);display:grid;place-items:center}.dyic .ico{width:18px;height:18px}.dyic.on{background:var(--amb);border-color:transparent;color:var(--am)}
 .dyp2{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid transparent;background:var(--tint);color:var(--br);font:inherit;font-size:.88rem;font-weight:700}.dyp2 .ico{width:17px;height:17px}
 .dyp2.ghost{background:none;border-color:var(--ln)}.dyp2.on{background:var(--br);color:var(--on)}.dyp2:disabled{opacity:.4}
+.cmo{display:flex;align-items:flex-start;gap:12px;width:100%;box-sizing:border-box;padding:13px 14px;margin-top:10px;border:1.5px solid var(--ln);border-radius:16px;background:var(--sf);color:inherit;font:inherit;text-align:start;cursor:pointer}
+.cmo .rd{flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;border:2px solid var(--ln);box-sizing:border-box}.cmo b{display:block}.cmo small{display:block;margin-top:3px;color:var(--mut);line-height:1.45}
+.cmo.on{border-color:var(--br);background:var(--tint)}.cmo.on .rd{border-color:var(--br);background:radial-gradient(var(--br) 0 42%,transparent 46%)}
 .dyadd{margin-top:12px;padding-top:12px;border-top:1px solid var(--ln)}.dyadd[hidden]{display:none}
 .dylb{font-size:.78rem;font-weight:800;color:var(--mut);margin:0 2px 6px}
 .dyseg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;margin-bottom:10px;background:var(--tint);border-radius:12px}
@@ -346,6 +349,11 @@ a.legal{color:var(--br);font-weight:700;text-decoration:underline;text-underline
 .gcp i.pm{background:var(--mn)}.gcp i.p1{background:var(--am)}.gcp i.p2{background:var(--rd)}.gcp i.pn{background:transparent}
 .gcp .cn{flex:none;font-size:.82rem;font-weight:800;line-height:1;font-style:normal;color:var(--on);font-variant-numeric:tabular-nums}
 .gcp.lg{width:100%;height:64px;border-radius:32px}.gcp.lg .cn{font-size:1.7rem}
+.gcp i{flex-direction:column}.gcp .cf{display:block;margin-top:2px;font-size:.68rem;font-weight:700;line-height:1;color:var(--on);opacity:.95}
+.gcp i.pf{background:var(--am);padding:4px}   /* a filled shortage: amber ring (it was a shortage), green core (it is filled) */
+.gcp i.pf>span{flex:1;align-self:stretch;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 8px;border-radius:99px;background:var(--mn);color:var(--on);overflow:hidden}
+.gcp i.pf b{font-size:.84rem;font-weight:800;line-height:1.1;white-space:nowrap}
+.gcp i.pf small{max-width:100%;font-size:.7rem;font-weight:600;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.95}
 .gcb{display:flex;background:none;border:0;padding:6px 0;cursor:pointer;border-radius:14px}.gcb:focus-visible{outline:2px solid var(--br);outline-offset:2px}
 .dlg.ge{padding:22px 20px 18px;max-width:400px}
 .gehd{transition:opacity .14s}
@@ -1204,7 +1212,7 @@ main.hm .wss.s2{color:var(--rd)}
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, getDoc, setDoc, serverTimestamp, runTransaction, deleteField, collection, getDocs, getCountFromServer, query, limit, where, writeBatch, Timestamp, arrayUnion, arrayRemove, onSnapshot, terminate, clearIndexedDbPersistence }
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc as _doc, getDoc as _getDoc, setDoc as _setDoc, serverTimestamp as _serverTimestamp, runTransaction as _runTransaction, deleteField as _deleteField, collection, getDocs, getCountFromServer, query, limit, where, writeBatch, Timestamp, arrayUnion as _arrayUnion, arrayRemove as _arrayRemove, onSnapshot as _onSnapshot, terminate, clearIndexedDbPersistence }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* ---------- config (single place) ---------- */
@@ -1400,9 +1408,126 @@ if (!FIREBASE_CONFIG.projectId) {
   show(h("div", { class: "auth" }, logo(), h("h1", {}, "חסר config"), h("p", { class: "sub" }, "מלא את FIREBASE_CONFIG בראש הקובץ.")));
   splashReady();
 } else {
+  const PX_HOST = "fs.imhere.study", PX = (() => { try { return localStorage.getItem("fsProxy") === "1"; } catch { return false; } })();
   const app = initializeApp(FIREBASE_CONFIG);
   const auth = getAuth(app);
-  const db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }), experimentalForceLongPolling: true });   // plain long-polling: works where a VPN / filter / proxy blocks the WebChannel stream
+  const RST = (() => { try { const t = +localStorage.getItem("fsRest"); return t > 0 && Date.now() - t < 864e5; } catch { return false; } })();   // backup mode (volunteers only): plain REST requests instead of the Firestore stream, switched on automatically when both the direct and the proxy connection fail; re-tried every 24h
+  const db = RST ? { rest: true } : initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }), experimentalForceLongPolling: true, ...(PX ? { host: PX_HOST, ssl: true } : {}) });   // PX: Cloudflare Worker proxy, enabled automatically when direct Firestore is unreachable. plain long-polling: works where a VPN / filter / proxy blocks the WebChannel stream
+  /* REST-ADAPTER-BEGIN */
+  const R_NAME = `projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents/`, R_BASE = `https://firestore.googleapis.com/v1/${R_NAME.slice(0, -1)}`;
+  const R_CODES = { PERMISSION_DENIED: "permission-denied", NOT_FOUND: "not-found", ABORTED: "aborted", FAILED_PRECONDITION: "failed-precondition", ALREADY_EXISTS: "already-exists", UNAUTHENTICATED: "unauthenticated", RESOURCE_EXHAUSTED: "resource-exhausted", INVALID_ARGUMENT: "invalid-argument", DEADLINE_EXCEEDED: "deadline-exceeded", UNAVAILABLE: "unavailable" };
+  async function rFetch(url, init = {}, retry = true) {
+    let r;
+    try {
+      const tk = await auth.currentUser.getIdToken();
+      r = await fetch(url, { ...init, headers: { "Content-Type": "application/json", Authorization: "Bearer " + tk }, cache: "no-store" });
+    } catch (e) { const er = new Error(String(e?.message || e)); er.code = e?.code || "unavailable"; throw er; }
+    if (r.status === 401 && retry) { try { await auth.currentUser.getIdToken(true); } catch {} return rFetch(url, init, false); }
+    if (r.ok) return r.json();
+    let b = null; try { b = await r.json(); } catch {}
+    const er = new Error(b?.error?.message || "HTTP " + r.status); er.code = R_CODES[b?.error?.status] || (r.status === 404 ? "not-found" : "unavailable"); throw er;
+  }
+  const rSimple = x => /^[A-Za-z_][A-Za-z_0-9]*$/.test(x) ? x : "`" + x.replace(/\\/g, "\\\\").replace(/`/g, "\\`") + "`";
+  const rFp = segs => segs.map(rSimple).join(".");
+  const rIsFV = v => !!v && typeof v === "object" && typeof v.__fv === "string";
+  const rTsStr = t => new Date(t.seconds * 1000).toISOString().slice(0, 19) + "." + String(t.nanoseconds).padStart(9, "0") + "Z";
+  function rEnc(v) {
+    if (v == null) return { nullValue: null };
+    const t = typeof v;
+    if (t === "boolean") return { booleanValue: v };
+    if (t === "number") return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
+    if (t === "string") return { stringValue: v };
+    if (v instanceof Date) return { timestampValue: v.toISOString() };
+    if (v instanceof Timestamp) return { timestampValue: rTsStr(v) };
+    if (Array.isArray(v)) return { arrayValue: { values: v.map(rEnc) } };
+    if (t === "object") { const f = {}; for (const [k, x] of Object.entries(v)) if (x !== undefined) f[k] = rEnc(x); return { mapValue: { fields: f } }; }
+    throw new Error("unsupported value");
+  }
+  const rTf = (p, v) => v.__fv === "ts" ? { fieldPath: rFp(p), setToServerValue: "REQUEST_TIME" } : { fieldPath: rFp(p), [v.__fv === "union" ? "appendMissingElements" : "removeAllFromArray"]: { values: v.el.map(rEnc) } };
+  const rPlain = v => !!v && typeof v === "object" && !Array.isArray(v) && !(v instanceof Date) && !(v instanceof Timestamp) && !rIsFV(v);
+  function rSplit(data, merge) {   // setDoc: a nested object is merged key by key (merge) or written as is
+    const mask = [], tf = [];
+    const walk = (obj, path) => {
+      const f = {};
+      for (const [k, v] of Object.entries(obj)) {
+        if (v === undefined) continue;
+        const p = [...path, k];
+        if (rIsFV(v)) { if (v.__fv === "del") { if (merge) mask.push(rFp(p)); } else tf.push(rTf(p, v)); }
+        else if (rPlain(v) && Object.keys(v).length) f[k] = { mapValue: { fields: walk(v, p) } };
+        else { f[k] = rEnc(v); if (merge) mask.push(rFp(p)); }
+      }
+      return f;
+    };
+    return { fields: walk(data, []), mask, tf };
+  }
+  function rUpdSplit(data) {   // update / tx.update: every key is a dotted field path whose value replaces that path
+    const fields = {}, mask = [], tf = [];
+    for (const [key, v] of Object.entries(data)) {
+      if (v === undefined) continue;
+      const segs = key.split(".");
+      if (rIsFV(v) && v.__fv !== "del") { tf.push(rTf(segs, v)); continue; }
+      mask.push(rFp(segs));
+      if (rIsFV(v)) continue;
+      let cur = fields;
+      for (let i = 0; i < segs.length - 1; i++) cur = (cur[segs[i]] ||= { mapValue: { fields: {} } }).mapValue.fields;
+      cur[segs[segs.length - 1]] = rEnc(v);
+    }
+    return { fields, mask, tf };
+  }
+  function rSetWrite(ref, data, o) {
+    const merge = !!o?.merge, { fields, mask, tf } = rSplit(data, merge), w = { update: { name: R_NAME + ref.path, fields } };
+    if (merge) w.updateMask = { fieldPaths: mask };
+    if (tf.length) w.updateTransforms = tf;
+    return w;
+  }
+  function rUpdWrite(ref, data) {
+    const { fields, mask, tf } = rUpdSplit(data), w = { update: { name: R_NAME + ref.path, fields }, updateMask: { fieldPaths: mask }, currentDocument: { exists: true } };
+    if (tf.length) w.updateTransforms = tf;
+    return w;
+  }
+  const rTs = x => { const m = /^(.*?)(?:\.(\d+))?Z$/.exec(x); return new Timestamp(Math.floor(Date.parse(m[1] + "Z") / 1000), m[2] ? +m[2].padEnd(9, "0").slice(0, 9) : 0); };
+  const rDecF = f => { const o = {}; for (const [k, x] of Object.entries(f || {})) o[k] = rDec(x); return o; };
+  const rDec = v => "stringValue" in v ? v.stringValue : "integerValue" in v ? Number(v.integerValue) : "doubleValue" in v ? v.doubleValue : "booleanValue" in v ? v.booleanValue : "nullValue" in v ? null : "timestampValue" in v ? rTs(v.timestampValue) : "arrayValue" in v ? (v.arrayValue.values || []).map(rDec) : "mapValue" in v ? rDecF(v.mapValue.fields) : v.referenceValue ?? v.geoPointValue ?? v.bytesValue ?? null;
+  async function rGet(ref, txn) {
+    try {
+      const d = await rFetch(`${R_BASE}/${ref.path.split("/").map(encodeURIComponent).join("/")}${txn ? "?transaction=" + encodeURIComponent(txn) : ""}`);
+      return { exists: () => true, data: () => rDecF(d.fields), id: ref.id, ref };
+    } catch (e) { if (e.code === "not-found") return { exists: () => false, data: () => undefined, id: ref.id, ref }; throw e; }
+  }
+  const rCommit = (writes, transaction) => rFetch(R_BASE + ":commit", { method: "POST", body: JSON.stringify({ writes, ...(transaction ? { transaction } : {}) }) });
+  async function rTx(fn) {   // a real server-side transaction: begin, reads inside it, commit (retried when another writer won)
+    for (let a = 0; ; a++) {
+      const { transaction } = await rFetch(R_BASE + ":beginTransaction", { method: "POST", body: JSON.stringify({ options: { readWrite: {} } }) });
+      const writes = [], tx = { get: ref => rGet(ref, transaction), set: (ref, d, o) => (writes.push(rSetWrite(ref, d, o)), tx), update: (ref, d) => (writes.push(rUpdWrite(ref, d)), tx), delete: ref => (writes.push({ delete: R_NAME + ref.path }), tx) };
+      const rollback = () => rFetch(R_BASE + ":rollback", { method: "POST", body: JSON.stringify({ transaction }) }).catch(() => {});
+      let out;
+      try { out = await fn(tx); } catch (e) { rollback(); throw e; }
+      if (!writes.length) { rollback(); return out; }
+      try { await rCommit(writes, transaction); return out; }
+      catch (e) { if (a < 4 && e.code === "aborted") { await new Promise(r => setTimeout(r, 150 * (a + 1) + Math.random() * 250)); continue; } throw e; }
+    }
+  }
+  function rPoll(ref, cb, onErr) {   // no live stream in this mode: look again every 45s while the app is on screen; nothing at all in the background, one look when it comes back
+    let stop = false, timer = 0, busy = false, last = 0;
+    const tick = async () => {
+      clearTimeout(timer); if (stop || busy || document.hidden) return; busy = true;
+      try { const s = await rGet(ref); last = Date.now(); if (!stop) cb(s); } catch (e) { try { onErr?.(e); } catch {} }
+      busy = false; if (!stop && !document.hidden) timer = setTimeout(tick, 45e3);
+    };
+    const vis = () => { if (document.hidden) clearTimeout(timer); else { clearTimeout(timer); timer = setTimeout(tick, Math.max(0, 20e3 - (Date.now() - last))); } };
+    document.addEventListener("visibilitychange", vis); tick();
+    return () => { stop = true; clearTimeout(timer); document.removeEventListener("visibilitychange", vis); };
+  }
+  const doc = (d, ...p) => d?.rest ? { rest: true, path: p.join("/"), id: String(p[p.length - 1]) } : _doc(d, ...p);
+  const getDoc = r => r?.rest ? rGet(r) : _getDoc(r);
+  const setDoc = (r, d, o) => r?.rest ? rCommit([rSetWrite(r, d, o)]).then(() => {}) : _setDoc(r, d, o);
+  const runTransaction = (d, fn, o) => d?.rest ? rTx(fn) : _runTransaction(d, fn, o);
+  const onSnapshot = (r, ...a) => r?.rest ? rPoll(r, ...a) : _onSnapshot(r, ...a);
+  const serverTimestamp = () => RST ? { __fv: "ts" } : _serverTimestamp();
+  const deleteField = () => RST ? { __fv: "del" } : _deleteField();
+  const arrayUnion = (...e) => RST ? { __fv: "union", el: e } : _arrayUnion(...e);
+  const arrayRemove = (...e) => RST ? { __fv: "remove", el: e } : _arrayRemove(...e);
+  /* REST-ADAPTER-END */
   let user = null, member = null, tab = "board", authMode = null;   // authMode: "in" | "up" on the login screen, else null
   const mem = new Map();
   let histC = null;   // personal history cache { t, m }
@@ -1414,24 +1539,39 @@ if (!FIREBASE_CONFIG.projectId) {
   /* connection failures: send the person to the connection check (plugs/diag.html) automatically, with a clear explanation */
   const DIAG_URL = "plugs/diag.html", DIAG_CODES = ["unavailable", "deadline-exceeded", "auth/network-request-failed"];
   let diagTimer = 0;
+  /* CONN-FLAG-BEGIN */
+  const connFlag = () => {   // admin visibility: who runs through the backup proxy ("px") or the REST backup ("rs"), in ONE doc (sys/conn). A normal connection writes nothing; a flagged user writes when entering the mode, every 12h while in it, and once when back to normal
+    try {
+      const mode = RST ? "rs" : PX ? "px" : "", cur = user.uid + ":" + mode, last = localStorage.getItem("fsLast") || "", at = +localStorage.getItem("fsLastW") || 0;
+      const skip = mode ? cur === last && Date.now() - at < 432e5 : !(last.startsWith(user.uid + ":") && last.length > user.uid.length + 1);
+      if (skip) return;
+      localStorage.setItem("fsLast", cur); localStorage.setItem("fsLastW", String(Date.now()));   // set before the write: a refused/failed write is not retried on every open
+      setDoc(doc(db, NS, GROUP, "sys", "conn"), { u: { [user.uid]: mode ? { m: mode, t: Date.now() } : deleteField() } }, { merge: true }).catch(() => {});
+    } catch {}
+  };
+  /* CONN-FLAG-END */
+  const secureLoad = () => show(h("div", { class: "auth" }, logo(), loading("מנסים לבצע חיבור מאובטח, זה עשוי לקחת כמה שניות…")));   // shown for the whole backup chain, so nobody thinks the app is stuck
+  const fbReload = () => { secureLoad(); splashReady(); location.reload(); };
 
   onAuthStateChanged(auth, u => { user = u; member = null; if (!u) { inboxStop(); } Promise.resolve(u ? route() : screenLogin("in")).finally(splashReady); });
 
   async function route() {
     shTab = null;
-    show(h("div", { class: "auth" }, logo(), loading()));
+    if (PX || RST) { secureLoad(); splashReady(); } else show(h("div", { class: "auth" }, logo(), loading()));   // backup connection: drop the splash at once so the explanation is visible
     try {
       mem.clear(); histC = null; dirC = null;   // never carry cached data from another account / group
       const gids = Object.keys(GROUPS), snaps = await Promise.all(gids.map(g => getDoc(doc(db, NS, g, "members", user.uid)))), hit = snaps.findIndex(s => s.exists());
       GROUP = hit >= 0 ? gids[hit] : "main";   // the group is whichever one holds my member doc; new registrations always go to main
       const m = hit >= 0 ? snaps[hit] : snaps[0];
       if (m.exists()) {
-        member = m.data(); tab = homeTab(); adminLv = {};
-        return member.status === "active" ? (pushRefresh(), inboxWatch(), enterApp(), inboxFromHash()) : screenMsg("החשבון אינו פעיל", "פנה למנהל המערכת.");
+        member = m.data();
+        if (RST && member.role !== "volunteer") { try { localStorage.removeItem("fsRest"); } catch {} return screenMsg("החיבור חסום במכשיר", "נראה שסינון או הגנה בטלפון חוסמים את החיבור לאפליקציה. מצב גיבוי זמין רק למתנדבים, ולכן אי אפשר להשתמש בו כאן. אפשר לפנות לספק הסינון כדי שיפתח את firestore.googleapis.com, או להיכנס ממכשיר או מדפדפן אחר."); }
+        tab = homeTab(); adminLv = {};
+        return member.status === "active" ? (connFlag(), pushRefresh(), inboxWatch(), enterApp(), inboxFromHash()) : screenMsg("החשבון אינו פעיל", "פנה למנהל המערכת.");
       }
       const r = await getDoc(doc(db, NS + "_requests", user.uid));
       return r.exists() ? screenPending() : screenRegister();
-    } catch (e) { const c = e?.code || e?.name || "unknown"; console.error("route failed:", c, e?.message); if (DIAG_CODES.includes(c)) return screenDiag(c); screenMsg("שגיאה בטעינה", (c === "permission-denied" ? "אין הרשאת גישה לנתונים. פנה למנהל המערכת." : "בדוק חיבור לרשת ונסה שוב.") + " (קוד: " + c + ")" + (c === "permission-denied" ? "" : " " + String(e?.message || "").slice(0, 140)), true); }
+    } catch (e) { const c = e?.code || e?.name || "unknown"; console.error("route failed:", c, e?.message); if (c === "unavailable" || c === "deadline-exceeded") { try { if (RST) localStorage.removeItem("fsRest"); else if (PX) { localStorage.removeItem("fsProxy"); localStorage.setItem("fsPxBad", String(Date.now())); if (!sessionStorage.getItem("rsTry")) { sessionStorage.setItem("rsTry", "1"); localStorage.setItem("fsRest", String(Date.now())); return fbReload(); } } else if (!sessionStorage.getItem("pxTry")) { sessionStorage.setItem("pxTry", "1"); if (+localStorage.getItem("fsPxBad") > Date.now() - 6048e5) { sessionStorage.setItem("rsTry", "1"); localStorage.setItem("fsRest", String(Date.now())); } else localStorage.setItem("fsProxy", "1"); return fbReload(); } } catch {} } if (DIAG_CODES.includes(c)) return screenDiag(c); screenMsg("שגיאה בטעינה", (c === "permission-denied" ? "אין הרשאת גישה לנתונים. פנה למנהל המערכת." : "בדוק חיבור לרשת ונסה שוב.") + " (קוד: " + c + ")" + (c === "permission-denied" ? "" : " " + String(e?.message || "").slice(0, 140)), true); }
   }
 
   /* ---------- auth screens ---------- */
@@ -2452,13 +2592,25 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
   };
   /* ---------- shortage capsule (staff): the same capsule as the calendar, count inside. Used by the shortage cards and by the editor below ---------- */
   const gapOf = (s, x) => Math.max(0, (s.min?.[x] ?? 0) - (s.cnt?.[x] ?? 0));   // people missing in half x
-  const minOf = (s, x, g, g0) => g === g0 ? (s.min?.[x] ?? 0) : g > 0 ? (s.cnt?.[x] ?? 0) + g : 0;   // requirement of half x after the gap changed g0 -> g: untouched when it did not change, else "g more than are registered now"
-  const synShift = (s, ga, gb, a0, b0) => ({ ...s, min: { a: minOf(s, "a", ga, a0 ?? ga), b: minOf(s, "b", gb, b0 ?? gb) } });
-  const gapCap = (s, ga, gb, o = {}) => {   // o.split = two halves even if equal; o.all = a count in every open half (editor), else a count only when some half misses 2+ (as on the calendar); o.lg = big
-    const syn = synShift(s, ga, gb, o.a0, o.b0), sa = staffHalf(syn, "a"), sb = staffHalf(syn, "b"), many = Math.max(ga, gb) > 1;
-    const tx = (st, n) => n > 0 && (st === "p1" || st === "p2") && (o.all || many) ? h("b", { class: "cn" }, String(n)) : null;
-    return h("span", { class: "gcp" + (o.lg ? " lg" : ""), "aria-hidden": "true" },
-      ...(o.split || sa !== sb || ga !== gb ? [h("i", { class: sa }, tx(sa, ga)), h("i", { class: sb }, tx(sb, gb))] : [h("i", { class: sa }, tx(sa, ga))]));
+  /* Model: min[x] = how many people a half NEEDS (a "shortage" is one unit of it), cnt[x] = how many are registered. People who are registered fill the units:
+     filled = min(cnt, min), still open = max(0, min - cnt). So adding a shortage to a shift where someone is already registered gives a FILLED shortage, not one more open one. */
+  const minOf = (s, x, r, r0) => r === r0 ? (s.min?.[x] ?? 0) : r;   // requirement of half x after the editor changed it r0 -> r (an untouched half keeps whatever is saved)
+  const synShift = (s, ra, rb) => ({ ...s, min: { a: ra, b: rb } });   // the shift as it would be with the requirement ra / rb
+  const whoIn = (s, x) => Object.values(s.s || {}).filter(p => hc(p, x)).map(p => p.n);   // names of the people covering half x
+  const halvesEqual = (s, ra, rb) => { const q = synShift(s, ra, rb), sig = x => [q.min[x], q.cnt?.[x] ?? 0, staffHalf(q, x), whoIn(s, x).join("|")].join("/"); return sig("a") === sig("b"); };
+  const gapCap = (s, o = {}) => {   // o.req = {a,b}: draw this requirement instead of the saved one (editor draft) · o.split = two halves even if equal · o.all = editor look: a count in every open half and a filled shortage shown as a green core inside an amber ring, with who fills it (otherwise a count only when some half misses 2+, as on the calendar) · o.lg = big
+    const q = o.req ? synShift(s, o.req.a, o.req.b) : s, ga = gapOf(q, "a"), gb = gapOf(q, "b"), many = Math.max(ga, gb) > 1;
+    const seg = x => {
+      const st = staffHalf(q, x), g = x === "a" ? ga : gb, r = q.min?.[x] ?? 0, f = Math.min(q.cnt?.[x] ?? 0, r);
+      if (o.all && r > 0 && g === 0) {   // the shortage exists and is already filled
+        const nm = whoIn(s, x).slice(0, Math.max(1, f));
+        return h("i", { class: "pf" }, h("span", {}, h("b", {}, r === 1 ? "חוסר מאויש" : `${r} חוסרים מאוישים`), nm.length ? h("small", {}, nm[0] + (nm.length > 1 ? ` +${nm.length - 1}` : "")) : null));
+      }
+      const num = g > 0 && (st === "p1" || st === "p2") && (o.all || many) ? h("b", { class: "cn" }, String(g)) : null;
+      return h("i", { class: st }, num, o.all && g > 0 && f > 0 ? h("small", { class: "cf" }, `${f} מאוישים`.replace("1 מאוישים", "1 מאויש")) : null);
+    };
+    const two = o.all ? !!o.split : (o.split || staffHalf(q, "a") !== staffHalf(q, "b") || ga !== gb);
+    return h("span", { class: "gcp" + (o.lg ? " lg" : ""), "aria-hidden": "true" }, ...(two ? [seg("a"), seg("b")] : [seg("a")]));
   };
   /* shortage editor (staff): a centered dialog for one shift. The capsule shows the shortage exactly as on the calendar, + above and − below change it.
      Equal halves = one + and one −; "פתח משמרת" splits it so each half has its own + / −; a shift whose halves differ opens already split.
@@ -2472,16 +2624,17 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
     let idx = L.findIndex(z => z.y === x0.y && z.m === x0.m && z.d === x0.d && z.i === x0.i);
     if (idx < 0) { L = [x0]; idx = 0; }
     const drafts = new Map(), dirty = d => d.a !== d.a0 || d.b !== d.b0;
-    const dOf = z => {   // draft of one shift: a/b = wanted gap per half, a0/b0 = the gap when first seen, split = shown as two halves
-      const k = keyOf(z), s = live(z), a = s ? gapOf(s, "a") : 0, b = s ? gapOf(s, "b") : 0; let d = drafts.get(k);
-      if (!d) { d = { a, b, a0: a, b0: b, split: !!s && (a !== b || staffHalf(s, "a") !== staffHalf(s, "b")) }; drafts.set(k, d); }
+    const dOf = z => {   // draft of one shift: a/b = wanted REQUIREMENT per half (registered people fill it), a0/b0 = the requirement when first seen, split = shown as two halves
+      const k = keyOf(z), s = live(z), a = s ? (s.min?.a ?? 0) : 0, b = s ? (s.min?.b ?? 0) : 0; let d = drafts.get(k);
+      if (!d) { d = { a, b, a0: a, b0: b, split: !!s && !halvesEqual(s, a, b) }; drafts.set(k, d); }
       else if (!dirty(d)) Object.assign(d, { a, b, a0: a, b0: b });   // untouched drafts follow the live data
       return d;
     };
     const dirtyList = () => L.filter(z => { const d = drafts.get(keyOf(z)); return d && dirty(d); });
     let push = true, saving = false, anim = false;
     const err = h("p", { class: "msg", role: "alert" }), no = h("button", { class: "btn ghost", onclick: () => cf.remove() }, "ביטול"), pushBox = h("div");
-    const grew = () => dirtyList().some(z => { const d = drafts.get(keyOf(z)); return d.a > d.a0 || d.b > d.b0; });
+    const grewOne = (z, d) => { const c = live(z)?.cnt || {}; return ["a", "b"].some(x => Math.max(0, d[x] - (c[x] ?? 0)) > Math.max(0, d[x + "0"] - (c[x] ?? 0))); };   // an OPEN shortage appeared (a filled one needs no push)
+    const grew = () => dirtyList().some(z => grewOne(z, drafts.get(keyOf(z))));
     const foot = () => { const n = dirtyList().length; ok.disabled = !n || saving; ok.textContent = n > 1 ? `שמור ${n} משמרות` : "שמור"; const g = grew(), sw = pushSwitch(push, v => { push = v; }, g ? "אפשר גם לשמור בלי להתריע" : "זמינה כשמוסיפים חוסר"); sw.querySelector("input").disabled = !g; sw.classList.toggle("off", !g); pushBox.replaceChildren(sw); };
     const ok = h("button", { class: "btn ok", disabled: true, onclick: async e => {
       const todo = dirtyList(); if (!todo.length || saving) return;
@@ -2489,10 +2642,10 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
       let done = 0; const pushed = push && grew();
       try {
         for (const z of todo) {
-          const d = drafts.get(keyOf(z)), tg = { a: d.a, b: d.b }, pu = push && (d.a > d.a0 || d.b > d.b0), a0 = d.a0, b0 = d.b0;
+          const d = drafts.get(keyOf(z)), tg = { a: d.a, b: d.b }, pu = push && grewOne(z, d), a0 = d.a0, b0 = d.b0;
           await staffEdit(mid(z), kOf(z), s1 => {
             if (startMs(s1) <= Date.now()) throw new Error("started");
-            const c1 = s1.cnt || {}, mn = { a: minOf(s1, "a", tg.a, a0), b: minOf(s1, "b", tg.b, b0) };
+            const c1 = s1.cnt || {}, mn = { a: minOf(s1, "a", tg.a, a0), b: minOf(s1, "b", tg.b, b0) };   // the requirement is exactly what the editor shows
             const cp = { a: Math.max(s1.cap?.a ?? 4, c1.a ?? 0, mn.a), b: Math.max(s1.cap?.b ?? 4, c1.b ?? 0, mn.b) };   // capacity is only raised when the requirement exceeds it
             const ts = Date.now();
             return { upd: { "min.a": mn.a, "min.b": mn.b, "cap.a": cp.a, "cap.b": cp.b, ...(pu ? { gp: ts } : {}) }, ns: { ...s1, min: mn, cap: cp, ...(pu ? { gp: ts } : {}) }, act: "need", p: pu };
@@ -2525,18 +2678,18 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
       const lab = x => x === "a" ? "חצי ראשון" : x === "b" ? "חצי שני" : "המשמרת", val = x => x === "ab" ? Math.max(d.a, d.b) : d[x];
       const chg = (x, v, fid) => { const cl = n => Math.max(0, Math.min(20, n)); if (x === "ab") { d.a = cl(d.a + v); d.b = cl(d.b + v); } else d[x] = cl(d[x] + v); repaint(fid); };
       const bt = (ic, x, v) => h("button", { class: "gebt", type: "button", "aria-label": (v > 0 ? "הוסף חוסר: " : "הפחת חוסר: ") + lab(x), "data-f": x + (v > 0 ? "p" : "m"), disabled: v > 0 ? val(x) >= 20 : val(x) <= 0, onclick: () => chg(x, v, x + (v > 0 ? "p" : "m")) }, ico(ic));
-      const syn = synShift(s, d.a, d.b, d.a0, d.b0), canMerge = d.split && d.a === d.b && staffHalf(syn, "a") === staffHalf(syn, "b");
+      const syn = synShift(s, d.a, d.b), canMerge = d.split && halvesEqual(s, d.a, d.b);
       for (const r of [up, dn, lb]) r.style.setProperty("--n", String(halves.length));
       up.replaceChildren(...halves.map(x => bt("plus", x, 1)));
       dn.replaceChildren(...halves.map(x => bt("minus", x, -1)));
-      const gp = Math.max(d.a, d.b), ppl = Object.keys(s.s || {}).length;   // the label row always has two lines, so the dialog never changes height
+      const R = Math.max(d.a, d.b), G = Math.max(gapOf(syn, "a"), gapOf(syn, "b")), ppl = Object.keys(s.s || {}).length;   // the label row always has two lines, so the dialog never changes height
       lb.replaceChildren(...(d.split
         ? ["a", "b"].map(x => h("span", { class: "gelb" }, h("b", {}, x === "a" ? "חצי ראשון" : "חצי שני"), h("small", {}, tr(st + (x === "a" ? 0 : 4) * H, st + (x === "a" ? 4 : 8) * H))))
-        : [h("span", { class: "gelb" }, h("b", {}, gp === 0 ? "אין חוסר" : gp === 1 ? "חסר מתנדב אחד" : `חסרים ${gp} מתנדבים`), h("small", {}, ppl ? `משובצים: ${ppl}` : "אין משובצים"))]));
+        : [h("span", { class: "gelb" }, h("b", {}, R === 0 ? "אין דרישה" : `דרושים ${R}`), h("small", {}, (ppl ? `משובצים ${ppl}` : "אין משובצים") + (G ? ` · חסרים ${G}` : "")))]));
       tgl.replaceChildren(h("button", { class: "gesp", type: "button", "data-f": "sp", disabled: d.split && !canMerge, onclick: () => { d.split = !d.split; repaint("sp"); } }, ico(d.split ? "merge" : "split"), d.split ? "בטל פיצול" : "פצל משמרת"));
       hint.textContent = d.split && !canMerge ? "אפשר לבטל פיצול כשהחצאים שווים" : L.length > 1 ? `${idx + 1} מתוך ${L.length} · החלק או לחץ על החצים` : "";
     };
-    const capOf = j => { if (j < 0 || j >= L.length) return null; const z = L[j], s = live(z); if (!s) return null; const d = dOf(z); return gapCap(s, d.a, d.b, { lg: 1, all: 1, split: d.split, a0: d.a0, b0: d.b0 }); };
+    const capOf = j => { if (j < 0 || j >= L.length) return null; const z = L[j], s = live(z); if (!s) return null; const d = dOf(z); return gapCap(s, { lg: 1, all: 1, split: d.split, req: { a: d.a, b: d.b } }); };
     const paneFor = j => h("div", { class: "gep" + (j === idx ? "" : " nb"), ...(j === idx ? {} : { "aria-hidden": "true" }) }, capOf(j));
     const geo = () => { const sw = stage.offsetWidth || 1, pw = Math.min(216, sw); return { sw, pw, base: (sw - pw) / 2 - pw }; };
     const pos = (dx, an) => { const g = geo(); track.style.transition = an ? `transform ${Math.round(280 * SP)}ms var(--e-out)` : "none"; track.style.transform = `translate3d(${g.base + dx}px,0,0)`; };
@@ -2581,7 +2734,7 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
   function gapCard(x, mode = "all", act = null) {   // mode: "ok" = only the filled people, "open" = only the open gaps, otherwise both; act = the round notify button (staff), shown at the far end of the row, after the chips
     const s = x.s, { open, done } = gapSlots(s), urg = urgent(s), st = mode === "ok" || !open.length ? "ok" : urg ? "u" : "o";
     const go = () => openDay(x.y, x.m, x.d, x.i);
-    const cap = isStaff() && mode !== "ok" ? h("div", { class: "gcs" }, h("div", { class: "gln" }, h("button", { class: "gcb", type: "button", "aria-label": `עריכת חוסרים, ${NAMES[x.i]} · ${dlabel(x.y, x.m, x.d)}`, onclick: e => { e.stopPropagation(); openGapEdit(x); } }, gapCap(s, gapOf(s, "a"), gapOf(s, "b"))))) : null;   // staff: the capsule replaces the chips and opens the editor
+    const cap = isStaff() && mode !== "ok" ? h("div", { class: "gcs" }, h("div", { class: "gln" }, h("button", { class: "gcb", type: "button", "aria-label": `עריכת חוסרים, ${NAMES[x.i]} · ${dlabel(x.y, x.m, x.d)}`, onclick: e => { e.stopPropagation(); openGapEdit(x); } }, gapCap(s)))) : null;   // staff: the capsule replaces the chips and opens the editor
     const chips = mode === "ok" ? [h("span", { class: "chip mn" }, ico("check"), "מולאו " + done.length)]
       : open.length ? ["ab", "a", "b"].map(k => [k, open.filter(o => o === k).length]).filter(([, n]) => n).map(([k, n]) => h("span", { class: "chip " + (urg ? "red" : "amber") }, (k === "ab" ? "" : HL[k] + " · ") + "חסר " + n))
       : [h("span", { class: "chip mn" }, ico("check"), "מולא")];
@@ -2634,19 +2787,15 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
       if (!live(sel)) return;
       const btn = e.currentTarget, n = count, t = type, pu = push, k = `d${D}_s${sel + 1}`; err.textContent = ""; no.disabled = true; busy(btn, true);
       try {
-        await staffEdit(idOf(Y, M), k, s1 => {
-          const c1 = s1.cnt || {}, ga = Math.max(0, (s1.min?.a ?? 0) - (c1.a ?? 0)) + (t === "b" ? 0 : n), gb = Math.max(0, (s1.min?.b ?? 0) - (c1.b ?? 0)) + (t === "a" ? 0 : n);
-          const mn = { a: ga > 0 ? (c1.a ?? 0) + ga : 0, b: gb > 0 ? (c1.b ?? 0) + gb : 0 };
-          const cp = { a: Math.max(s1.cap?.a ?? 4, c1.a ?? 0, mn.a), b: Math.max(s1.cap?.b ?? 4, c1.b ?? 0, mn.b) };
-          const ts = Date.now();
-          return { upd: { "min.a": mn.a, "min.b": mn.b, "cap.a": cp.a, "cap.b": cp.b, ...(pu ? { gp: ts } : {}) }, ns: { ...s1, min: mn, cap: cp, ...(pu ? { gp: ts } : {}) }, act: "need", p: pu };
-        });
-        cf.remove(); toast(pu ? "החוסר נוסף, והתראה תישלח למתנדבים" : "החוסר נוסף", pu ? 3200 : 2400); shell();
+        const s0 = shifts[sel] || {}, c0 = s0.cnt || {}, openNow = ["a", "b"].some(x => (t === "ab" || t === x) && Math.max(0, (s0.min?.[x] ?? 0) + n - (c0[x] ?? 0)) > Math.max(0, (s0.min?.[x] ?? 0) - (c0[x] ?? 0)));   // does this add an OPEN shortage?
+        await staffEdit(idOf(Y, M), k, s1 => needEdit(s1, t, n, pu));
+        cf.remove(); toast(!openNow ? "החוסר נוסף, והוא מאויש על ידי מתנדבים שכבר משובצים" : pu ? "החוסר נוסף, והתראה תישלח למתנדבים" : "החוסר נוסף", !openNow || pu ? 3200 : 2400); shell();
       } catch (er) { err.textContent = ERR[er.message] || (er?.code === "permission-denied" ? "אין הרשאה לפעולה" : "הפעולה נכשלה. רענן ונסה שוב."); busy(btn, false); no.disabled = false; }
     } }, "הוסף חוסר");
     const di = h("input", { type: "date", min: ymd(today), max: ymd(last), value: ymd(today), onchange: () => onDate() });
     const paint = fid => {
       const sh = shifts[sel], any = [0, 1, 2].some(live), openN = sh && live(sel) ? gapSlots(sh).open.length : 0;
+      const spl = x => Math.max(0, (sh?.cnt?.[x] ?? 0) - (sh?.min?.[x] ?? 0)), fillN = sh && live(sel) ? Math.min(count, type === "ab" ? Math.min(spl("a"), spl("b")) : spl(type)) : 0;   // registered people beyond the current requirement fill the new shortages first
       ok.disabled = !live(sel);
       dyn.replaceChildren(...[
         h("div", { class: "sec2" }, "משמרת"),
@@ -2660,10 +2809,11 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
             h("span", {}, h("b", {}, "משמרת מלאה"), h("small", {}, "מתנדב אחד לכל 8 שעות המשמרת"))),
           h("div", { class: "tl2" }, ...["a", "b"].map(x => h("button", { class: "tl", role: "radio", "aria-checked": String(type === x), "data-f": "t" + x, onclick: () => { type = x; paint("t" + x); } },
             h("span", { class: "hf" }, HL[x]), sh ? h("small", {}, tr(startMs(sh) + (x === "a" ? 0 : 4 * H), startMs(sh) + (x === "a" ? 4 : 8) * H)) : null)))),
-        h("div", { class: "kv2", style: "border-top:0;margin-top:6px" }, h("b", {}, "כמה מתנדבים חסרים"), h("div", { class: "step" },
+        h("div", { class: "kv2", style: "border-top:0;margin-top:6px" }, h("b", {}, "כמה חוסרים להוסיף"), h("div", { class: "step" },
           h("button", { "aria-label": "הפחת", "data-f": "cm", disabled: count <= 1, onclick: () => { count--; paint("cm"); } }, "−"), h("b", {}, String(count)),
           h("button", { "aria-label": "הוסף", "data-f": "cp", disabled: count >= 20, onclick: () => { count++; paint("cp"); } }, "+"))),
         h("p", { class: "mut sm", style: "margin:0" }, `יתווסף: ${count} ${count === 1 ? "חוסר" : "חוסרים"}`, type === "ab" ? null : [" · ", hf(type)]),
+        fillN ? h("p", { class: "mut sm", style: "margin:0" }, fillN === 1 ? "חוסר אחד יתמלא מיד על ידי מתנדב שכבר משובץ במשמרת." : `${fillN} חוסרים יתמלאו מיד על ידי מתנדבים שכבר משובצים במשמרת.`) : null,
         pushSwitch(push, v => { push = v; })].filter(c => c != null && c !== false));
       if (fid) dyn.querySelector(`[data-f="${fid}"]`)?.focus();
     };
@@ -2683,9 +2833,9 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
   }
   /* weekend shortages (staff): one tap raises the standard weekend set, one whole-shift or first-half shortage per line:
      Thu evening + first half of night, Fri morning + first half of evening, Sat evening + first half of night. Same effect as "+" for each of them */
-  const needEdit = (s1, t, n, pu) => {
-    const c1 = s1.cnt || {}, ga = Math.max(0, (s1.min?.a ?? 0) - (c1.a ?? 0)) + (t === "b" ? 0 : n), gb = Math.max(0, (s1.min?.b ?? 0) - (c1.b ?? 0)) + (t === "a" ? 0 : n);
-    const mn = { a: ga > 0 ? (c1.a ?? 0) + ga : 0, b: gb > 0 ? (c1.b ?? 0) + gb : 0 };
+  const needEdit = (s1, t, n, pu) => {   // adds n shortages = n more needed people in the chosen half/halves; people already registered fill them first
+    const c1 = s1.cnt || {}, mn = { a: (s1.min?.a ?? 0) + (t === "b" ? 0 : n), b: (s1.min?.b ?? 0) + (t === "a" ? 0 : n) };
+    const open = ["a", "b"].some(x => Math.max(0, mn[x] - (c1[x] ?? 0)) > Math.max(0, (s1.min?.[x] ?? 0) - (c1[x] ?? 0))); pu = pu && open;   // nothing is open when registered people filled them all: no push
     const cp = { a: Math.max(s1.cap?.a ?? 4, c1.a ?? 0, mn.a), b: Math.max(s1.cap?.b ?? 4, c1.b ?? 0, mn.b) };
     const ts = Date.now();
     return { upd: { "min.a": mn.a, "min.b": mn.b, "cap.a": cp.a, "cap.b": cp.b, ...(pu ? { gp: ts } : {}) }, ns: { ...s1, min: mn, cap: cp, ...(pu ? { gp: ts } : {}) }, act: "need", p: pu };
@@ -3825,6 +3975,35 @@ const vMon = async () => { view("חודשים", null, h("div", { class: "panel" 
 const vCap = () => { view("מקסימום מתנדבים", null, h("div", { class: "panel" }, h("p", { class: "mut sm", style: "margin-top:0" }, "כמה מתנדבים יכולים להירשם בכל חצי משמרת. ההגדרה חלה על כל המשמרות הקרובות, בחודש הנוכחי ובחודש הבא, וגם חודשים חדשים ייווצרו איתה. מי שכבר משובץ נשאר."),
   h("div", { class: "kv2" }, h("span", {}, "מתנדבים במשמרת"), h("div", { class: "step" }, capMinus, capNum, capPlus)), capApply, capMsg)); loadCap(); };
 const vCode = () => view("קוד הצטרפות", null, h("div", { class: "panel" }, h("p", { class: "mut sm", style: "margin-top:0" }, "הקוד הנוכחי לא מוצג מטעמי אבטחה. אפשר רק לקבוע קוד חדש."), h("label", {}, "קוד חדש", codeI), codeBtn));
+/* connection mode of THIS device: normal / proxy (fs.imhere.study) / REST backup. Writes the same flags the automatic fallback uses (fsProxy, fsRest), then reloads */
+const connNow = RST ? "rs" : PX ? "px" : "";
+const CONN = [["", "רגיל", "חיבור ישיר לשרת. אם הוא נכשל, האפליקציה עוברת לבד לפרוקסי ואחר כך ל־REST."],
+  ["px", "פרוקסי", "דרך fs.imhere.study (Cloudflare). עוזר כשהחיבור הישיר חסום. אם גם הוא נכשל, האפליקציה עוברת לבד ל־REST."],
+  ["rs", "REST (גיבוי)", "בקשות רגילות בלי חיבור רציף, והנתונים מתרעננים כל 45 שניות. תקף ל־24 שעות. מיועד למתנדבים: בחשבון מנהל תוצג הודעת חסימה, והמכשיר יחזור למצב רגיל בטעינה הבאה."]];
+const connLbl = m => (CONN.find(c => c[0] === m) || CONN[0])[1];
+const vConn = () => {
+  let arm = null, armT = 0;
+  const hint = h("p", { class: "mut sm", role: "status", style: "min-height:2.8em;margin:12px 2px 0" });
+  const opts = CONN.map(([m, t, d]) => h("button", { class: "cmo" + (m === connNow ? " on" : ""), type: "button", "aria-pressed": String(m === connNow), onclick: () => pick(m) },
+    h("span", { class: "rd" }), h("div", {}, h("b", {}, t + (m === connNow ? " · פעיל" : "")), h("small", {}, d))));
+  const apply = m => {
+    try {
+      for (const k of ["fsProxy", "fsRest", "fsPxBad"]) localStorage.removeItem(k);   // an explicit choice replaces whatever the automatic fallback had learned
+      for (const k of ["pxTry", "rsTry"]) sessionStorage.removeItem(k);
+      if (m === "px") localStorage.setItem("fsProxy", "1"); else if (m === "rs") localStorage.setItem("fsRest", String(Date.now()));
+    } catch { return toast("לא ניתן לשמור את ההגדרה במכשיר"); }
+    toast("עובר למצב " + connLbl(m), 2000); setTimeout(fbReload, 350);
+  };
+  const pick = m => {
+    if (m === connNow) { hint.textContent = "המכשיר כבר במצב הזה."; return; }
+    if (m === "rs" && member?.role !== "volunteer" && arm !== m) {   // REST is for volunteers only: ask once more, in plain words
+      arm = m; clearTimeout(armT); armT = setTimeout(() => { arm = null; hint.textContent = ""; }, 7000);
+      hint.textContent = "מצב REST מיועד למתנדבים בלבד. בחשבון מנהל תוצג הודעת חסימה, והמכשיר יחזור למצב רגיל בטעינה הבאה. לחץ שוב על REST לאישור."; return;
+    }
+    apply(m);
+  };
+  view("מצב שידור", null, h("div", { class: "panel" }, h("p", { class: "mut sm", style: "margin-top:0" }, "איך המכשיר הזה מתחבר לשרת. ההגדרה נשמרת במכשיר הזה בלבד, והאפליקציה נטענת מחדש אחרי הבחירה."), ...opts, hint));
+};
 
 /* ---- backup & restore: one JSON file, nothing is stored in Firestore. Scope = the groups this admin manages (gids): own group, and for the main admin also the other known groups (Rules v14 let szCanMembers read/write them).
    Backup = one read per document (counted first with cheap aggregate queries, then confirmed). Restore = group settings, members, directory, months, history; never deletes.
@@ -4116,6 +4295,7 @@ const order = [
   mkTile("cap", "list", "מקסימום מתנדבים", "מגבלת הרשמה למשמרת", null, vCap),
   mkTile("upd", "play", "בדיקת עדכונים", "עדכונים פעילים ופגי תוקף", null, openUpdAudit),
   ...(isRoot ? [mkTile("code", "lock", "קוד הצטרפות", "קביעת קוד חדש", null, vCode)] : []),
+  mkTile("conn", "bolt", "מצב שידור", connLbl(connNow), null, vConn),
   mkTile("bak", "install", "גיבוי ושחזור", "קובץ גיבוי של נתוני Firestore", null, vBak)];
 const updSys = () => { const lv = sysSt?.lv; tiles.sys.ts.textContent = lv ? (SYS_LBL[lv] || "") : "בודק…"; sysChip.textContent = lv === "bad" ? "תקלה" : "יש התראות"; setLvl("sys", lv === "bad" ? "r" : lv === "warn" ? "a" : ""); };
 const supCount = async () => { try { const n = (await Promise.all(gids.map(g => getCountFromServer(query(collection(db, NS, g, "support"), where("st", "==", "open"))).then(x => x.data().count).catch(() => 0)))).reduce((a, b) => a + b, 0); supCnt.textContent = String(n); setLvl("sup", n ? "a" : ""); } catch {} };
@@ -4477,7 +4657,7 @@ home(); updSys(); if (!sysSt) [1200, 3000, 6000].forEach(t => setTimeout(updSys,
         h("div", { class: "dyt" },
           h("div", { class: "dyn" }, h("div", { class: "dyl1" }, h("b", {}, NAMES[i].replace(/^משמרת /, "")), h("span", { class: "dytm" }, tr(st, st + 8 * H))),
             h("div", { class: "dyst " + sCls }, sTxt, s.lk && !ended ? h("span", { class: "dylk" }, ico("lock"), "חסומה לשיבוץ") : null)),
-          ended ? null : h("button", { class: "gcb dycap", type: "button", "aria-label": `עריכת חוסרים, ${NAMES[i]}`, onclick: () => openGapEdit({ y, m, d, i, st }, refresh) }, gapCap(s, ga, gb), ico("edit"))),
+          ended ? null : h("button", { class: "gcb dycap", type: "button", "aria-label": `עריכת חוסרים, ${NAMES[i]}`, onclick: () => openGapEdit({ y, m, d, i, st }, refresh) }, gapCap(s), ico("edit"))),
         rows.length ? h("div", { class: "dypl" }, ...rows) : h("p", { class: "dyem" }, "אין מתנדבים משובצים"),
         h("div", { class: "dya" },
           h("button", { class: "dyp2" + (au.p.hidden ? "" : " on"), type: "button", "aria-expanded": String(!au.p.hidden), onclick: () => au.toggle() }, ico("plus"), "הוסף מתנדב"),
