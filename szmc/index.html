@@ -1491,20 +1491,22 @@ if (!FIREBASE_CONFIG.projectId) {
   async function rGet(ref, txn) {
     try {
       const d = await rFetch(`${R_BASE}/${ref.path.split("/").map(encodeURIComponent).join("/")}${txn ? "?transaction=" + encodeURIComponent(txn) : ""}`);
-      return { exists: () => true, data: () => rDecF(d.fields), id: ref.id, ref };
-    } catch (e) { if (e.code === "not-found") return { exists: () => false, data: () => undefined, id: ref.id, ref }; throw e; }
+      return { exists: () => true, data: () => rDecF(d.fields), id: ref.id, ref, ut: d.updateTime };
+    } catch (e) { if (e.code === "not-found") return { exists: () => false, data: () => undefined, id: ref.id, ref, ut: null }; throw e; }
   }
   const rCommit = (writes, transaction) => rFetch(R_BASE + ":commit", { method: "POST", body: JSON.stringify({ writes, ...(transaction ? { transaction } : {}) }) });
-  async function rTx(fn) {   // a real server-side transaction: begin, reads inside it, commit (retried when another writer won)
+  async function rTx(fn) {   // optimistic transaction (no beginTransaction: that RPC is for server libraries and the Rules refuse it for members). Plain reads remember updateTime, one commit pins every read doc to it; if another writer won, run fn again on fresh data
     for (let a = 0; ; a++) {
-      const { transaction } = await rFetch(R_BASE + ":beginTransaction", { method: "POST", body: JSON.stringify({ options: { readWrite: {} } }) });
-      const writes = [], tx = { get: ref => rGet(ref, transaction), set: (ref, d, o) => (writes.push(rSetWrite(ref, d, o)), tx), update: (ref, d) => (writes.push(rUpdWrite(ref, d)), tx), delete: ref => (writes.push({ delete: R_NAME + ref.path }), tx) };
-      const rollback = () => rFetch(R_BASE + ":rollback", { method: "POST", body: JSON.stringify({ transaction }) }).catch(() => {});
-      let out;
-      try { out = await fn(tx); } catch (e) { rollback(); throw e; }
-      if (!writes.length) { rollback(); return out; }
-      try { await rCommit(writes, transaction); return out; }
-      catch (e) { if (a < 4 && e.code === "aborted") { await new Promise(r => setTimeout(r, 150 * (a + 1) + Math.random() * 250)); continue; } throw e; }
+      const writes = [], seen = new Map();
+      const tx = { get: async ref => { const s = await rGet(ref); seen.set(ref.path, s.ut || null); return s; }, set: (ref, d, o) => (writes.push(rSetWrite(ref, d, o)), tx), update: (ref, d) => (writes.push(rUpdWrite(ref, d)), tx), delete: ref => (writes.push({ delete: R_NAME + ref.path }), tx) };
+      const out = await fn(tx);
+      if (!writes.length) return out;
+      for (const w of writes) {
+        const p = (w.update?.name || w.delete).slice(R_NAME.length);
+        if (seen.has(p)) w.currentDocument = seen.get(p) ? { updateTime: seen.get(p) } : { exists: false };
+      }
+      try { await rCommit(writes); return out; }
+      catch (e) { if (a < 4 && (e.code === "failed-precondition" || e.code === "aborted")) { await new Promise(r => setTimeout(r, 150 * (a + 1) + Math.random() * 250)); continue; } throw e; }
     }
   }
   function rPoll(ref, cb, onErr) {   // no live stream in this mode: look again every 45s while the app is on screen; nothing at all in the background, one look when it comes back
