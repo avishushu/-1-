@@ -399,7 +399,7 @@ a.legal{color:var(--br);font-weight:700;text-decoration:underline;text-underline
 .atile b{font-size:1rem}.atile .ts{color:var(--mut);font-size:.8rem;line-height:1.35}.atile .chip{position:absolute;inset-block-start:10px;inset-inline-end:10px}
 .vhead{display:flex;align-items:center;gap:6px;margin-bottom:6px}.vhead h1{flex:1;margin:0}.vback{width:44px;height:44px;border-radius:50%;border:0;background:var(--tint);color:var(--br);display:grid;place-items:center;flex:none}.vback .ico{width:22px;height:22px}
 .flts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.flt{border:1.5px solid var(--ln);background:var(--sf);color:inherit;border-radius:99px;padding:6px 12px;font-size:.84rem;font-weight:700;min-height:36px}.flt[aria-pressed=true]{background:var(--br);border-color:var(--br);color:var(--on)}
-.usl{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}.usl .chip{font-size:.72rem;padding:1px 8px}.uid{display:block;direction:ltr;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.7rem}.item .tx{min-width:0}
+.fban{margin:10px 12px 0;padding:10px 12px;border-radius:12px;border:1px solid rgba(217,154,0,.45);background:rgba(217,154,0,.12);display:flex;flex-direction:column;gap:4px}.fban .fbr{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:2px}.fban.full{margin:12px 0 0}.fdet summary{cursor:pointer;font-weight:600;margin:6px 0}.fdet ul{margin:6px 0;padding-inline-start:18px}.fdet li{margin:3px 0}.usl{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}.usl .chip{font-size:.72rem;padding:1px 8px}.uid{display:block;direction:ltr;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.7rem}.item .tx{min-width:0}
 .idrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--ln)}.idrow small{display:block}.idrow b{overflow-wrap:anywhere}
 .atile.r{border-color:var(--rd);box-shadow:0 0 0 1px var(--rd)}.atile.a{border-color:var(--am);box-shadow:0 0 0 1px var(--am)}
 nav.tabs .tab{position:relative}nav.tabs .tab.adot::after{content:"";position:absolute;top:6px;inset-inline-end:calc(50% - 20px);width:10px;height:10px;border-radius:50%;border:2px solid var(--sf);background:var(--am)}nav.tabs .tab.adot.ar::after{background:var(--rd)}
@@ -1411,17 +1411,21 @@ if (!FIREBASE_CONFIG.projectId) {
   const PX_HOST = "fs.imhere.study", PX = (() => { try { return localStorage.getItem("fsProxy") === "1"; } catch { return false; } })();
   const app = initializeApp(FIREBASE_CONFIG);
   const auth = getAuth(app);
-  const RST = (() => { try { const t = +localStorage.getItem("fsRest"); return t > 0 && Date.now() - t < 864e5; } catch { return false; } })();   // backup mode (volunteers only): plain REST requests instead of the Firestore stream, switched on automatically when both the direct and the proxy connection fail; re-tried every 24h
+  const RST = (() => { try { const t = +localStorage.getItem("fsRest"); return t > 0 && Date.now() - t < 2592e5; } catch { return false; } })();   // (valid for 3 days) backup mode (volunteers only): plain REST requests instead of the Firestore stream, switched on automatically when both the direct and the proxy connection fail; re-tried every 24h
   const db = RST ? { rest: true } : initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }), experimentalForceLongPolling: true, ...(PX ? { host: PX_HOST, ssl: true } : {}) });   // PX: Cloudflare Worker proxy, enabled automatically when direct Firestore is unreachable. plain long-polling: works where a VPN / filter / proxy blocks the WebChannel stream
   /* REST-ADAPTER-BEGIN */
   const R_NAME = `projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents/`, R_BASE = `https://firestore.googleapis.com/v1/${R_NAME.slice(0, -1)}`;
   const R_CODES = { PERMISSION_DENIED: "permission-denied", NOT_FOUND: "not-found", ABORTED: "aborted", FAILED_PRECONDITION: "failed-precondition", ALREADY_EXISTS: "already-exists", UNAUTHENTICATED: "unauthenticated", RESOURCE_EXHAUSTED: "resource-exhausted", INVALID_ARGUMENT: "invalid-argument", DEADLINE_EXCEEDED: "deadline-exceeded", UNAVAILABLE: "unavailable" };
+  let rPx = false;   // backup of the backup: if the direct REST address cannot be reached at all but the proxy answers, REST goes through the proxy until it fails too
   async function rFetch(url, init = {}, retry = true) {
     let r;
     try {
       const tk = await auth.currentUser.getIdToken();
-      r = await fetch(url, { ...init, headers: { "Content-Type": "application/json", Authorization: "Bearer " + tk }, cache: "no-store" });
-    } catch (e) { const er = new Error(String(e?.message || e)); er.code = e?.code || "unavailable"; throw er; }
+      r = await fetch(rPx ? url.replace(R_BASE, `https://${PX_HOST}/v1/${R_NAME.slice(0, -1)}`) : url, { ...init, headers: { "Content-Type": "application/json", Authorization: "Bearer " + tk }, cache: "no-store" });
+    } catch (e) {
+      if (url.startsWith(R_BASE)) { if (!rPx) { rPx = true; try { return await rFetch(url, init, retry); } catch (e2) { rPx = false; throw e2; } } rPx = false; }   // direct failed -> try the proxy; the proxy failed -> back to direct for the next request   // network failure only (an HTTP error is not an exception here)
+      const er = new Error(String(e?.message || e)); er.code = e?.code || "unavailable"; throw er;
+    }
     if (r.status === 401 && retry) { try { await auth.currentUser.getIdToken(true); } catch {} return rFetch(url, init, false); }
     if (r.ok) return r.json();
     let b = null; try { b = await r.json(); } catch {}
@@ -1509,12 +1513,12 @@ if (!FIREBASE_CONFIG.projectId) {
       catch (e) { if (a < 4 && (e.code === "failed-precondition" || e.code === "aborted")) { await new Promise(r => setTimeout(r, 150 * (a + 1) + Math.random() * 250)); continue; } throw e; }
     }
   }
-  function rPoll(ref, cb, onErr) {   // no live stream in this mode: look again every 45s while the app is on screen; nothing at all in the background, one look when it comes back
+  function rPoll(ref, cb, onErr) {   // no live stream in this mode: look again every 60s while the app is on screen; nothing at all in the background, one look when it comes back
     let stop = false, timer = 0, busy = false, last = 0;
     const tick = async () => {
       clearTimeout(timer); if (stop || busy || document.hidden) return; busy = true;
       try { const s = await rGet(ref); last = Date.now(); if (!stop) cb(s); } catch (e) { try { onErr?.(e); } catch {} }
-      busy = false; if (!stop && !document.hidden) timer = setTimeout(tick, 45e3);
+      busy = false; if (!stop && !document.hidden) timer = setTimeout(tick, 60e3);
     };
     const vis = () => { if (document.hidden) clearTimeout(timer); else { clearTimeout(timer); timer = setTimeout(tick, Math.max(0, 20e3 - (Date.now() - last))); } };
     document.addEventListener("visibilitychange", vis); tick();
@@ -1577,7 +1581,7 @@ if (!FIREBASE_CONFIG.projectId) {
       const m = hit >= 0 ? snaps[hit] : snaps[0];
       if (m.exists()) {
         member = m.data();
-        if (RST && member.role !== "volunteer") { try { localStorage.removeItem("fsRest"); } catch {} return screenMsg("החיבור חסום במכשיר", "נראה שסינון או הגנה בטלפון חוסמים את החיבור לאפליקציה. מצב גיבוי זמין רק למתנדבים, ולכן אי אפשר להשתמש בו כאן. אפשר לפנות לספק הסינון כדי שיפתח את firestore.googleapis.com, או להיכנס ממכשיר או מדפדפן אחר."); }
+        if (RST && member.role !== "volunteer") { try { localStorage.removeItem("fsRest"); } catch {} return screenMsg("החיבור חסום במכשיר", "נראה שסינון או הגנה בטלפון חוסמים את החיבור לאפליקציה. אפשר לפנות לספק הסינון כדי שיפתח את firestore.googleapis.com, או להיכנס ממכשיר או מדפדפן אחר."); }
         tab = homeTab(); adminLv = {};
         return member.status === "active" ? (connFlag(), empFlag(), pushRefresh(), inboxWatch(), enterApp(), inboxFromHash()) : screenMsg("החשבון אינו פעיל", "פנה למנהל המערכת.");
       }
@@ -2062,7 +2066,7 @@ const sysLoad = async force => {   // background check for admins: ONE read of t
   };
   function openContact() {
     const close = () => { supHook = null; back.remove(); }, MAX = 500, ref = doc(db, NS, GROUP, "support", user.uid);   // tt is NOT cleared on close: if the dots are still "typing" when the user leaves, the line arrives as a local notification
-    let th = null, loaded = false, flow = null, clr = false, tt = 0, typing = false;   // typing = the newest automatic line is held back behind the "typing…" dots for a moment   // flow = topic picked before the first send; clr = "new inquiry" tapped on a closed chat (view only: nothing is written until the first send)
+    let th = null, loaded = false, flow = null, clr = false, tt = 0, typing = false, inSt = null;   // inSt = what to do with a CLOSED message the admin sent (topic "in") in this opening: shown once, gone on the next entry   // typing = the newest automatic line is held back behind the "typing…" dots for a moment   // flow = topic picked before the first send; clr = "new inquiry" tapped on a closed chat (view only: nothing is written until the first send)
     const tI = h("textarea", { rows: "1", maxlength: String(MAX), placeholder: "כתבו הודעה…", "aria-label": "הודעה לתמיכה הטכנית" }), msg = h("p", { class: "msg", role: "alert" }, ""), box = h("div", { class: "cbox" }, loading()), sub = h("small", {}, "תמיכה טכנית והצעות ייעול"), cnt = h("span", { class: "ccnt" }, "");
     tI.addEventListener("input", () => { growTA(tI); const r = MAX - tI.value.length; cnt.textContent = r <= 100 ? String(r) : ""; });
     tI.addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); send.click(); } });
@@ -2080,7 +2084,9 @@ const sysLoad = async force => {   // background check for admins: ONE read of t
       tI.placeholder = aw ? "כתבו את התשובה…" : "כתבו הודעה…";
       const wait = !cl && last?.f === "u" && !aw;
       sub.textContent = cl ? "השיחה נסגרה" : wait ? "ממתינים לתשובה" : "תמיכה טכנית והצעות ייעול"; sub.className = cl ? "off" : wait ? "wait" : ""; };
-    const reload = () => getDoc(ref).then(s => { th = s.exists() ? s.data() : null; loaded = true; clr = false; typing = false; draw(); supSchedClose(); alSeen("sup", ((th?.msgs || []).filter(m => m.f === "a").pop() || {}).ts || 0); }).catch(() => { box.replaceChildren(h("p", { class: "msg" }, "לא ניתן לטעון את השיחה")); });   // the thread loaded and is on screen = the reply was seen: clears the dot (no extra read)
+    const reload = () => getDoc(ref).then(s => { th = s.exists() ? s.data() : null; loaded = true; clr = false; typing = false;
+      if (th?.st === "closed" && th.fl === "in") { const ik = "szmc_insn_" + user.uid; if (!inSt || inSt.ts !== th.ts) { inSt = { ts: th.ts, hide: (+lsg(ik) || 0) === th.ts }; lss(ik, String(th.ts)); } clr = inSt.hide; }   // already shown on an earlier entry: the regular "new inquiry" screen instead
+      draw(); supSchedClose(); alSeen("sup", ((th?.msgs || []).filter(m => m.f === "a").pop() || {}).ts || 0); }).catch(() => { box.replaceChildren(h("p", { class: "msg" }, "לא ניתן לטעון את השיחה")); });   // the thread loaded and is on screen = the reply was seen: clears the dot (no extra read)
     const send = h("button", { class: "csend", "aria-label": "שליחה", onclick: async () => {
       const t = tI.value.trim(); msg.textContent = "";
       if (!loaded) { msg.textContent = "השיחה עדיין נטענת"; return; }
@@ -2154,6 +2160,7 @@ function erudaSync() {
     const body = h("aside", { class: "drawer", role: "dialog", "aria-modal": "true", "aria-label": "תפריט" },
       h("div", { class: "dtop" }, h("span", { class: "av" }, ini(member?.n)), h("div", { class: "dwho" }, h("b", {}, member?.n || ""), h("small", {}, ROLE[member?.role] || "חבר")),
         h("button", { class: "x", "aria-label": "סגירה", onclick: close }, ico("x"))),
+      ...(filtered() ? [filterBanner(close)] : []),
       h("nav", { class: "dnav", "aria-label": "תפריט" },
         ...(member?.role === "volunteer" ? [h("button", { class: "ditem", onclick: () => { close(); openActivity(); } }, ico("list"), h("span", { class: "dtt" }, "הפעילות שלי", h("small", { class: "dsub" }, "משמרות, שעות והיסטוריה")), ico("cl"))] : []),
         h("button", { class: "ditem", onclick: () => { close(); navTab("me"); } }, ico("gear"), h("span", { class: "dtt" }, "הגדרות", h("small", { class: "dsub" }, "פרופיל, תצוגה והתראות")), ico("cl")),
@@ -3307,6 +3314,13 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
   let fcmMod = null, fcmMsg = null, pushDoc = null;
   const pushRef = () => doc(db, NS, GROUP, "pushTargets", user.uid);
   const pushWrite = data => setDoc(pushRef(), data, { merge: true });
+  const pushTmo = (p, ms) => Promise.race([p, new Promise((_, rj) => setTimeout(() => rj(Object.assign(new Error("timeout"), { code: "deadline-exceeded" })), ms))]);
+  const pushTokWrite = async (add, prefs) => {   // registers one token (+ optional prefs seed). Normal write first (15 s); only if it FAILS or hangs the same write goes over REST, then over REST through the proxy. Normal use costs nothing extra
+    const rest = base => async () => { await rFetch(base + ":commit", { method: "POST", body: JSON.stringify({ writes: [{ update: { name: R_NAME + pushRef().path, fields: prefs ? { notifPrefs: rEnc(prefs) } : {} }, updateMask: { fieldPaths: prefs ? ["notifPrefs"] : [] }, updateTransforms: [{ fieldPath: "fcmTokens", appendMissingElements: { values: [{ stringValue: add }] } }] }] }) }); };
+    const routes = [() => pushWrite({ fcmTokens: arrayUnion(add), ...(prefs ? { notifPrefs: prefs } : {}) }), ...(RST ? [] : [rest(R_BASE)]), rest(`https://${PX_HOST}/v1/${R_NAME.slice(0, -1)}`)];
+    let err; for (const go of routes) { try { return await pushTmo(go(), 15000); } catch (e) { err = e; if (!["unavailable", "deadline-exceeded"].includes(e?.code)) throw e; } }
+    throw err;
+  };
   const pushFail = (st, e) => lss("szmc_push_err", JSON.stringify({ t: Date.now(), s: st, m: String(e?.code || e?.message || e).slice(0, 120) }));   // last failed step of the push registration on THIS device: shown in the settings so a person (or the admin on the phone) can see why the device is not registered
   async function pushMessaging() {
     if (!fcmMod) try { fcmMod = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js"); } catch (e) { pushFail("load", e); throw e; }
@@ -3322,7 +3336,8 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
   async function pushGetToken() {
     const m = await pushMessaging(); if (!m) return null;
     const reg = await pushSwReg();
-    try { return await fcmMod.getToken(m, { vapidKey: FCM_VAPID_KEY, serviceWorkerRegistration: reg }); } catch (e) { pushFail("token", e); throw e; }
+    const get = () => pushTmo(fcmMod.getToken(m, { vapidKey: FCM_VAPID_KEY, serviceWorkerRegistration: reg }), 20000);
+    try { return await get(); } catch (e) { pushFail("token", e); throw e; }
   }
   async function pushLoad(force) {   // my pushTargets doc: one read per session
     if (pushDoc && !force) return pushDoc;
@@ -3334,11 +3349,12 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
     const perm = Notification.permission === "granted" ? "granted" : await Notification.requestPermission();
     if (perm !== "granted") throw new Error("denied");
     const t = await pushGetToken(); if (!t) throw new Error("unsupported");
-    const d = await pushLoad(true), old = lsg(PK.tok);
-    try { await pushWrite({ fcmTokens: arrayUnion(t), ...(d.notifPrefs ? {} : { notifPrefs: pushDefaults }) }); } catch (e) { pushFail("write", e); throw e; }
+    let d = null; try { d = await pushTmo(pushLoad(true), 12000); } catch {}   // an unreadable doc must not block the registration: then no prefs seed
+    const old = lsg(PK.tok);
+    try { await pushTokWrite(t, d && !d.notifPrefs ? pushDefaults : null); } catch (e) { pushFail("write", e); throw e; }
     lss("szmc_push_err", null);
     if (old && old !== t) pushWrite({ fcmTokens: arrayRemove(old) }).catch(() => {});
-    pushDoc = { ...d, notifPrefs: d.notifPrefs || pushDefaults };
+    pushDoc = d ? { ...d, notifPrefs: d.notifPrefs || pushDefaults } : null;
     lss(PK.tok, t); lss(PK.ts, String(Date.now())); lss(PK.sw, SW_V); offSet(user.uid, false); bellSync();
   }
   async function pushDisable() {   // remove this device's token from my doc, then burn the token itself
@@ -3363,8 +3379,8 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
       if (cached && Date.now() - (+lsg(PK.ts) || 0) < 864e5 && lsg(PK.sw) === SW_V) return;   // a device that still holds a token from the old push worker re-registers once
       const t = await pushGetToken(); if (!t) return;
       let seed = {};
-      if (!cached) { const d = await pushLoad(); if (!d.notifPrefs) seed = { notifPrefs: pushDefaults }; }
-      try { await pushWrite({ fcmTokens: arrayUnion(t), ...seed }); } catch (e) { pushFail("write", e); throw e; }
+      if (!cached) { try { const d = await pushTmo(pushLoad(), 12000); if (!d.notifPrefs) seed = { notifPrefs: pushDefaults }; } catch {} }   // unreadable doc: register the token anyway, without the prefs seed
+      try { await pushTokWrite(t, seed.notifPrefs || null); } catch (e) { pushFail("write", e); throw e; }
       lss("szmc_push_err", null);
       if (cached && cached !== t) pushWrite({ fcmTokens: arrayRemove(cached) }).catch(() => {});
       lss(PK.tok, t); lss(PK.ts, String(Date.now())); lss(PK.sw, SW_V);
@@ -3402,11 +3418,33 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
     };
     paint(); return box;
   }
+  /* banner for a VOLUNTEER whose connection runs through the bypass chain: under the profile in the settings (full) and at the top of the menu (short). It never names the technical mode */
+  const filtered = () => member?.role === "volunteer" && (PX || RST);
+  const FILTER_ASK = "שלום, אנא פתחו בסינון עבור המכשיר שלי את האתר imhere.study ואת שרתי גוגל הבאים: firestore.googleapis.com, identitytoolkit.googleapis.com, securetoken.googleapis.com, www.gstatic.com, fcmregistrations.googleapis.com, firebaseinstallations.googleapis.com. הם נדרשים להפעלת אפליקציית שיבוץ המתנדבים. תודה.";
+  function filterBanner(close) {
+    if (close) return h("div", { class: "fban", role: "note" }, h("b", {}, "זוהה סינון על המכשיר"),
+      h("span", { class: "mut sm" }, "האפליקציה עוקפת אותו בחיבור מתקדם, ולכן היא עלולה להיות איטית. מומלץ לבקש מהסינון לפתוח את האתר ואת שרתי גוגל."),
+      h("div", { class: "fbr" }, h("button", { class: "lnk", onclick: () => { close(); navTab("me"); } }, "פרטים והמלצות"), h("button", { class: "lnk", onclick: () => { close(); openContact(); } }, "פנייה לתמיכה")));
+    const diag = () => { try { localStorage.setItem("diagAt", String(Date.now())); } catch {} location.href = DIAG_URL + "?from=app&c=unavailable"; };
+    const copyAsk = async () => { try { await navigator.clipboard.writeText(FILTER_ASK); toast("הנוסח הועתק"); } catch { toast("ההעתקה נכשלה"); } };
+    const retry = () => { try { for (const k of ["fsProxy", "fsRest", "fsPxBad"]) localStorage.removeItem(k); } catch {} location.reload(); };
+    const addr = a => h("li", {}, h("bdi", { dir: "ltr" }, a));
+    return h("div", { class: "fban full", role: "note" }, h("b", {}, "זוהה סינון על המכשיר"),
+      h("span", {}, "סינון במכשיר חוסם את הגישה הישירה של הרשת לשרתי הנתונים, ולכן מבוצעת התחברות רב־שכבתית מתקדמת שעוקפת את הסינון. חיבור כזה מבזבז למערכת משאבים מיותרים, והאפליקציה עלולה להיות איטית או שלא הכול יעבוד כמצופה."),
+      h("span", {}, "מומלץ לבקש מספק הסינון לפתוח את האתר ואת שרתי גוגל."),
+      h("details", { class: "fdet" }, h("summary", {}, "מה לבקש מהסינון?"),
+        h("p", { class: "mut sm", style: "margin:4px 0" }, "פנו למי שמפעיל את הסינון (חברת הסינון, או מי שהגדיר אותו בטלפון) ובקשו לפתוח את הכתובות הבאות:"),
+        h("ul", {}, addr("imhere.study (כולל szmc.imhere.study)"), addr("firestore.googleapis.com (הנתונים)"), addr("identitytoolkit.googleapis.com ו-securetoken.googleapis.com (התחברות)"), addr("www.gstatic.com (רכיבי האפליקציה)"), addr("fcmregistrations.googleapis.com ו-firebaseinstallations.googleapis.com (התראות)")),
+        h("p", { class: "mut sm", style: "margin:4px 0" }, "אפשר ללחוץ על ״העתק נוסח לספק הסינון״ ולשלוח אותו כמו שהוא. אחרי שהסינון נפתח, לחצו על ״נסו חיבור רגיל״.")),
+      h("span", { class: "mut sm" }, "בכל שלב אפשר לפנות לתמיכה."),
+      h("div", { class: "fbr" }, h("button", { class: "btn", style: "margin:0", onclick: () => openContact() }, "פנייה לתמיכה טכנית"), h("button", { class: "btn ghost", style: "margin:0", onclick: diag }, "דף אבחון"), h("button", { class: "btn ghost", style: "margin:0", onclick: copyAsk }, "העתק נוסח לספק הסינון"), h("button", { class: "btn ghost", style: "margin:0", onclick: retry }, "נסו חיבור רגיל")));
+  }
   function tMe(main) {
     const ROLE = { admin: "מנהל", instructor: "אחות אחראית", volunteer: "מתנדב" };
     const sect = (title, ...kids) => [h("h2", { class: "sec" }, title), h("div", { class: "panel setp" }, ...kids)];
     const row = (label, value, action) => h("div", { class: "kv" }, h("span", { class: "mut" }, label), h("div", { class: "kvv" }, h("b", {}, value), action || null));
     main.append(h("h1", {}, "הגדרות"), h("div", { class: "panel pf", style: "margin-top:12px" }, h("div", { class: "av" }, ini(member.n)), h("h2", {}, member.n), h("span", { class: "chip" }, ROLE[member.role] || "חבר")));
+    if (filtered()) main.append(filterBanner());
 
     /* my details */
     const phB = h("b", { dir: "ltr" }, member.ph || "");
@@ -4070,7 +4108,7 @@ const vCode = () => view("קוד הצטרפות", null, h("div", { class: "panel
 const connNow = RST ? "rs" : PX ? "px" : "";
 const CONN = [["", "רגיל", "חיבור ישיר לשרת. אם הוא נכשל, האפליקציה עוברת לבד לפרוקסי ואחר כך ל־REST."],
   ["px", "פרוקסי", "דרך fs.imhere.study (Cloudflare). עוזר כשהחיבור הישיר חסום. אם גם הוא נכשל, האפליקציה עוברת לבד ל־REST."],
-  ["rs", "REST (גיבוי)", "בקשות רגילות בלי חיבור רציף, והנתונים מתרעננים כל 45 שניות. תקף ל־24 שעות. מיועד למתנדבים: בחשבון מנהל תוצג הודעת חסימה, והמכשיר יחזור למצב רגיל בטעינה הבאה."]];
+  ["rs", "REST (גיבוי)", "בקשות רגילות בלי חיבור רציף, והנתונים מתרעננים כל דקה. תקף ל־3 ימים. מיועד למתנדבים: בחשבון מנהל תוצג הודעת חסימה, והמכשיר יחזור למצב רגיל בטעינה הבאה."]];
 const connLbl = m => (CONN.find(c => c[0] === m) || CONN[0])[1];
 const vConn = () => {
   let arm = null, armT = 0;
