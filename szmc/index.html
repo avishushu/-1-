@@ -1842,6 +1842,14 @@ if (!FIREBASE_CONFIG.projectId) {
 
   /* ---------- helpers ---------- */
   const idOf = (y, m) => `${y}-${String(m + 1).padStart(2, "0")}`;
+  const supPing = (g, uid, ts) => {   // tells SzmcPusher that staff wrote to this member: a tiny flag sp.{uid} in the CURRENT month doc, which the script reads every tick anyway (no extra script read until a flag is really there). Old flags (3 days) are dropped here
+    const d = new Date(), mref = doc(db, NS, g, "months", idOf(d.getFullYear(), d.getMonth()));
+    return runTransaction(db, async tx => {
+      const sn = await tx.get(mref); if (!sn.exists()) return;
+      const cut = Date.now() - 3 * 864e5, sp = {}; for (const [k, v] of Object.entries(sn.data().sp || {})) if (typeof v === "number" && v > cut) sp[k] = v;
+      sp[uid] = ts; tx.update(mref, { sp });
+    }).catch(() => {});
+  };
   const load = (y, m, f) => getMonth(idOf(y, m), y * 12 + m, f);
   const miss = s => past(s) ? 0 : ["a", "b"].reduce((u, x) => u + Math.max(0, (s.min?.[x] ?? 0) - (s.cnt?.[x] ?? 0)), 0);
   const startMs = s => s.start?.toMillis?.() ?? 0;
@@ -2000,10 +2008,11 @@ const sysLoad = async force => {   // background check for admins: ONE read of t
     q: { chip: "שאלה", u: "יש לי שאלה", b: ["אנחנו כאן לכל שאלה ;)"] },
     sug: { chip: "הצעה לשיפור", u: "יש לי הצעה לשיפור!", b: ["שלום, כאן התמיכה הטכנית. מה ההצעה לשיפור?", "באיזו תדירות זה יועיל לך?", "האם יש לך רעיון איך ליישם את זה, או שיש מקום שניתן לראות שיפור כזה?", "תודה על ההצעה! היא הועברה לצוות."] },
     oth: { chip: "אחר", u: "יש לי פנייה אחרת", b: ["אנחנו כאן לכל פנייה ;)"] },
+    in: { chip: "הודעה נכנסת", plain: 1 },   // a conversation the ADMIN started: real messages only, never offered as a topic to pick
   };
   const flowMsgs = (th, fl, o = {}) => {
     const F = FLOWS[fl], real = th?.msgs || [];
-    if (!F) return real;
+    if (!F || F.plain) return real;
     const B = F.b, ask = i => i < B.length - 1 || B.length === 1, t0 = real.length ? real[0].ts : Date.now();
     const out = [{ f: "u", t: F.u, ts: t0 - 2000 }, { f: "a", t: B[0], ts: t0 - 1000, auto: true, aw: ask(0) }];
     const lastU = real.map(m => m.f).lastIndexOf("u"); let k = 0;
@@ -2060,13 +2069,13 @@ const sysLoad = async force => {   // background check for admins: ONE read of t
     const swp = h("button", { class: "clink", type: "button", onclick: () => { flow = null; draw(); } }, "בחירת נושא אחר");
     const nb = h("div", { class: "cnewrow" }, h("button", { class: "cnew", type: "button", onclick: () => { clr = true; flow = null; draw(); } }, "פנייה חדשה"));
     const draw = () => {
-      const cur = clr ? null : th, cl = cur?.st === "closed", fl = cur ? (FLOWS[cur.fl] ? cur.fl : null) : flow;
+      const cur = clr ? null : th, cl = cur?.st === "closed", fl = cur ? (FLOWS[cur.fl] && !FLOWS[cur.fl].plain ? cur.fl : null) : flow;
       const ms = cur ? flowMsgs(cur, fl) : fl ? flowMsgs(null, fl) : [], last = cur?.msgs?.length ? cur.msgs[cur.msgs.length - 1] : null, aw = !!ms.length && !!ms[ms.length - 1].aw;
       const hold = typing && ms.length && ms[ms.length - 1].auto;
       if (hold) { clearTimeout(tt); const line = ms[ms.length - 1].t; tt = setTimeout(() => { typing = false; draw(); supLocalPush(line, !!document.querySelector(".supu") && document.visibilityState === "visible"); }, Math.min(2200, 900 + line.length * 12)); } else typing = false;
       const view = cur || fl ? chatBox(hold ? ms.slice(0, -1) : ms, "u", { peer: "תמיכה", closed: cl }) : null;
       if (view && hold) view.append(h("div", { class: "bub typ f", role: "status", "aria-label": "התמיכה מקלידה" }, h("i"), h("i"), h("i")));
-      box.replaceChildren(view || chatEmpty("איך אפשר לעזור?", "בחרו נושא ונתחיל. התשובה תופיע כאן.", Object.keys(FLOWS).map(k => h("button", { class: "cchip", type: "button", onclick: () => { flow = k; typing = true; draw(); tI.focus(); try { if ("Notification" in window && Notification.permission === "default") Notification.requestPermission(); } catch {} } }, FLOWS[k].chip))));
+      box.replaceChildren(view || chatEmpty("איך אפשר לעזור?", "בחרו נושא ונתחיל. התשובה תופיע כאן.", Object.keys(FLOWS).filter(k => !FLOWS[k].plain).map(k => h("button", { class: "cchip", type: "button", onclick: () => { flow = k; typing = true; draw(); tI.focus(); try { if ("Notification" in window && Notification.permission === "default") Notification.requestPermission(); } catch {} } }, FLOWS[k].chip))));
       cmp.style.display = cur ? (cl ? "none" : "") : fl ? "" : "none"; nb.style.display = cl ? "" : "none"; swp.style.display = !cur && fl ? "" : "none";
       tI.placeholder = aw ? "כתבו את התשובה…" : "כתבו הודעה…";
       const wait = !cl && last?.f === "u" && !aw;
@@ -3345,6 +3354,7 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
       lss(PK.tok, null); lss(PK.ts, null);
     } catch {}
   }
+  let pushRetry = 0;
   async function pushRefresh() {   // silent, once per login: registers a device that already granted permission, and heals a token the server dropped (at most once a day)
     pushRefreshing = true;
     try {
@@ -3358,7 +3368,7 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
       lss("szmc_push_err", null);
       if (cached && cached !== t) pushWrite({ fcmTokens: arrayRemove(cached) }).catch(() => {});
       lss(PK.tok, t); lss(PK.ts, String(Date.now())); lss(PK.sw, SW_V);
-    } catch (e) { console.warn("push refresh failed", e); }
+    } catch (e) { console.warn("push refresh failed", e); if ((pushRetry = (pushRetry || 0) + 1) <= 2) setTimeout(() => { if (user) pushRefresh(); }, 30000 * pushRetry); }   // a registration that failed (network, or the connection mode changed under it) is retried twice in this session, not only at the next login
     finally { pushRefreshing = false; bellSync(); }
   }
   function pushSettings() {
@@ -3726,7 +3736,7 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
           if (reply) patch.msgs = arrayUnion(m);
           await setDoc(ref, patch, { merge: true });
           logAct(reply ? "sup.reply" : "sup.close", { tg: x.uid, tn: nm }); if (reply && closeIt) logAct("sup.close", { tg: x.uid, tn: nm });
-          if (reply) alPut(x.g, x.uid, "sup", ts).catch(() => {});   // raises the red dot on the member's card (1 extra write per reply; a failure never blocks the reply)
+          if (reply) { alPut(x.g, x.uid, "sup", ts).catch(() => {}); supPing(x.g, x.uid, ts); }   // raises the red dot on the member's card (1 extra write per reply; a failure never blocks the reply)
           if (reply) { x.msgs = [...x.msgs, m]; x.ts = ts; }
           if (closeIt) { sup = sup.filter(y => y !== x); close(); supRender(); toast("השיחה נסגרה"); }
           else { tI.value = ""; growTA(tI); draw(); supRender(); toast("התשובה נשלחה"); }
@@ -3877,11 +3887,10 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
         if (t.length < 2) { msg.textContent = "יש להזין הודעה"; return; }
         busy(btn, true);
         try {
-          const sn = await getDoc(sref), cur = sn.exists() ? sn.data() : null;
-          if (cur && (cur.msgs || []).length >= 40) throw Object.assign(new Error("full"), { code: "full" });
-          const ts = Date.now(), m = { f: "a", t, ts };
-          await setDoc(sref, { n: cur ? cur.n : String(e.n || "משתמש").slice(0, 60), st: closeIt ? "closed" : "open", ts, msgs: arrayUnion(m) }, { merge: true });
-          logAct("sup.send", { tg: uid, tn: nm }); if (closeIt) logAct("sup.close", { tg: uid, tn: nm }); alPut(g, uid, "sup", ts).catch(() => {});
+          const sn = await getDoc(sref), cur = sn.exists() ? sn.data() : null, ts = Date.now(), m = { f: "a", t, ts }, st = closeIt ? "closed" : "open";
+          if (!cur || cur.st === "closed") await setDoc(sref, { n: cur ? cur.n : String(e.n || "משתמש").slice(0, 60), st, ts, msgs: [m], fl: "in" });   // a NEW conversation under "הודעה נכנסת"; an old closed one (its messages and topic) is dropped
+          else { if ((cur.msgs || []).length >= 40) throw Object.assign(new Error("full"), { code: "full" }); await setDoc(sref, { n: cur.n, st, ts, msgs: arrayUnion(m) }, { merge: true }); }   // an open conversation keeps its history and topic
+          logAct("sup.send", { tg: uid, tn: nm }); if (closeIt) logAct("sup.close", { tg: uid, tn: nm }); alPut(g, uid, "sup", ts).catch(() => {}); supPing(g, uid, ts);
           toast(closeIt ? "ההודעה נשלחה והשיחה נסגרה" : "ההודעה נשלחה"); close(); return;
         } catch (er) { msg.textContent = er?.code === "full" ? "בשיחה הזו יש כבר 40 הודעות. אפשר לסגור אותה במסך פניות משתמשים." : er?.code === "permission-denied" ? "אין הרשאה. יש לוודא שהכללים העדכניים (v19) מפורסמים." : "השליחה נכשלה. אפשר לנסות שוב."; }
         busy(btn, false);
@@ -3889,7 +3898,7 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
       const sendB = h("button", { class: "btn", onclick: () => go(false, sendB) }, "שלח"), sendC = h("button", { class: "btn ghost", onclick: () => go(true, sendC) }, "שלח וסגור");
       const body = h("div", { class: "sheet", role: "dialog", "aria-modal": "true" }, h("div", { class: "grab" }),
         h("div", { class: "row" }, h("h2", {}, "הודעה אל " + nm), h("button", { class: "x", "aria-label": "סגירה", onclick: close }, ico("x"))),
-        h("p", { class: "mut sm" }, "ההודעה תופיע אצל המשתמש ב״צור קשר״ ותישלח אליו כהתראה, אם יש לו מכשיר רשום. ״שלח״ משאיר את השיחה פתוחה והוא יכול להגיב. ״שלח וסגור״ סוגר אותה בלי אפשרות תגובה."),
+        h("p", { class: "mut sm" }, "ההודעה נפתחת אצל המשתמש תחת ״הודעה נכנסת״ ונשלחת כהתראה, אם יש לו מכשיר רשום. שיחה סגורה קודמת נמחקת, ושיחה פתוחה נשמרת וההודעה מתווספת אליה. ״שלח״ משאיר את השיחה פתוחה להגבה, ״שלח וסגור״ סוגר אותה."),
         tI, cnt, msg, h("div", { class: "acts2" }, sendB, sendC));
       const back = h("div", { class: "back", onclick: ev => ev.target === back && close() }, body); document.body.append(back); swipeClose(back, body, close); tI.focus();
     }
