@@ -399,7 +399,7 @@ a.legal{color:var(--br);font-weight:700;text-decoration:underline;text-underline
 .atile b{font-size:1rem}.atile .ts{color:var(--mut);font-size:.8rem;line-height:1.35}.atile .chip{position:absolute;inset-block-start:10px;inset-inline-end:10px}
 .vhead{display:flex;align-items:center;gap:6px;margin-bottom:6px}.vhead h1{flex:1;margin:0}.vback{width:44px;height:44px;border-radius:50%;border:0;background:var(--tint);color:var(--br);display:grid;place-items:center;flex:none}.vback .ico{width:22px;height:22px}
 .flts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.flt{border:1.5px solid var(--ln);background:var(--sf);color:inherit;border-radius:99px;padding:6px 12px;font-size:.84rem;font-weight:700;min-height:36px}.flt[aria-pressed=true]{background:var(--br);border-color:var(--br);color:var(--on)}
-.uid{display:block;direction:ltr;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.7rem}.item .tx{min-width:0}
+.usl{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}.usl .chip{font-size:.72rem;padding:1px 8px}.uid{display:block;direction:ltr;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.7rem}.item .tx{min-width:0}
 .idrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--ln)}.idrow small{display:block}.idrow b{overflow-wrap:anywhere}
 .atile.r{border-color:var(--rd);box-shadow:0 0 0 1px var(--rd)}.atile.a{border-color:var(--am);box-shadow:0 0 0 1px var(--am)}
 nav.tabs .tab{position:relative}nav.tabs .tab.adot::after{content:"";position:absolute;top:6px;inset-inline-end:calc(50% - 20px);width:10px;height:10px;border-radius:50%;border:2px solid var(--sf);background:var(--am)}nav.tabs .tab.adot.ar::after{background:var(--rd)}
@@ -1548,10 +1548,20 @@ if (!FIREBASE_CONFIG.projectId) {
       const skip = mode ? cur === last && Date.now() - at < 432e5 : !(last.startsWith(user.uid + ":") && last.length > user.uid.length + 1);
       if (skip) return;
       localStorage.setItem("fsLast", cur); localStorage.setItem("fsLastW", String(Date.now()));   // set before the write: a refused/failed write is not retried on every open
-      setDoc(doc(db, NS, GROUP, "sys", "conn"), { u: { [user.uid]: mode ? { m: mode, t: Date.now() } : deleteField() } }, { merge: true }).catch(() => {});
+      const now = Date.now(); setDoc(doc(db, NS, GROUP, "sys", "conn"), { u: { [user.uid]: mode ? { m: mode, t: now, [mode]: now } : { m: "ok", t: now } } }, { merge: true }).catch(() => {});   // px/rs = last time in that mode (kept after returning to normal = history); m "ok" = back on the normal connection
     } catch {}
   };
   /* CONN-FLAG-END */
+  const empFlag = () => {   // only for a member whose doc (already read at login) has no emp: ONE write, then never again. A failed write is retried at most once a day
+    try {
+      if (member.emp) return;
+      const k = "empW", v = localStorage.getItem(k) || "", pre = user.uid + ":";
+      if (v === pre + "done" || (v.startsWith(pre) && Date.now() - (+v.slice(pre.length) || 0) < 864e5)) return;
+      const emp = (user.email || "").replace(MAIL, ""); if (!V.emp(emp)) return;
+      localStorage.setItem(k, pre + Date.now());
+      setDoc(doc(db, NS, GROUP, "members", user.uid), { emp }, { merge: true }).then(() => { member.emp = emp; localStorage.setItem(k, pre + "done"); }).catch(() => {});
+    } catch {}
+  };
   const secureLoad = () => show(h("div", { class: "auth" }, logo(), loading("מנסים לבצע חיבור מאובטח, זה עשוי לקחת כמה שניות…")));   // shown for the whole backup chain, so nobody thinks the app is stuck
   const fbReload = () => { secureLoad(); splashReady(); location.reload(); };
 
@@ -1569,7 +1579,7 @@ if (!FIREBASE_CONFIG.projectId) {
         member = m.data();
         if (RST && member.role !== "volunteer") { try { localStorage.removeItem("fsRest"); } catch {} return screenMsg("החיבור חסום במכשיר", "נראה שסינון או הגנה בטלפון חוסמים את החיבור לאפליקציה. מצב גיבוי זמין רק למתנדבים, ולכן אי אפשר להשתמש בו כאן. אפשר לפנות לספק הסינון כדי שיפתח את firestore.googleapis.com, או להיכנס ממכשיר או מדפדפן אחר."); }
         tab = homeTab(); adminLv = {};
-        return member.status === "active" ? (connFlag(), pushRefresh(), inboxWatch(), enterApp(), inboxFromHash()) : screenMsg("החשבון אינו פעיל", "פנה למנהל המערכת.");
+        return member.status === "active" ? (connFlag(), empFlag(), pushRefresh(), inboxWatch(), enterApp(), inboxFromHash()) : screenMsg("החשבון אינו פעיל", "פנה למנהל המערכת.");
       }
       const r = await getDoc(doc(db, NS + "_requests", user.uid));
       return r.exists() ? screenPending() : screenRegister();
@@ -1659,7 +1669,7 @@ if (!FIREBASE_CONFIG.projectId) {
       if (!d.code || d.code.length > 40) return void (msg.textContent = "הזן קוד הצטרפות.");
       if (!consent.checked) return void (msg.textContent = "יש לאשר את תנאי השימוש ומדיניות הפרטיות.");
       busy(btn, true); msg.textContent = "";
-      try { await setDoc(doc(db, NS + "_requests", user.uid), { ...d, consent: true, ts: serverTimestamp() }); screenPending(); }
+      try { const emp = (user.email || "").replace(MAIL, ""); await setDoc(doc(db, NS + "_requests", user.uid), { ...d, ...(V.emp(emp) ? { emp } : {}), consent: true, ts: serverTimestamp() }); screenPending(); }
       catch { msg.textContent = "השליחה נכשלה. בדוק את קוד ההצטרפות ונסה שוב."; busy(btn, false); }
     } },
       fld("שם מלא", null, f.n), fld("טלפון", "יוצג לחברי הקבוצה", f.ph), fld("תעודת זהות", "לאימות זהות בלבד, לא מוצגת לאחרים", f.id),
@@ -1704,8 +1714,16 @@ if (!FIREBASE_CONFIG.projectId) {
      0 extra writes and 0 extra reads (the month is already read). Everything else (members, months, settings, support) goes to log/{YYYY-MM}.x by logAct (best effort). ---------- */
   const lgEntry = (a, x = {}) => ({ t: Date.now(), u: user.uid, un: String(member.n).slice(0, 40), a, ...x });
   const lgPush = (old, en) => { const a = Array.isArray(old) ? old : []; return a.length >= 30 ? [...a.slice(1), en] : [...a, en]; };
-  let lgOff = false;   // set for the session if the Rules refuse the log field (an older Rules version): actions keep working, just unlogged
-  const lgTry = async f => { if (lgOff) return f(false); try { return await f(true); } catch (e) { if (e?.code !== "permission-denied") throw e; const r = await f(false); lgOff = true; console.warn("[log] the Rules refused the log entry: the action was saved WITHOUT a log entry (and later ones in this session too)", e?.message || e); return r; } };
+  let lgOffT = 0;   // time of the last log refusal by the Rules. For 2 minutes actions skip the log (no doubled commits); after that the log is tried again, so ONE refusal no longer silences the log for the whole session
+  const lgTry = async f => {
+    if (Date.now() - lgOffT < 12e4) return f(false);
+    try { return await f(true); } catch (e) {
+      if (e?.code !== "permission-denied") throw e;
+      const r = await f(false); lgOffT = Date.now();
+      try { localStorage.setItem("lgErr", JSON.stringify({ t: lgOffT, m: String(e?.message || e).slice(0, 200) })); } catch {}   // last refusal, readable later from the console / diag
+      console.warn("[log] the Rules refused the log entry: this action was saved WITHOUT a log entry", e?.message || e); return r;
+    }
+  };
   function logAct(a, x = {}) {   // admin only, best effort: never blocks or fails the action
     try {
       const en = { t: Date.now(), u: user.uid, un: String(member.n).slice(0, 40), a };
@@ -3280,8 +3298,9 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
   let fcmMod = null, fcmMsg = null, pushDoc = null;
   const pushRef = () => doc(db, NS, GROUP, "pushTargets", user.uid);
   const pushWrite = data => setDoc(pushRef(), data, { merge: true });
+  const pushFail = (st, e) => lss("szmc_push_err", JSON.stringify({ t: Date.now(), s: st, m: String(e?.code || e?.message || e).slice(0, 120) }));   // last failed step of the push registration on THIS device: shown in the settings so a person (or the admin on the phone) can see why the device is not registered
   async function pushMessaging() {
-    if (!fcmMod) fcmMod = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js");
+    if (!fcmMod) try { fcmMod = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js"); } catch (e) { pushFail("load", e); throw e; }
     if (!(await fcmMod.isSupported())) return null;
     return fcmMsg || (fcmMsg = fcmMod.getMessaging(app));
   }
@@ -3294,7 +3313,7 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
   async function pushGetToken() {
     const m = await pushMessaging(); if (!m) return null;
     const reg = await pushSwReg();
-    return fcmMod.getToken(m, { vapidKey: FCM_VAPID_KEY, serviceWorkerRegistration: reg });
+    try { return await fcmMod.getToken(m, { vapidKey: FCM_VAPID_KEY, serviceWorkerRegistration: reg }); } catch (e) { pushFail("token", e); throw e; }
   }
   async function pushLoad(force) {   // my pushTargets doc: one read per session
     if (pushDoc && !force) return pushDoc;
@@ -3307,7 +3326,8 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
     if (perm !== "granted") throw new Error("denied");
     const t = await pushGetToken(); if (!t) throw new Error("unsupported");
     const d = await pushLoad(true), old = lsg(PK.tok);
-    await pushWrite({ fcmTokens: arrayUnion(t), ...(d.notifPrefs ? {} : { notifPrefs: pushDefaults }) });
+    try { await pushWrite({ fcmTokens: arrayUnion(t), ...(d.notifPrefs ? {} : { notifPrefs: pushDefaults }) }); } catch (e) { pushFail("write", e); throw e; }
+    lss("szmc_push_err", null);
     if (old && old !== t) pushWrite({ fcmTokens: arrayRemove(old) }).catch(() => {});
     pushDoc = { ...d, notifPrefs: d.notifPrefs || pushDefaults };
     lss(PK.tok, t); lss(PK.ts, String(Date.now())); lss(PK.sw, SW_V); offSet(user.uid, false); bellSync();
@@ -3334,7 +3354,8 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
       const t = await pushGetToken(); if (!t) return;
       let seed = {};
       if (!cached) { const d = await pushLoad(); if (!d.notifPrefs) seed = { notifPrefs: pushDefaults }; }
-      await pushWrite({ fcmTokens: arrayUnion(t), ...seed });
+      try { await pushWrite({ fcmTokens: arrayUnion(t), ...seed }); } catch (e) { pushFail("write", e); throw e; }
+      lss("szmc_push_err", null);
       if (cached && cached !== t) pushWrite({ fcmTokens: arrayRemove(cached) }).catch(() => {});
       lss(PK.tok, t); lss(PK.ts, String(Date.now())); lss(PK.sw, SW_V);
     } catch (e) { console.warn("push refresh failed", e); }
@@ -3353,6 +3374,8 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
         catch (er) { i.checked = !i.checked; toast(er?.message === "denied" ? "ההרשאה לא ניתנה. אפשר לאשר אותה בהגדרות המכשיר." : er?.message === "unsupported" ? "המכשיר הזה לא תומך בהתראות." : er?.code === "permission-denied" ? "אין הרשאה לשמור" : "הפעולה נכשלה. אפשר לנסות שוב.", 3600); }
         paint();
       }, denied));
+      const pe = (() => { try { return JSON.parse(lsg("szmc_push_err") || "null"); } catch { return null; } })();
+      if (sup && !on && !denied && pe) kids.push(h("p", { class: "mut sm", style: "margin:8px 0 0" }, pe.s === "token" ? "המכשיר לא הצליח להירשם לשירות ההתראות של גוגל. זה קורה בדרך כלל ברשת Wi‑Fi שחוסמת שירותי גוגל. אפשר לעבור לנתונים סלולריים ולהפעיל שוב." : pe.s === "write" ? "המכשיר נרשם, אבל השמירה בשרת נכשלה. אפשר לנסות שוב." : "רכיב ההתראות לא נטען. כדאי לבדוק חיבור ולנסות שוב.", " (" + pe.s + ": " + pe.m + ")"));
       if (!pushDoc) { kids.push(h("p", { class: "mut sm" }, "טוען העדפות…")); pushLoad().then(paint).catch(() => { pushDoc = {}; paint(); }); }
       else {
         kids.push(h("p", { class: "mut sm", style: "margin:10px 0 0" }, "אילו התראות לקבל (חל על כל המכשירים שלך):"));
@@ -3680,7 +3703,7 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
     const clean = ({ g, ...x }) => x;   // "g" lives in memory only, never in the directory doc
     const reqBox = h("div", { class: "list" }, loading()), memBox = h("div", { class: "list" }), monBox = h("div");
     const reqCnt = h("span", { class: "chip amber", hidden: true }), supCnt = h("span", { class: "chip amber", hidden: true }), memCnt = h("span", { class: "chip gray", hidden: true }), monChip = h("span", { class: "chip amber", hidden: true }, "דורש טיפול");
-    const memQ = h("input", { type: "search", placeholder: "חיפוש חבר לפי שם או טלפון", autocomplete: "off", "aria-label": "חיפוש חבר", oninput: () => renderMem() }), memFilt = h("div", { class: "flts" }), memQW = h("div", { class: "memq", hidden: true }, memQ, memFilt); let fRole = "all", fGrp = "all";
+    const memQ = h("input", { type: "search", placeholder: "חיפוש לפי שם, טלפון או מספר עובד", autocomplete: "off", "aria-label": "חיפוש משתמש", oninput: () => renderMem() }), memFilt = h("div", { class: "flts" }), memQW = h("div", { class: "memq", hidden: true }, memQ, memFilt); let fRole = "all", fGrp = "all";
     const codeI = h("input", { autocomplete: "off", placeholder: "קוד חדש (6 עד 40 תווים)" });
     let reqs = [], dir = {}, months = {}, lockH = 24;
     /* support chats: read only when the admin presses the button (open threads only, nothing in the background) */
@@ -3734,7 +3757,7 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
     };
     async function approve(r) {
       const e = { n: r.n, ph: r.ph, role: "volunteer", st: "active" }, b = writeBatch(db);
-      b.set(ref(NS, GROUP, "members", r.uid), { n: r.n, ph: r.ph, id: r.id, role: "volunteer", status: "active", ts: serverTimestamp() });
+      b.set(ref(NS, GROUP, "members", r.uid), { n: r.n, ph: r.ph, id: r.id, ...(r.emp ? { emp: r.emp } : {}), role: "volunteer", status: "active", ts: serverTimestamp() });
       b.set(dirRef, { m: { [r.uid]: e } }, { merge: true }); b.delete(ref(NS + "_requests", r.uid));
       await b.commit(); logAct("mem.approve", { tg: r.uid, tn: r.n }); dir[r.uid] = { ...e, g: GROUP }; reqs = reqs.filter(x => x.uid !== r.uid); renderReqs(); renderMem();
     }
@@ -3753,12 +3776,41 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
       const e = dir[uid], from = e.g || GROUP, ms = await getDoc(ref(NS, from, "members", uid));
       if (!ms.exists()) throw new Error("gone");
       const d = ms.data(), b = writeBatch(db);
-      b.set(ref(NS, to, "members", uid), { n: d.n, ph: d.ph, id: d.id, role: d.role, status: d.status, ts: serverTimestamp() });
+      b.set(ref(NS, to, "members", uid), { n: d.n, ph: d.ph, id: d.id, ...(d.emp ? { emp: d.emp } : {}), role: d.role, status: d.status, ts: serverTimestamp() });
       b.set(dRef(to), { m: { [uid]: clean(e) } }, { merge: true });
       b.delete(ref(NS, from, "members", uid));
       b.set(dRef(from), { m: { [uid]: deleteField() } }, { merge: true });
       await b.commit(); logAct("mem.group", { tg: uid, tn: e.n, b: GROUPS[from] || from, v: GROUPS[to] || to }); dir[uid] = { ...e, g: to };
     }
+    /* users screen extras: employee number (member docs), last push status (notifLog, last 7 days) and connection mode + history (sys/conn). Loaded after the list is painted, cached 10 min, force = refresh button */
+    let usX = {}, usOk = false, usT = 0, usBusy = false;
+    const UL = { px: "פרוקסי", rs: "REST" }, usD = t => new Date(t).toLocaleDateString("he-IL", { day: "numeric", month: "numeric" });
+    const NU = { ok: ["מקבל התראות", ""], nod: ["אין מכשיר רשום", "amber"], dead: ["טוקן מת", "red"], err: ["שליחה נכשלה", "red"], off: ["כבוי בהגדרות", "gray"] };
+    async function loadUsX(force) {
+      if (usBusy || (!force && usOk && Date.now() - usT < 6e5)) return; usBusy = true;
+      try {
+        const out = {}, days = Array.from({ length: 7 }, (_, k) => ntDayId(k));
+        const [ms, cn, lg] = await Promise.all([
+          Promise.all(gids.map(g => getDocs(collection(db, NS, g, "members")).catch(() => null))),
+          Promise.all(gids.map(g => getDoc(doc(db, NS, g, "sys", "conn")).catch(() => null))),
+          Promise.all(gids.flatMap(g => days.map(d => getDoc(doc(db, NS, g, "notifLog", d)).then(sn => ({ d, n: sn.exists() && Array.isArray(sn.data().n) ? sn.data().n : [] })).catch(() => null))))]);
+        for (const sn of ms) sn?.docs.forEach(d => { (out[d.id] ||= {}).emp = d.data().emp || ""; });
+        for (const sn of cn) if (sn?.exists()) for (const [u, c] of Object.entries(sn.data().u || {})) (out[u] ||= {}).c = c;
+        for (const r of lg.filter(Boolean).sort((a, b) => a.d < b.d ? 1 : -1))
+          for (const en of [...r.n].sort((a, b) => (+b.t || 0) - (+a.t || 0)))
+            for (const raw of en.r || []) { const q = ntParse(raw), o = out[q.u] ||= {}; if (q.s === "off") o.off = true; else if (!o.nt) o.nt = { s: q.s, t: +en.t || 0 }; }   // newest first: the latest push that was not switched off by the user
+        usX = out; usOk = true; usT = Date.now(); renderMem();
+      } catch {}
+      usBusy = false;
+    }
+    const usRows = uid => {
+      const x = usX[uid] || {}, c = x.c, cur = !c || c.m === "ok" ? "ok" : c.m;
+      const nt = !usOk ? ["…", "gray"] : x.nt ? NU[x.nt.s] || NU.err : x.off ? NU.off : ["לא נשלחה התראה ב-7 ימים", "gray"];
+      const hist = ["px", "rs"].filter(k => k !== cur && c?.[k]).map(k => `${UL[k]} (${usD(c[k])})`);
+      return [h("span", { class: "mut sm" }, "מס׳ עובד ", h("bdi", { dir: "ltr" }, !usOk ? "…" : x.emp || "לא דווח")),
+        h("span", { class: "usl" }, h("span", { class: "chip " + nt[1], title: x.nt ? usD(x.nt.t) : "" }, nt[0]), h("span", { class: "chip" + (cur === "ok" ? "" : " amber") }, cur === "ok" ? "חיבור רגיל" : UL[cur] + " עכשיו")),
+        ...(hist.length ? [h("span", { class: "mut sm" }, "בעבר: " + hist.join(" · "))] : [])];
+    };
     const renderMem = () => {
       const all = Object.entries(dir), q = memQ.value.trim().toLowerCase(), qd = q.replace(/\D/g, "");
       if (all.length < 7 && !isRoot) { fRole = "all"; fGrp = "all"; }   // search + filters appear only for a longer list
@@ -3767,11 +3819,11 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
       memFilt.replaceChildren(...[["all", "הכל"], ["volunteer", "מתנדבים"], ["instructor", "מדריכים"], ["admin", "מנהלים"], ["frozen", "מוקפאים"]].map(([k, l]) => chip("", fRole === k, l, () => { fRole = k; renderMem(); })),
         ...(isRoot ? [["all", "כל הקבוצות"], ...gids.map(g => [g, (GROUPS[g] || g) + " · " + all.filter(([, e]) => (e.g || GROUP) === g).length])].map(([k, l]) => chip(" g", fGrp === k, l, () => { fGrp = k; renderMem(); })) : []));
       const xs = all.filter(([uid, e]) => (fRole === "all" || (fRole === "frozen" ? e.st !== "active" : e.st === "active" && e.role === fRole)) && (fGrp === "all" || (e.g || GROUP) === fGrp)
-        && (!q || String(e.n || "").toLowerCase().includes(q) || uid.toLowerCase().includes(q) || (qd && String(e.ph || "").replace(/\D/g, "").includes(qd)))).sort((a, b) => a[1].n.localeCompare(b[1].n, "he"));
+        && (!q || String(e.n || "").toLowerCase().includes(q) || uid.toLowerCase().includes(q) || String(usX[uid]?.emp || "").includes(q) || (qd && String(e.ph || "").replace(/\D/g, "").includes(qd)))).sort((a, b) => a[1].n.localeCompare(b[1].n, "he"));
       memCnt.textContent = xs.length === all.length ? String(all.length) : xs.length + "/" + all.length; memCnt.hidden = !all.length;
       memBox.replaceChildren(...(xs.length ? xs.map(([uid, e]) => h("button", { class: "item", onclick: () => openMember(uid) },
-        h("span", { class: "av" }, ini(e.n)), h("div", { class: "tx" }, h("b", {}, e.n), h("span", { class: "mut sm" }, e.ph + (isRoot ? " · " + (GROUPS[e.g] || e.g) : "")), h("span", { class: "mut uid", dir: "ltr" }, uid)),
-        h("span", { class: "chip" + (e.st === "active" ? "" : " amber") }, e.st === "active" ? ROLES[e.role] : "מוקפא"))) : [empty("user", q || fRole !== "all" || fGrp !== "all" ? "לא נמצאו חברים" : "אין חברים", "")]));
+        h("span", { class: "av" }, ini(e.n)), h("div", { class: "tx" }, h("b", {}, e.n), h("span", { class: "mut sm" }, e.ph + (isRoot ? " · " + (GROUPS[e.g] || e.g) : "")), ...usRows(uid), h("span", { class: "mut uid", dir: "ltr" }, uid)),
+        h("span", { class: "chip" + (e.st === "active" ? "" : " amber") }, e.st === "active" ? ROLES[e.role] : "מוקפא"))) : [empty("user", q || fRole !== "all" || fGrp !== "all" ? "לא נמצאו משתמשים" : "אין משתמשים", "")]));
     };
     async function syncShifts(uid, n, ph, g) {   // upcoming shifts keep a copy of name + phone: refresh them (own group only: the Rules let an admin write only his own group's months)
       if (g !== GROUP) return 0;
@@ -3815,14 +3867,41 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
         h("p", { class: "mut sm" }, "מספר העובד (שם המשתמש להתחברות) והסיסמה אינם ניתנים לשינוי. שינוי שם או טלפון מתעדכן גם במשמרות הקרובות."), msg, save);
       const back = h("div", { class: "back", onclick: ev => ev.target === back && close() }, body); document.body.append(back); swipeClose(back, body, close);
     }
+    /* admin -> one user: a message in the user's support chat (same thread / same push + bell + red dot as a support reply). "שלח" leaves the thread open (the user can answer), "שלח וסגור" closes it (no answer; a new inquiry would start a fresh thread) */
+    function openSendMsg(uid) {
+      const e = dir[uid] || {}, g = e.g || GROUP, nm = e.n || "משתמש", close = () => back.remove(), sref = doc(db, NS, g, "support", uid);
+      const tI = h("textarea", { rows: "4", maxlength: "500", placeholder: "כתבו הודעה…", "aria-label": "הודעה" }), msg = h("p", { class: "msg", role: "alert" }, ""), cnt = h("small", { class: "mut" }, "500");
+      tI.addEventListener("input", () => { cnt.textContent = String(500 - tI.value.length); });
+      const go = async (closeIt, btn) => {
+        const t = tI.value.trim(); msg.textContent = "";
+        if (t.length < 2) { msg.textContent = "יש להזין הודעה"; return; }
+        busy(btn, true);
+        try {
+          const sn = await getDoc(sref), cur = sn.exists() ? sn.data() : null;
+          if (cur && (cur.msgs || []).length >= 40) throw Object.assign(new Error("full"), { code: "full" });
+          const ts = Date.now(), m = { f: "a", t, ts };
+          await setDoc(sref, { n: cur ? cur.n : String(e.n || "משתמש").slice(0, 60), st: closeIt ? "closed" : "open", ts, msgs: arrayUnion(m) }, { merge: true });
+          logAct("sup.send", { tg: uid, tn: nm }); if (closeIt) logAct("sup.close", { tg: uid, tn: nm }); alPut(g, uid, "sup", ts).catch(() => {});
+          toast(closeIt ? "ההודעה נשלחה והשיחה נסגרה" : "ההודעה נשלחה"); close(); return;
+        } catch (er) { msg.textContent = er?.code === "full" ? "בשיחה הזו יש כבר 40 הודעות. אפשר לסגור אותה במסך פניות משתמשים." : er?.code === "permission-denied" ? "אין הרשאה. יש לוודא שהכללים העדכניים (v19) מפורסמים." : "השליחה נכשלה. אפשר לנסות שוב."; }
+        busy(btn, false);
+      };
+      const sendB = h("button", { class: "btn", onclick: () => go(false, sendB) }, "שלח"), sendC = h("button", { class: "btn ghost", onclick: () => go(true, sendC) }, "שלח וסגור");
+      const body = h("div", { class: "sheet", role: "dialog", "aria-modal": "true" }, h("div", { class: "grab" }),
+        h("div", { class: "row" }, h("h2", {}, "הודעה אל " + nm), h("button", { class: "x", "aria-label": "סגירה", onclick: close }, ico("x"))),
+        h("p", { class: "mut sm" }, "ההודעה תופיע אצל המשתמש ב״צור קשר״ ותישלח אליו כהתראה, אם יש לו מכשיר רשום. ״שלח״ משאיר את השיחה פתוחה והוא יכול להגיב. ״שלח וסגור״ סוגר אותה בלי אפשרות תגובה."),
+        tI, cnt, msg, h("div", { class: "acts2" }, sendB, sendC));
+      const back = h("div", { class: "back", onclick: ev => ev.target === back && close() }, body); document.body.append(back); swipeClose(back, body, close); tI.focus();
+    }
     function openMember(uid) {
       const e = dir[uid], self = uid === user.uid, close = () => back.remove();
       const set = patch => run(async () => { await patchMember(uid, patch); close(); renderMem(); }, "עודכן");
       const rb = r => h("button", { class: "b2" + (e.role === r ? " fill" : ""), disabled: self, onclick: () => e.role !== r && set({ role: r }) }, ROLES[r]);
       const gb = g => h("button", { class: "b2" + (e.g === g ? " fill" : ""), disabled: self, onclick: () => e.g !== g && confirm(`להעביר את ${e.n} אל ${GROUPS[g]}?\nהחבר ייעלם מהקבוצה הנוכחית ויראה רק את נתוני הקבוצה החדשה. שיבוצים קיימים בקבוצה הנוכחית לא יימחקו. התפקיד והסטטוס נשמרים.`) && run(async () => { await moveMember(uid, g); close(); renderMem(); }, "הועבר") }, GROUPS[g]);
-      const idV = h("b", { dir: "ltr" }, "…"), copy = t => navigator.clipboard?.writeText(t).then(() => toast("הועתק"), () => toast("ההעתקה נכשלה"));
-      getDoc(ref(NS, e.g || GROUP, "members", uid)).then(sn => { idV.textContent = sn.data()?.id || "לא זמין"; }).catch(() => { idV.textContent = "לא נטען"; });
+      const idV = h("b", { dir: "ltr" }, "…"), empV = h("b", { dir: "ltr" }, "…"), copy = t => navigator.clipboard?.writeText(t).then(() => toast("הועתק"), () => toast("ההעתקה נכשלה"));
+      getDoc(ref(NS, e.g || GROUP, "members", uid)).then(sn => { idV.textContent = sn.data()?.id || "לא זמין"; empV.textContent = sn.data()?.emp || "עדיין לא דווח"; }).catch(() => { idV.textContent = "לא נטען"; empV.textContent = "לא נטען"; });
       const idBlock = h("div", {}, h("div", { class: "idrow" }, h("div", {}, h("small", { class: "mut" }, "תעודת זהות"), idV), h("button", { class: "lnk", onclick: () => /^\d+$/.test(idV.textContent) && copy(idV.textContent) }, "העתק")),
+        h("div", { class: "idrow" }, h("div", {}, h("small", { class: "mut" }, "מספר עובד"), empV), h("button", { class: "lnk", onclick: () => /^[0-9a-z]+$/.test(empV.textContent) && copy(empV.textContent) }, "העתק")),
         h("div", { class: "idrow" }, h("div", { style: "min-width:0" }, h("small", { class: "mut" }, "UID"), h("b", { dir: "ltr", style: "word-break:break-all;font-size:.85rem" }, uid)), h("button", { class: "lnk", onclick: () => copy(uid) }, "העתק")));
       const body = h("div", { class: "sheet", role: "dialog", "aria-modal": "true" }, h("div", { class: "grab" }),
         h("div", { class: "row" }, h("h2", {}, e.n), h("button", { class: "x", "aria-label": "סגירה", onclick: close }, ico("x"))),
@@ -3831,6 +3910,7 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
         isRoot ? h("label", {}, "קבוצה") : null, isRoot ? h("div", { class: "acts" }, ...gids.map(gb)) : null,
         h("button", { class: "btn ghost", onclick: () => { close(); openEdit(uid); } }, "עריכת פרטים"),
         h("button", { class: "btn ghost", onclick: () => { close(); openHistory(uid, e.n); } }, "היסטוריית משמרות"),
+        member?.role === "admin" ? h("button", { class: "btn ghost", onclick: () => { close(); openSendMsg(uid); } }, "שלח הודעה והתראה") : null,
         h("button", { class: "btn ghost", disabled: self, onclick: () => set({ status: e.st === "active" ? "frozen" : "active" }) }, e.st === "active" ? "הקפא חשבון" : "הפעל חשבון"));
       const back = h("div", { class: "back", onclick: ev => ev.target === back && close() }, body); document.body.append(back); swipeClose(back, body, close);
     }
@@ -3953,11 +4033,11 @@ const vSys = () => { view("מצב מערכת", sysBtn, sysBox); if (Date.now() -
 const vSup = () => { view("פניות משתמשים", null, h("div", { class: "acts2 one" }, supBtn), supBox); if (!supLoaded) { supLoaded = true; supBtn.click(); } };
 const loadReqs = async () => { reqBox.replaceChildren(loading()); if (await ensureReqs()) renderReqs(); else failBox(reqBox); };
 const vReq = () => { view("בקשות הצטרפות", refB(() => loadReqs()), reqBox); if (!reqOk) loadReqs(); else renderReqs(); };
-const loadMem = async () => { memBox.replaceChildren(loading()); if (await ensureDir()) renderMem(); else failBox(memBox); };
+const loadMem = async force => { memBox.replaceChildren(loading()); if (await ensureDir()) { renderMem(); loadUsX(force); } else failBox(memBox); };
 const syncBtn = h("button", { class: "lnk" }, "סנכרון הרשימה מהמקור"); let syncArm = 0;
 const syncReset = () => { syncArm = 0; syncBtn.textContent = "סנכרון הרשימה מהמקור"; };
 syncBtn.onclick = async () => {   // rebuilds every group's directory from its members collection. Reads one doc per member, once, only on confirmation
-  if (!syncArm) { syncArm = 1; syncBtn.textContent = "לחץ שוב לאישור (קורא את כל החברים פעם אחת)"; setTimeout(() => { if (syncArm === 1) syncReset(); }, 6000); return; }
+  if (!syncArm) { syncArm = 1; syncBtn.textContent = "לחץ שוב לאישור (קורא את כל המשתמשים פעם אחת)"; setTimeout(() => { if (syncArm === 1) syncReset(); }, 6000); return; }
   syncArm = 2; busy(syncBtn, true);
   try {
     await ensureDir();
@@ -3972,7 +4052,7 @@ syncBtn.onclick = async () => {   // rebuilds every group's directory from its m
   } catch (er) { toast(er?.code === "permission-denied" ? "אין הרשאה לפעולה" : "הסנכרון נכשל"); }
   busy(syncBtn, false); syncReset();
 };
-const vMem = () => { view("חברים", refB(() => { dirOk = false; loadMem(); }), h("p", { class: "mut sm", style: "margin:2px 0 0" }, scopeTxt), isRoot ? h("div", { class: "vact" }, syncBtn) : null, memQW, memBox); if (!dirOk) loadMem(); else renderMem(); };
+const vMem = () => { view("משתמשים", refB(() => { dirOk = false; loadMem(true); }), h("p", { class: "mut sm", style: "margin:2px 0 0" }, scopeTxt), isRoot ? h("div", { class: "vact" }, syncBtn) : null, memQW, memBox); if (!dirOk) loadMem(); else { renderMem(); loadUsX(); } };
 const vMon = async () => { view("חודשים", null, h("div", { class: "panel" }, monBox)); if (monOk) return renderMonths(); monBox.replaceChildren(loading()); if (await ensureMonths()) renderMonths(); else failBox(monBox); };
 const vCap = () => { view("מקסימום מתנדבים", null, h("div", { class: "panel" }, h("p", { class: "mut sm", style: "margin-top:0" }, "כמה מתנדבים יכולים להירשם בכל חצי משמרת. ההגדרה חלה על כל המשמרות הקרובות, בחודש הנוכחי ובחודש הבא, וגם חודשים חדשים ייווצרו איתה. מי שכבר משובץ נשאר."),
   h("div", { class: "kv2" }, h("span", {}, "מתנדבים במשמרת"), h("div", { class: "step" }, capMinus, capNum, capPlus)), capApply, capMsg)); loadCap(); };
@@ -4141,7 +4221,12 @@ const lgText = it => {
     case "sw": return `הציע/ה למסירה את ${sh}${hh}`;
     case "unsw": return `ביטל/ה הצעת מסירה של ${sh}${hh}`;
     case "take": return `לקח/ה את ${sh}${hh}` + (it.ln ? ` מ${it.ln}` : "");
-    case "need": { const q = z => String(z || "").split("/").map(Number), [ba, bb] = q(it.b), [va, vb] = q(it.v); return (va > ba || vb > bb ? `הוסיף/ה חוסר ב${sh}` : va < ba || vb < bb ? `הפחית/ה חוסר ב${sh}` : `עדכן/ה דרישת מתנדבים ב${sh}`) + (it.p ? " · נשלחה התראה למתנדבים" : ""); }
+    case "need": {   // one entry = one edit of ONE shift; the title counts the shortages of that edit (a whole-shift shortage = 1, a half = 1)
+      const q = z => String(z || "").split("/").map(Number), [ba, bb] = q(it.b), [va, vb] = q(it.v), da = va - ba, db = vb - bb;
+      const cnt = (x, y) => { const w = Math.min(Math.max(x, 0), Math.max(y, 0)); return w + Math.max(x, 0) + Math.max(y, 0) - 2 * w; };
+      const up = cnt(da, db), dn = cnt(-da, -db), pl = n => n === 1 ? "חוסר אחד" : n + " חוסרים";
+      return (up && dn ? `שינה/תה את החוסרים ב${sh} (+${up}, -${dn})` : up ? `הוסיף/ה ${pl(up)} ב${sh}` : dn ? `הפחית/ה ${pl(dn)} ב${sh}` : `עדכן/ה דרישת מתנדבים ב${sh}`) + (it.p ? " · נשלחה התראה למתנדבים" : "");
+    }
     case "gp": return `שלח/ה התראת חוסר ל${sh}`;
     case "lock": return `חסם/ה הרשמה ל${sh}`;
     case "unlock": return `פתח/ה הרשמה ל${sh}`;
@@ -4159,12 +4244,13 @@ const lgText = it => {
     case "cfg.code": return "החליף/ה את קוד ההצטרפות";
     case "bak.export": return `גיבה/תה את הנתונים${it.v ? " (" + it.v + ")" : ""}`;
     case "bak.restore": return `שחזר/ה נתונים מגיבוי${it.v ? " (" + it.v + ")" : ""}`;
+    case "sup.send": return `שלח/ה הודעה ל${w}`;
     case "sup.reply": return `השיב/ה לפנייה של ${w}`;
     case "sup.close": return `סגר/ה את הפנייה של ${w}`;
     default: return String(it.a || "");
   }
 };
-const lgDet = it => it.a === "mem.sync" && it.v ? it.v : it.a === "need" && it.b ? `דרישה (חצי ראשון/שני): ${it.b} ← ${it.v}` : it.a === "mem.edit" && it.b ? `${it.b} ← ${it.v}` : null;
+const lgDet = it => it.miss ? "פרטי השינוי לא נשמרו ביומן המשמרת" : it.a === "mem.sync" && it.v ? it.v : it.a === "need" && it.b ? `דרישה (חצי ראשון/שני): ${it.b} ← ${it.v}` : it.a === "mem.edit" && it.b ? `${it.b} ← ${it.v}` : null;
 const lgLook = it => {   // [icon, tint]: green = added, red = removed, amber = shortage / lock, blue = other, grey = settings
   const a = String(it.a || "");
   if (it.src === "x") return a === "mem.approve" ? ["check", "g"] : a === "mem.reject" ? ["x", "r"] : a.startsWith("mem.") ? ["user", "b"] : a.startsWith("sup.") ? ["mail", "b"] : ["gear", "n"];
@@ -4205,10 +4291,14 @@ const lgPart = async (y, m, force) => {   // one month: the shift log (month doc
   const [e, lc] = await Promise.all([load(y, m, force), (async () => {
     if (lgC[id] && !force && Date.now() - lgC[id].t < MONTH_TTL_MS) return lgC[id];
     const sn = await getDoc(doc(db, NS, GROUP, "log", id)), d = sn.exists() ? sn.data() : {};
-    return (lgC[id] = { t: Date.now(), x: Array.isArray(d.x) ? d.x.map(z => ({ ...z, src: "x" })) : [], p: Array.isArray(d.e) ? d.e.filter(z => z && z.p === 1).map(z => ({ u: z.u, s: z.s, t: z.t })) : [] });
+    return (lgC[id] = { t: Date.now(), x: Array.isArray(d.x) ? d.x.map(z => ({ ...z, src: "x" })) : [], p: Array.isArray(d.e) ? d.e.filter(z => z && z.p === 1).map(z => ({ u: z.u, s: z.s, t: z.t })) : [], ev: Array.isArray(d.e) ? d.e.filter(z => z && z.u && typeof z.s === "string" && z.a && z.t > Date.now() - 14 * 864e5).map(z => ({ u: z.u, s: z.s, t: z.t, a: z.a, tg: z.tg || null, p: z.p })) : [] });
   })()]);
   const sh = Object.entries(e?.v?.cfg?.v === 3 ? e.v.shifts || {} : {}).flatMap(([k, s]) => { const mm = /^d(\d+)_s([1-3])$/.exec(k); return mm && Array.isArray(s.lg) ? s.lg.map(z => ({ ...z, src: "s", tg: z.tg, d: +mm[1], i: +mm[2] - 1, m, y, ...(z.a === "need" && lc.p.some(q => q.u === z.u && q.s === k && Math.abs(q.t - z.t) < 5000) ? { p: 1 } : {}) })) : []; });
-  return { sh, x: lc.x };
+  /* safety net: every staff shift edit also leaves a short record in log/{month}.e (it drives the push). If the detailed entry inside the shift is missing (the Rules refused it), show the record here (last 14 days), marked as "no details" */
+  const miss = lc.ev.filter(q => /^d\d+_s[1-3]$/.test(q.s) && !sh.some(z => z.u === q.u && z.a === q.a && `d${z.d}_s${z.i + 1}` === q.s && Math.abs(z.t - q.t) < 15000));
+  let dm = {}; if (miss.length) try { dm = await getDir(); } catch {}
+  const fb = miss.map(q => { const mm = /^d(\d+)_s([1-3])$/.exec(q.s); return { u: q.u, t: q.t, a: q.a, un: dm[q.u]?.n || "צוות", ...(q.tg ? { tg: q.tg, tn: dm[q.tg]?.n } : {}), src: "s", d: +mm[1], i: +mm[2] - 1, m, y, ...(q.p ? { p: 1 } : {}), miss: 1 }; });
+  return { sh: [...sh, ...fb], x: lc.x };
 };
 const lgLoad = async force => {
   lgChrome(); lgChips.replaceChildren(); lgSum.replaceChildren(); lgBox.replaceChildren(loading());
@@ -4291,7 +4381,7 @@ const order = [
   mkTile("sup", "mail", "פניות משתמשים", "שיחות פתוחות מהמשתמשים", supCnt, vSup),
   mkTile("sys", "shield", "מצב מערכת", "בודק…", sysChip, vSys),
   ...(isRoot ? [mkTile("req", "plus", "בקשות הצטרפות", "מצטרפים שממתינים לאישור", reqCnt, vReq)] : []),
-  mkTile("mem", "user", "חברים", "תפקידים, קבוצות ועריכה", null, vMem),
+  mkTile("mem", "user", "משתמשים", "תפקידים, קבוצות ועריכה", null, vMem),
   mkTile("log", "eye", "יומן פעולות", "מי שינה מה ומתי", null, vLog),
   mkTile("mon", "cal", "חודשים", "יצירה ואיפוס דרישות", monChip, vMon),
   mkTile("cap", "list", "מקסימום מתנדבים", "מגבלת הרשמה למשמרת", null, vCap),
