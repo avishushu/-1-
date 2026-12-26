@@ -107,7 +107,6 @@ h1{font-size:1.75rem;line-height:1.2;margin:0;font-weight:800}h2{font-size:1.15r
 .bsy::after{border-color:currentColor currentColor transparent transparent;animation:ih-spin .75s linear infinite}
 .b2 .bsy{margin-inline-end:6px}
 @keyframes ih-spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.bsy::after{animation-duration:2.4s}}
 .btn[aria-busy=true]:disabled,.b2[aria-busy=true]:disabled{opacity:.9}
 .btn.ghost{background:none;color:var(--br);border:1.5px solid var(--ln);margin-top:10px}
 .lnk{background:none;border:0;color:var(--br);font-weight:700;padding:12px;min-height:44px}
@@ -140,7 +139,7 @@ input[type=checkbox]{width:22px;min-height:22px;margin:0 0 0 10px;vertical-align
 .greet .sty .pd{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--br),var(--br2));color:var(--on);display:grid;place-items:center;flex:none}.greet .sty .pd .ico{width:16px;height:16px}
 .greet .sty .pt{display:flex;flex-direction:column;line-height:1.2;text-align:start}.greet .sty .pt b{font-size:.84rem;font-weight:800}.greet .sty .pt small{font-size:.7rem;font-weight:600;color:var(--mut);margin:0}
 .greet .sty .nw{position:absolute;top:-7px;inset-inline-start:-4px;background:var(--rd);color:#fff;font-style:normal;font-size:.64rem;font-weight:800;padding:1px 7px;border-radius:99px;border:2px solid var(--bg)}
-@keyframes styp{50%{transform:scale(1.05)}}@keyframes styr{to{--sa:560deg}}.greet .sty{animation:styp 2.4s ease-in-out infinite,styr 4s linear infinite}
+@keyframes styp{50%{transform:scale(1.05)}}@keyframes styr{to{--sa:560deg}}.greet .sty{animation:styp 2.4s ease-in-out 3,styr 4s linear 2 forwards,fmFade .4s ease}
 .mbtn{position:relative}.mbtn.hasdot::after{content:"";position:absolute;top:4px;inset-inline-end:4px;width:11px;height:11px;border-radius:50%;background:var(--rd);border:2px solid var(--bg)}
 .ditem i.dwrap{position:relative;display:grid;flex:none;font-style:normal}.ditem em.rdot{position:absolute;top:-6px;inset-inline-end:-7px;width:15px;height:15px;border-radius:50%;background:var(--rd);border:2.5px solid var(--bg);box-shadow:0 0 0 3px color-mix(in srgb,var(--rd) 25%,transparent)}
 .ditem i.dwrap>.ico{width:22px;height:22px;color:var(--br);flex:none;opacity:1}.ditem span.dtt{line-height:1.2}.ditem .dsub{display:block;font-size:.72rem;font-weight:500;color:inherit;opacity:.85;line-height:1.1;margin-top:1px}
@@ -161,8 +160,19 @@ input[type=checkbox]{width:22px;min-height:22px;margin:0 0 0 10px;vertical-align
 .pips{display:flex;gap:3px;height:6px}.pips i{width:6px;height:6px;border-radius:50%;background:var(--br)}.pips i.p1{background:var(--am)}.pips i.p2{background:var(--rd)}.pips i.pn{background:var(--ln)}.pips i.pm{background:var(--mn)}
 .legend{display:flex;gap:14px;flex-wrap:wrap;margin:14px 2px 0;font-size:.8rem;color:var(--mut)}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:5px;background:var(--br)}
 .legend i.p1{background:var(--am)}.legend i.p2{background:var(--rd)}.legend i.pm{background:var(--mn)}
-.sk{aspect-ratio:1/1.12;border-radius:12px;background:linear-gradient(90deg,var(--ln),var(--sf),var(--ln));background-size:200% 100%;animation:sk 1.2s infinite}
-@keyframes sk{to{background-position:-200% 0}}
+/* loading placeholders: static shapes, and ONE soft wave that travels across them (--d = position along the wave) */
+.sk{position:relative;aspect-ratio:1/1.12;border-radius:12px}
+.sk::after{content:"";position:absolute;inset:5px;border-radius:9px;background:var(--br);opacity:.05;animation:skw 1.8s ease-in-out calc(var(--d,0)*90ms) infinite}
+@keyframes skw{0%,55%,100%{opacity:.05}25%{opacity:.2}}
+.skl{display:grid;gap:10px;margin-top:10px}
+.skc{display:grid;gap:9px;padding:16px;border:1px solid var(--ln);border-radius:20px;background:var(--sf)}
+.skc i{display:block;height:11px;border-radius:99px;background:var(--mut);opacity:.14;animation:skl 1.8s ease-in-out calc(var(--d,0)*140ms) infinite}
+.skc i:nth-child(1){width:46%;height:14px}.skc i:nth-child(2){width:72%}.skc i:nth-child(3){width:30%}
+@keyframes skl{0%,55%,100%{opacity:.14}25%{opacity:.34}}
+/* weak devices: no background blur, solid surfaces instead */
+html.lite *,html.lite *::before,html.lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.lite .stc,html.lite main.hm .tk,html.lite .back.inb .nbt{background:var(--sf)}html.lite .bar{background:var(--bg)}
+.offb{position:fixed;z-index:30;top:calc(8px + env(safe-area-inset-top,0px));left:0;right:0;width:max-content;max-width:calc(100% - 32px);margin:auto;padding:8px 16px;border-radius:99px;background:var(--rd);color:#fff;font-weight:700;font-size:.85rem;box-shadow:var(--sh);pointer-events:none;animation:fmFade .3s ease}
 .list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
 .item{display:flex;align-items:center;gap:14px;text-align:start;width:100%;padding:12px 14px;border:1px solid var(--ln);border-radius:16px;background:var(--sf);box-shadow:var(--sh)}
 .item .dt{width:52px;text-align:center;border-radius:12px;background:var(--tint);color:var(--br);padding:6px 0;font-weight:800;line-height:1.1;flex:none}.item .dt small{display:block;font-size:.7rem;font-weight:700}.item .dt span{font-size:1.3rem}
@@ -261,6 +271,7 @@ a.legal{color:var(--br);font-weight:700;text-decoration:underline;text-underline
 .dylist{display:flex;flex-direction:column;max-height:236px;overflow-y:auto;margin-top:6px}
 .dyi{display:flex;align-items:center;gap:10px;width:100%;padding:8px 2px;border:0;border-top:1px solid var(--ln);background:none;color:inherit;font:inherit;text-align:start}.dyi:first-child{border-top:0}.dyi .av{width:32px;height:32px;font-size:.76rem}.dyi .wn small{color:var(--mut);font-size:.76rem}.dyi>.ico{width:20px;height:20px;color:var(--br)}
 .vsum{flex:none;margin:4px 2px 0;font-weight:600}
+.sheet.dsh.vol>.vsum{margin:20px 0 14px;padding:12px 16px;border-radius:18px;background:var(--tint);color:var(--tx);text-align:center;line-height:1.5}   /* its own strip above the shifts, clearly apart from the title */
 .vrow{padding:22px 2px 18px;border-top:1px solid color-mix(in srgb,var(--mut) 30%,var(--ln))}.vrow:first-child{border-top:0}.vrow.end,.vrow.none{opacity:.5}
 .vh{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px}.vt{min-width:0;display:flex;align-items:baseline;gap:10px}.vt b{font-size:1.25rem;font-weight:800;line-height:1.15;color:var(--br)}.vt small{margin:0;color:var(--mut);font-weight:600;font-size:.84rem}
 .vst{display:inline-flex;align-items:center;gap:5px;color:var(--mut);font-weight:700;font-size:.88rem;flex:none}.vst.mine{color:var(--mn)}.vst .ico{width:16px;height:16px}
@@ -401,7 +412,7 @@ a.legal{color:var(--br);font-weight:700;text-decoration:underline;text-underline
 .vhead{display:flex;align-items:center;gap:6px;margin-bottom:6px}.vhead h1{flex:1;margin:0}.vback{width:44px;height:44px;border-radius:50%;border:0;background:var(--tint);color:var(--br);display:grid;place-items:center;flex:none}.vback .ico{width:22px;height:22px}
 .flts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.flt{border:1.5px solid var(--ln);background:var(--sf);color:inherit;border-radius:99px;padding:6px 12px;font-size:.84rem;font-weight:700;min-height:36px}.flt[aria-pressed=true]{background:var(--br);border-color:var(--br);color:var(--on)}
 .fcap{display:inline-flex;align-items:center;gap:10px;margin:10px 12px 0;padding:8px 14px 8px 10px;border-radius:26px;border:2.5px solid #d9a100;background:transparent;color:var(--tx);font:inherit;text-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s,background .15s}.fcap:hover{background:rgba(217,161,0,.08)}.fcap:active{transform:scale(.97);background:rgba(217,161,0,.14)}.fcap:focus-visible{outline:3px solid color-mix(in srgb,#d9a100 45%,transparent);outline-offset:2px}.fcap.in{display:flex;width:fit-content;margin:12px auto 0}.fcap .fct{display:flex;flex-direction:column;gap:2px}.fcap .fc1{display:flex;align-items:center;gap:6px;font-size:1.1rem;font-weight:800;color:var(--mn);line-height:1.2}.fcap .fc2{font-size:.78rem;font-weight:600;color:#d9a100;line-height:1.2}.fshd{width:22px;height:22px;flex:none}.fstk{display:flex;flex-direction:column;align-items:center;gap:6px;width:fit-content;margin:12px auto 2px;padding:4px 10px;background:none;border:0;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}.fstk .fc1{display:flex;align-items:center;gap:6px;font-size:1.1rem;font-weight:800;color:var(--mn);line-height:1.2}.fstk .fpill{display:inline-flex;align-items:center;gap:6px;padding:3px 7px 3px 5px;border-radius:999px;border:2px solid #d9a100;color:#d9a100;font-size:.78rem;font-weight:700;line-height:1.2;transition:background .15s,transform .12s}.fstk:hover .fpill{background:rgba(217,161,0,.08)}.fstk:active .fpill{transform:scale(.96);background:rgba(217,161,0,.14)}.fstk:focus-visible .fpill{outline:3px solid color-mix(in srgb,#d9a100 45%,transparent);outline-offset:2px}.fstk .fq{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;border:1.5px solid #8d97a3;color:#8d97a3;font-size:.66rem;font-weight:700;line-height:1;flex:none}.fcap .fq{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-inline-start:4px;border-radius:50%;border:1.5px solid #8d97a3;color:#8d97a3;font-size:.74rem;font-weight:700;line-height:1;flex:none}
-.back.fmb{align-items:center;padding:16px;animation:fmFade .18s ease}.fmc{position:relative;display:flex;flex-direction:column;width:100%;max-width:440px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:hidden;background:var(--sf);color:var(--tx);border:1px solid var(--ln);border-radius:26px;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:fmIn .22s cubic-bezier(.2,.9,.3,1)}@keyframes fmIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}@keyframes fmFade{from{opacity:0}to{opacity:1}}@keyframes fmDown{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.back.fmb{align-items:center;padding:16px;animation:fmFade .18s ease}.fmc{position:relative;display:flex;flex-direction:column;width:100%;max-width:440px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:hidden;background:var(--sf);color:var(--tx);border:1px solid var(--ln);border-radius:26px;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:fmIn .22s cubic-bezier(.2,.9,.3,1)}@keyframes fmIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none;visibility:visible}}@keyframes fmFade{from{opacity:0}to{opacity:1}}@keyframes fmDown{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .fmc>.fmx{position:absolute;top:12px;left:12px;z-index:3}.fmh{flex:none;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:28px 22px 14px;background:linear-gradient(180deg,color-mix(in srgb,var(--mn) 14%,transparent),transparent)}.fmh .fmi{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--mnb);color:var(--mn);box-shadow:0 0 0 7px color-mix(in srgb,var(--mn) 12%,transparent)}.fmh .fmi svg{width:36px;height:36px}.fmh h2{margin:8px 0 0;font-size:1.45rem;font-weight:800;line-height:1.2}.fmh .fmp{display:inline-block;padding:4px 14px;border-radius:999px;border:2px solid #d9a100;color:#c99100;font-size:.82rem;font-weight:700}
 @media (max-height:720px){.fmh{padding:18px 20px 8px;gap:4px}.fmh .fmi{width:46px;height:46px;box-shadow:0 0 0 5px color-mix(in srgb,var(--mn) 12%,transparent)}.fmh .fmi svg{width:26px;height:26px}.fmh h2{margin-top:4px;font-size:1.25rem}}
 .fmsc{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}.fmtabs{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 16px 12px;background:var(--sf)}.fmtab{display:flex;align-items:center;gap:8px;padding:11px 12px;border-radius:14px;border:1.5px solid transparent;background:var(--bg);color:var(--mut);font:inherit;font-size:.92rem;font-weight:600;text-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s,border-color .15s,transform .1s}.fmtab:active{transform:scale(.98)}.fmtab .fqn{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--br);font-size:.76rem;font-weight:800}.fmtab[aria-selected=true]{background:color-mix(in srgb,var(--br) 12%,var(--sf));border-color:color-mix(in srgb,var(--br) 55%,transparent);color:var(--tx);font-weight:700}.fmtab[aria-selected=true] .fqn{background:var(--br);color:var(--on)}
@@ -480,8 +491,7 @@ button.lg2-row:active{background:var(--bg)}
 .lg2-rc{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 0;font-size:.9rem}
 .lg2-rc+.lg2-rc{border-top:1px solid var(--ln)}
 .lg2-more{display:block;width:100%;margin-top:16px;min-height:46px;border:1.5px solid var(--ln);border-radius:14px;background:none;color:var(--br);font:inherit;font-weight:800}
-@keyframes lg2in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.lg2-ex{animation:none}.lg2-chev,.lg2-seg button,.lg2-c{transition:none}}
+@keyframes lg2in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none;visibility:visible}}
 /* ---------- motion layer: one set of curves/durations for the whole app; deliberately NOT switched off by prefers-reduced-motion ---------- */
 :root{--e-out:cubic-bezier(.22,1,.36,1);--e-in:cubic-bezier(.4,0,1,1);--sp:1.15}   /* --sp: speed knob for entrances; 1 = brisk, 1.3 = relaxed */
 html,body{overflow-x:clip}
@@ -837,6 +847,13 @@ main.hm .day.past .cp :is(i,u).p2:not(.hf){background:color-mix(in srgb,var(--rd
 .dlg.ge .dact .btn.ok:disabled::after{background:var(--tint);color:var(--mut)}
 .dlg.ge .dact .btn.ok:active:not(:disabled){transform:scale(.98)}
 .dlg.ge .geti{padding-inline-end:44px}
+/* "+" new shortage dialog: shift tiles with their current capsule, then the editor's capsule */
+.gash{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 16px}
+.gas{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:10px 4px;border:1.5px solid var(--ln);border-radius:18px;background:var(--sf);color:var(--tx);font:inherit;cursor:pointer;transition:border-color .18s,background-color .18s,transform .14s}
+.gas small{font-size:.68rem;color:var(--mut)}.gas .gcp{width:62px;height:20px;margin-top:2px}.gas .gcp .cn{font-size:.75rem}
+.gas[aria-checked="true"]{border-color:var(--br);background:var(--tint);box-shadow:inset 0 0 0 1px var(--br)}.gas:disabled{opacity:.35;cursor:default}.gas:active:not(:disabled){transform:scale(.97)}
+.gapv{width:min(100%,200px);margin:14px auto}
+.dlg.ga .gerow+.gerow.gelbs{margin-top:10px}
 .hcap{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;font-size:.78rem;font-weight:700;color:var(--mut)}
 .hci{display:inline-flex;width:30px;height:12px;border-radius:99px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--br)}
 .hci u{flex:1}.hci u.on{background:var(--br)}
@@ -851,6 +868,13 @@ main.hm .day.past .cp :is(i,u).p2:not(.hf){background:color-mix(in srgb,var(--rd
 .vmine .vb2{border-radius:99px;min-height:38px;padding:0 16px}
 /* unified minimal dialogs and buttons */
 .dlg.hasx{position:relative;padding-top:58px}
+/* one header style: icon tile + title on the right, in the same top row as the close button (left) */
+.dlg.hasx>.dhd:first-child{margin-top:-46px;min-height:36px;padding-left:46px}
+.dlg .dhd .dic,.dlg.ge .geti .dic,.sheet h2.ttl .dic{border-radius:11px;background:var(--br);color:var(--on)}
+.dlg .dhd .dic.bad{background:var(--rdb);color:var(--rd)}
+.dlg .dhd h2{font-size:1.15rem;font-weight:800}
+.dlg.ge{padding-top:12px}.dlg.ge .geti{min-height:38px}
+.sheet h2.ttl{display:flex;align-items:center;gap:10px;min-width:0;margin:0;margin-inline-end:auto;font-size:1.15rem;font-weight:800}
 .dlg .dx{position:absolute;top:12px;left:12px;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:var(--tint);color:var(--tx);font-size:1rem;display:grid;place-items:center;cursor:pointer}
 .dlg .dact{display:flex;flex-direction:column;gap:4px}
 .dlg .dact>.btn{width:100%;margin:0;flex:none}
@@ -1029,8 +1053,8 @@ main.hm .nowc{border-radius:28px}
 main.hm .mcard{border-radius:26px}
 main.hm .stats{border-radius:24px}
 main.hm .vsw{border-radius:99px}main.hm .nav .vsw button{border-radius:99px}
-main.hm.enter>.greet,main.hm.enter .tk,main.hm.enter .mcard,main.hm.enter .stats{animation:hmIn .5s cubic-bezier(.2,.9,.3,1) backwards}
-main.hm.enter .tk{animation-delay:.07s}main.hm.enter .mcard{animation-delay:.14s}main.hm.enter .stats{animation-delay:.2s}
+main.hm.enter>.greet,main.hm.enter .mcard,main.hm.enter .stats{animation:hmIn .5s cubic-bezier(.2,.9,.3,1) backwards}
+main.hm.enter .mcard{animation-delay:.14s}main.hm.enter .stats{animation-delay:.2s}
 main.hm .tk{background:color-mix(in srgb,var(--sf) 68%,transparent)}
 main.hm .mcard,main.hm .stats,main.hm .nowc{background:color-mix(in srgb,var(--sf) 76%,transparent);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
 main.hm .tk .tb{background:transparent}
@@ -1086,6 +1110,7 @@ body.sx .sxbg{display:block}body:not(:has(main.main)) .sxbg,body:has(main.hm) .s
 /* volunteer day sheet: one card per shift, two tiles for the two halves. CSS only */
 .sheet.dsh.vol{background:var(--bg)}
 .dsh.vol>.row h2{font-size:1.55rem;font-weight:800;letter-spacing:-.4px}
+.dsh.vol>.row h2.ttl{font-size:1.15rem;letter-spacing:0}
 .dsh.vol .vrow,.dsh.vol .vrow:first-child{position:relative;margin:0 0 14px;padding:16px;border:1px solid var(--ln);border-radius:26px;background:var(--sf);box-shadow:var(--sh)}
 .dsh.vol .vrow:has(.vst.mine){border:2px solid var(--mn);padding:15px}
 .dsh.vol .vrow>:not(.vh){margin-inline-start:0}
@@ -1183,6 +1208,37 @@ body.sx .sxbg{display:block}body:not(:has(main.main)) .sxbg,body:has(main.hm) .s
 .csh .bub.typ i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:typb 1.1s ease-in-out infinite}.csh .bub.typ i:nth-child(2){animation-delay:.18s}.csh .bub.typ i:nth-child(3){animation-delay:.36s}
 @keyframes typb{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
 </style>
+<style id="desktop">
+/* desktop layer: everything is behind min-width queries, phones are unaffected */
+@media (min-width:700px){
+ #app>.main{max-width:720px;padding-inline:24px}
+ .back:not(.menu):not(.abk){align-items:center;padding:24px}
+ .back:not(.menu):not(.abk)>.sheet{border-radius:24px;border-bottom:1.5px solid var(--ln);max-height:min(88dvh,900px)}
+ .back.inb>.sheet{height:min(88dvh,900px)}
+ .back:not(.menu)>.sheet>.grab{visibility:hidden}
+}
+@media (min-width:960px){
+ #app:has(>nav.tabs){padding-right:232px}
+ #app>nav.tabs{inset:0 0 0 auto;width:232px;padding:0;pointer-events:auto}
+ #app>nav.tabs .dock{flex:1;flex-direction:column;justify-content:flex-start;gap:6px;padding:88px 14px 20px;border-radius:0;border-width:0 0 0 1px;box-shadow:none;background:var(--sf)}
+ #app>nav.tabs .disc{display:none}
+ #app>nav.tabs .tab{flex-direction:row;justify-content:flex-start;gap:12px;width:100%;padding:12px 14px;border-radius:14px;font-size:.95rem}
+ #app>nav.tabs .tab.on{background:color-mix(in srgb,var(--br) 16%,var(--sf))}
+ #app>nav.tabs .tab.adot::after{top:calc(50% - 5px);inset-inline-end:14px}
+ #app>.bar{padding-inline:max(32px,calc((100% - 960px)/2))}
+ #app>.main{max-width:1024px;padding:28px 32px 48px}
+ #app>.main .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));align-items:start}
+ #app>.main .agrid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+ #app>.main .stats{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+ #app>.main .grid{max-width:680px;margin-inline:auto}
+ .toast{bottom:28px}
+}
+@media (hover:hover) and (min-width:700px){
+ #app button:not(:disabled):hover{filter:brightness(1.06)}
+ #app>nav.tabs .tab:not(.on):hover{background:var(--tint)}
+}
+@media (min-width:700px){:focus-visible{outline:2px solid var(--br);outline-offset:2px}}
+</style>
 </head>
 <body>
 <!-- ספלאש "Im Here" — קומפוננטה עצמאית.
@@ -1212,13 +1268,13 @@ body.sx .sxbg{display:block}body:not(:has(main.main)) .sxbg,body:has(main.hm) .s
       /* שלב 4 (יציאה): הרסיסים מתרחקים מהמרכז וגדלים בלי הפסקה עד הסוף, כאילו עוברים דרכם */
       --d5: calc(1s * var(--slow-step4));
       --ease5: cubic-bezier(0.15, 0.45, 0.5, 0.85);   /* זריקה: מהירות גבוהה מההתחלה, ממשיכה להתרחק עד הסוף */   /* פיצוץ: התחלה טיפה איטית ואז האצה חדה עד הרגע האחרון */
-      --F: 10;                  /* פקטור המרחק של הרסיסים מהמרכז ביציאה (כמה רחוק הם מגיעים: כמו בעבר, מהירות ההתרחקות לא משתנה) */
+      --F: 7;                  /* פקטור המרחק של הרסיסים מהמרכז ביציאה (כמה רחוק הם מגיעים: כמו בעבר, מהירות ההתרחקות לא משתנה) */
       --G: 4;                   /* פקטור הגדלה של גודל כל רסיס עצמו ביציאה (קטן מ-F כדי שיראו אותם מתנתקים) */
     }
     #splash {
       position: fixed; inset: 0; z-index: 99999;
       display: flex; align-items: center; justify-content: center;
-      transition: visibility 0s linear calc(var(--d5) + 0.05s);
+      transition: visibility 0s linear calc(var(--d5) + 2.5s);
     }
     #splash::before {   /* רקע הספלאש: דועך באמצע היציאה ומגלה את האפליקציה, והרסיסים ממשיכים לעוף מעליה */
       content: ""; position: absolute; inset: 0;
@@ -1238,18 +1294,7 @@ body.sx .sxbg{display:block}body:not(:has(main.main)) .sxbg,body:has(main.hm) .s
     #splash .bg-blue { background: radial-gradient(circle, rgba(56, 140, 200, 0.30) 0%, rgba(24, 102, 155, 0.10) 38%, transparent 68%); }
     #splash .logo-svg { position: relative; z-index: 1; }
     /* שלב 1: זוהר כחול טהור וחי נפתח עם ההתכנסות, מבזיק קלות בהתנגשות, ודועך עם ההתכווצות */
-    #splash.entering .bg-red {
-      animation:
-        redIn calc(var(--d1) * 0.6) ease-out both,
-        redFlash calc(var(--d1) * 0.4) ease-in-out calc(var(--d1) * 0.6),
-        redOut var(--d2) ease-in-out var(--d1) forwards;
-    }
-    @keyframes redIn { from { opacity: 0; transform: scale(1.2); } to { opacity: 0.8; transform: scale(1); } }
-    @keyframes redFlash { 0%, 100% { opacity: 0.8; } 40% { opacity: 1; } }
-    @keyframes redOut { from { opacity: 0.8; transform: scale(1); } to { opacity: 0; transform: scale(0.6); } }
     /* שלב 2: זוהר כחול (צבעי הלוגו) מחליף את האדום תוך כדי ההתכווצות */
-    #splash.entering .bg-blue { animation: blueIn var(--d2) ease-out var(--d1) both; }
-    @keyframes blueIn { from { opacity: 0; transform: scale(1.3); } to { opacity: 0.9; transform: scale(1); } }
     /* שלב 3: טעינה - נשימה איטית */
     #splash.loading .bg-blue { opacity: 0.9; animation: breathe calc(var(--gap) * 12) ease-in-out infinite; }
     @keyframes breathe {
@@ -1262,19 +1307,11 @@ body.sx .sxbg{display:block}body:not(:has(main.main)) .sxbg,body:has(main.hm) .s
     #splash .logo-svg { width: var(--logo-size); height: var(--logo-size); overflow: visible; }
     /* חלקי הלוגו וחלקי המגן */
     #splash polygon { transform-box: fill-box; transform-origin: center; }
-    #splash polygon { will-change: transform, opacity; }
-    /* שלבים 1+2: מגן דוד (6 חלקים בעטיפה אחת, סקאלה סביב המרכז) */
+        /* שלבים 1+2: מגן דוד (6 חלקים בעטיפה אחת, סקאלה סביב המרכז) */
     #splash #sx-star {
       transform-box: view-box;
       transform-origin: 125px 125px;
       transform: scale(2);
-    }
-    #splash.entering #sx-star {
-      animation: starShrink var(--d2) var(--ease4) var(--d1) both;
-    }
-    @keyframes starShrink {
-      from { transform: scale(var(--star-big)); opacity: 1; }
-      to   { transform: scale(2);    opacity: 1; }
     }
     /* חלקי המגן: וקטור כיוון (משמש גם להרכבה בכניסה וגם לפיזור ביציאה) וסדר עם כיוון השעון */
     #splash #sx-sp0 { --vx: 0px;   --vy: -75px; }
@@ -1284,21 +1321,7 @@ body.sx .sxbg{display:block}body:not(:has(main.main)) .sxbg,body:has(main.hm) .s
     #splash #sx-sp4 { --vx: -65px; --vy: 37.5px; }
     #splash #sx-sp5 { --vx: -65px; --vy: -37.5px; }
     /* שלב 1: כל 6 חלקי המגן נורים יחד (סימטרי) מבחוץ למרכז ומתנגשים בו */
-    #splash.entering .star-piece {
-      animation: pieceIn calc(var(--d1) * 0.6) cubic-bezier(0.22, 1, 0.36, 1) 0s both;
-    }
-    @keyframes pieceIn {
-      0%   { transform: translate(calc(var(--vx) * 0.6), calc(var(--vy) * 0.6)); opacity: 0; }
-      60%  { opacity: 1; }
-      100% { transform: translate(0, 0); opacity: 1; }
-    }
     /* גלי הדף בעת ההתנגשות */
-    #splash .shock { fill: none; stroke: #dc2626; stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
-    #splash.entering .shock { animation: shockwave calc(var(--d1) * 0.45) cubic-bezier(0.1, 0.6, 0.3, 1) calc(var(--d1) * 0.6) forwards; }
-    @keyframes shockwave {
-      from { transform: scale(0.9); opacity: 0.4; }
-      to   { transform: scale(1.3);  opacity: 0; }
-    }
     /* סדר החלקים עם כיוון השעון (מהכהה) */
     #splash #sx-tr { --i: 0; --cx: 48.93; --cy: -84.76; }
     #splash #sx-r { --i: 1; --cx: 85.02; --cy: 0; }
@@ -1306,22 +1329,11 @@ body.sx .sxbg{display:block}body:not(:has(main.main)) .sxbg,body:has(main.hm) .s
     #splash #sx-bl { --i: 3; --cx: -48.93; --cy: 84.76; }
     #splash #sx-l { --i: 4; --cx: -85.02; --cy: 0; }
     #splash #sx-tl { --i: 5; --cx: -48.93; --cy: -84.76; }
-    /* בנייה + טעינה = אנימציה אחת רציפה (לא מתחלפת באמצע):
-       כל חלק "נדלק" לפי הסדר עם כיוון השעון וממשיך ישר לאותו מחזור בלולאה */
-    #splash.entering polygon,
-    #splash.loading polygon {
-      opacity: 0;
-      animation: tileWave calc(var(--gap) * 6) linear calc(var(--logo-start) + var(--gap) * var(--i)) infinite forwards;
-    }
-    @keyframes tileWave {
-      0%   { opacity: 0.06; }
-      65%  { opacity: 1; }
-      90%  { opacity: 1; }
-      100% { opacity: 0.06; }
-    }
     /* שלב 4א: "הכנה" קצרה לפני היציאה: התכווצות קלה ורעד עדין, ואז שחרור */
     #splash.bracing polygon { transition: opacity calc(0.25s * var(--slow-step4)) ease; }
-    #splash.bracing .logo-svg { animation: brace calc(0.42s * var(--slow-step4)) ease-in-out forwards; }
+    #splash .lift { position: absolute; z-index: 1; pointer-events: none; inset: 0; margin: auto; width: var(--logo-size); height: var(--logo-size); }
+    #splash .lift svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; will-change: transform, opacity; }
+    #splash.bracing .logo-svg, #splash.bracing .lift { animation: brace calc(0.42s * var(--slow-step4)) ease-in-out forwards; }
     #splash.opening .logo-svg { animation: release calc(0.5s * var(--slow-step4)) cubic-bezier(0.2, 1, 0.3, 1) both; }
     @keyframes brace {
       0%   { transform: translate(0, 0) scale(1); }
@@ -1337,30 +1349,11 @@ body.sx .sxbg{display:block}body:not(:has(main.main)) .sxbg,body:has(main.hm) .s
       from { transform: scale(0.95); }
       to   { transform: scale(1); }
     }
-    /* שלב 4: יציאה. חלקי הלוגו בזוויות 0/60/120..., חלקי המגן באמצע: 30/90/150... */
-    #splash.opening polygon,
-    #splash.opening #sx-star {
-      transition: transform var(--d5) var(--ease5), opacity calc(var(--d5) * 0.25) ease-in calc(var(--d5) * 0.75);
-      opacity: 0;   /* נשאר גלוי עד ~75% מהיציאה ואז נמוג, כשהרסיסים כבר ענקיים */
-    }
-    /* פיצוץ: כל הרסיסים (6 חלקי הלוגו + מגן הדוד) מוגדלים סביב אותה נקודה, מרכז הלוגו,
-       ולכן כולם מתרחקים ממנו רדיאלית, באותו יחס, ומתגדלים יחד */
-    #splash.opening polygon { transform-box: fill-box; transform-origin: center; transform: translate(calc(var(--cx) * (var(--F) - 1) * 1px), calc(var(--cy) * (var(--F) - 1) * 1px)) scale(var(--G)); }   /* מרכז הרסיס מתרחק פי F מהמרכז (כמו קודם), והרסיס עצמו גדל רק פי G */
-    #splash.opening #sx-star { transform: scale(calc(2 * var(--F))); }   /* המגן נח על סקאלה 2, לכן 2 * F */
-    /* חלקי המגן עצמם נפרדים זה מזה החוצה לאורך וקטור הכיוון שלהם (מרכז-רדיאלי, אותו מרחק לכולם) ואז הקבוצה כולה מוגדלת */
-    #splash.opening .star-piece { transform-box: fill-box; transform-origin: center; transform: translate(calc(var(--vx) * 0.35), calc(var(--vy) * 0.35)) scale(calc(var(--G) / var(--F))); transition: transform var(--d5) var(--ease5); }
+    /* שלב 4: יציאה. כל רסיס הופך לשכבה נפרדת (ראו flyOut) שנעה על ה-GPU, כך שעומס באפליקציה לא תוקע אותה */
+    #splash.lite.opening .bg-blue { transform: none; }
+    #splash .shard { position: absolute; z-index: 1; overflow: visible; will-change: transform, opacity; }
     /* לפני ההתחלה הלוגו מוסתר; בהמתנה לאפליקציה תנועה שמתחילה מלוגו מלא */
     #splash.pre polygon, #splash.pre #sx-star { opacity: 0; }
-    /* המתנה אחרי אנימציות 4,5: המשושים "נושמים" בגל החוצה וחזרה */
-    #splash.loading.w-breath polygon { opacity: 1; animation: tileBreath 1.8s ease-in-out calc(var(--i) * 0.15s) infinite; }
-    @keyframes tileBreath { 0%, 60%, 100% { transform: translate(0, 0); } 30% { transform: translate(calc(var(--cx) * 0.13px), calc(var(--cy) * 0.13px)); } }
-    /* המתנה אחרי אנימציות 8,9: דופק במגן הדוד, וגל שמדליק את המשושים */
-    #splash.loading.w-pulse #sx-star { animation: starBeat 1.5s ease-in-out infinite; }
-    #splash.loading.w-pulse .shock { animation: beatRing 1.5s ease-out infinite; }
-    #splash.loading.w-pulse polygon { opacity: 1; animation: tileBeat 1.5s ease-in-out infinite; }
-    @keyframes starBeat { 0%, 45%, 100% { transform: scale(2); } 12% { transform: scale(2.4); } 24% { transform: scale(2.05); } 34% { transform: scale(2.22); } }
-    @keyframes beatRing { 0% { transform: scale(0.3); opacity: 0; } 12% { opacity: 0.7; } 70%, 100% { transform: scale(1.15); opacity: 0; } }
-    @keyframes tileBeat { 0%, 60%, 100% { opacity: 1; } 12% { opacity: 0.35; } 35% { opacity: 1; } }
 </style>
 
 <div id="splash" aria-hidden="true">
@@ -1373,8 +1366,6 @@ body.sx .sxbg{display:block}body:not(:has(main.main)) .sxbg,body:has(main.hm) .s
       <polygon id="sx-br" fill="#5E89B1" points="145.772,250 125,214.022 150.698,169.511 202.095,169.511 222.867,205.489 171.470,205.489"/>
       <polygon id="sx-bl" fill="#96ADC5" points="27.133,205.489 47.905,169.511 99.302,169.511 125,214.022 104.228,250 78.530,205.489"/>
       <polygon id="sx-l"  fill="#C4CFD9" points="6.361,80.489 47.905,80.489 73.603,125 47.905,169.511 6.361,169.511 32.059,125"/>
-
-      <circle class="shock" cx="125" cy="125" r="140"/>
 
       <g id="sx-star">
         <g id="sx-sp0" class="star-piece" fill="#dc2626"><path d="M132.51 112.51L125.00 99.50L125.00 91.00L135.01 108.34ZM125.00 99.50L117.49 112.51L114.99 108.34L125.00 91.00ZM132.66 112.25L117.34 112.25L114.79 108.00L135.21 108.00Z"/></g>
@@ -1399,13 +1390,63 @@ body.sx .sxbg{display:block}body:not(:has(main.main)) .sxbg,body:has(main.hm) .s
 
       let entranceTimer = null, maxTimer = null, braceTimer = null;
       let entranceDone = false, isAppReady = false, exited = false;
+      const LITE = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+      if (LITE) splash.classList.add('lite');
 
       const slow = (name) => parseFloat(getComputedStyle(splash).getPropertyValue(name)) || 1;
+
+      // כל חלק בלוגו ומגן הדוד הם שכבה נפרדת מתחילת הספלאש: הפתיחה וההמתנה מזיזות שכבות שלמות (GPU) ולא צורות בתוך SVG אחד
+      let lift = null;
+      function buildLayers() {
+        const logoEl = splash.querySelector('.logo-svg'), starEl = document.getElementById('sx-star');
+        const NS = 'http://www.w3.org/2000/svg';
+        const box = document.createElement('div');
+        box.className = 'lift';
+        const layer = (src, css) => {
+          const svg = document.createElementNS(NS, 'svg'), el = src.cloneNode(true);
+          svg.setAttribute('viewBox', '0 0 250 250');
+          el.removeAttribute('id'); el.style.cssText = 'animation:none;opacity:1;' + css;
+          svg.append(el); box.append(svg);
+          src.style.animation = 'none'; src.style.visibility = 'hidden';
+          return { svg, el, src };
+        };
+        const tiles = [...splash.querySelectorAll('.logo-svg > polygon')].map(p => {
+          const t = layer(p, ''), b = p.getBBox();
+          t.svg.style.transformOrigin = `${(b.x + b.width / 2) / 2.5}% ${(b.y + b.height / 2) / 2.5}%`;   // כל חלק מסתובב סביב המרכז שלו
+          return t;
+        });
+        const star = layer(starEl, 'transform:scale(2);transform-origin:125px 125px');
+        logoEl.after(box);
+        lift = { box, tiles, star, u: box.clientWidth / 250 };
+      }
+      // ההמתנה. breath: גל רצוף, כל חלק מתחיל צעד אחד אחרי קודמו והמחזור הוא בדיוק 6 צעדים, בלי הפסקה בין סיבוב לסיבוב.
+      // pulse: המגן פועם, וכל פעימה מעיפה את כל החלקים שמסביבו החוצה
+      function startWave(breath) {
+        const STEP = 220, D = breath ? STEP * 6 : 1150, io = 'ease-in-out', rest = 'translate3d(0,0,0)';
+        lift.tiles.forEach(({ svg, src }) => {
+          const cs = getComputedStyle(src), v = n => parseFloat(cs.getPropertyValue(n)) || 0;
+          const out = k => `translate3d(${v('--cx') * k * lift.u}px,${v('--cy') * k * lift.u}px,0)`;
+          if (breath) svg.animate([{ transform: rest, easing: io }, { transform: out(.13), offset: 1 / 6, easing: io }, { transform: rest, offset: 1 / 3 }, { transform: rest }], { duration: D, delay: v('--i') * STEP, iterations: Infinity });
+          else svg.animate([{ transform: rest, easing: 'cubic-bezier(.15,.7,.3,1)' }, { transform: out(.2), offset: .2, easing: io }, { transform: out(-.02), offset: .7, easing: io }, { transform: rest }], { duration: D, delay: 90, iterations: Infinity });   // 90ms: ההדף מגיע רגע אחרי שהמגן מתנפח
+        });
+        if (!breath) lift.star.svg.animate([{ transform: 'scale(1)', easing: 'cubic-bezier(.2,.8,.3,1)' }, { transform: 'scale(1.26)', offset: .16, easing: io }, { transform: 'scale(.97)', offset: .55, easing: io }, { transform: 'scale(1)' }], { duration: D, iterations: Infinity });
+      }
+      // לפני היציאה: כל שכבה חוזרת בעדינות מהמקום שבו היא נמצאת אל המנוחה
+      function settleLift() {
+        if (!lift) return;
+        lift.tiles.forEach(t => { t.el.getAnimations().forEach(a => a.cancel()); });
+        [...lift.box.children].forEach(svg => {
+          const cs = getComputedStyle(svg), from = { transform: cs.transform, opacity: cs.opacity };
+          svg.getAnimations().forEach(a => a.cancel());
+          svg.animate([from, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'ease-out' });
+        });
+      }
 
       function tryExit() {
         if (exited || !isAppReady || !entranceDone) return;
         exited = true;
         clearTimeout(maxTimer);
+        settleLift();
 
         // מקבע את המצב הנוכחי ומנתק keyframes
         animated.forEach(el => {
@@ -1417,21 +1458,85 @@ body.sx .sxbg{display:block}body:not(:has(main.main)) .sxbg,body:has(main.hm) .s
         splash.classList.remove('entering', 'loading');
         void splash.offsetWidth;
 
-        // הכנה קצרה (התכווצות + רעד), אחר כך יציאה
-        splash.classList.add('bracing');
-        splash.querySelectorAll('polygon').forEach(el => { el.style.opacity = '1'; });
+        whenCalm(() => {
+          // הכנה קצרה (התכווצות + רעד), אחר כך יציאה
+          splash.classList.add('bracing');
+          splash.querySelectorAll('polygon').forEach(el => { el.style.opacity = '1'; });
+          requestAnimationFrame(buildShards);
+          braceTimer = setTimeout(flyOut, 420 * slow('--slow-step4'));
+        });
+      }
 
-        braceTimer = setTimeout(() => {
-          animated.forEach(el => { el.style.transform = el.style.opacity = ''; });
-          splash.classList.remove('bracing');
-          splash.classList.add('opening');
+      // ממתין שהאפליקציה תסיים לצייר (3 פריימים חלקים ברצף), ולכל היותר 0.7 שניות
+      function whenCalm(done) {
+        const t0 = performance.now();
+        let last = t0, good = 0, fired = false;
+        const go = () => { if (!fired) { fired = true; done(); } };
+        const tick = t => {
+          good = t - last < 50 ? good + 1 : 0;
+          last = t;
+          if (good >= 3 || t - t0 > 1500) go(); else requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+        setTimeout(go, 1800);   // גם כשאין פריימים (הלשונית ברקע)
+      }
 
-          // הסרה מה-DOM בסיום היציאה
-          setTimeout(() => {
-            splash.remove();
-            document.dispatchEvent(new CustomEvent('splash:done'));
-          }, 1100 * slow('--slow-step4'));
-        }, 420 * slow('--slow-step4'));
+      // הפיצוץ: כל רסיס מתרחק ממרכז הלוגו (פי F) וגדל (פי G), כ-<svg> עצמאי שמונפש ב-transform/opacity בלבד
+      let prepared = null;
+      function buildShards() {
+        if (prepared) return prepared;
+        const logoEl = splash.querySelector('.logo-svg');
+        const box = logoEl.getBoundingClientRect(), host = splash.getBoundingClientRect();
+        const u = logoEl.clientWidth ? logoEl.clientWidth / 250 : box.width / 250;
+        const ox = box.left + box.width / 2 - host.left, oy = box.top + box.height / 2 - host.top;
+        const num = (el, name) => parseFloat(getComputedStyle(el).getPropertyValue(name)) || 0;
+        const F = num(splash, '--F') || 10, G = num(splash, '--G') || 4;
+        const D = 1000 * slow('--slow-step4'), K = LITE ? 1.5 : 2, S0 = 0.95;   // K: רזולוציית הציור של הרסיס · S0: הכיווץ שבסוף ההכנה
+        const shards = [];
+        const add = (src, fill, scale, sx, sy, ex, ey, deep) => {   // sx,sy → ex,ey: מרכז הרסיס ביחידות הלוגו, יחסית למרכז
+          const b = src.getBBox(), w = b.width * scale * u * K, h = b.height * scale * u * K;
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), shape = src.cloneNode(!!deep);
+          shape.removeAttribute('id'); shape.removeAttribute('style');
+          svg.setAttribute('class', 'shard'); svg.setAttribute('viewBox', `${b.x} ${b.y} ${b.width} ${b.height}`);
+          svg.setAttribute('fill', fill);
+          svg.style.cssText = `width:${w}px;height:${h}px;left:${ox - w / 2}px;top:${oy - h / 2}px`;
+          svg.append(shape);
+          shards.push({ svg, from: `translate3d(${sx * S0 * u}px,${sy * S0 * u}px,0) scale(${S0 / K})`, to: `translate3d(${ex * u}px,${ey * u}px,0) scale(${G / K})` });
+        };
+        splash.querySelectorAll('.logo-svg > polygon').forEach(p => {
+          const b = p.getBBox(), x = b.x + b.width / 2 - 125, y = b.y + b.height / 2 - 125;
+          add(p, p.getAttribute('fill'), 1, x, y, x + num(p, '--cx') * (F - 1), y + num(p, '--cy') * (F - 1));
+        });
+        splash.querySelectorAll('.logo-svg .star-piece').forEach(g => g.querySelectorAll('path').forEach(path => {
+          const b = g.getBBox(), c = path.getBBox();   // כל חלקי המגן של אותו כיוון נעים יחד
+          const gx = b.x + b.width / 2 - 125, gy = b.y + b.height / 2 - 125, dx = c.x + c.width / 2 - 125 - gx, dy = c.y + c.height / 2 - 125 - gy;
+          add(path, g.getAttribute('fill'), 2, 2 * (gx + dx), 2 * (gy + dy), 2 * F * (gx + num(g, '--vx') * 0.35) + 2 * G * dx, 2 * F * (gy + num(g, '--vy') * 0.35) + 2 * G * dy);
+        }));
+
+        shards.forEach(o => { o.svg.style.transform = o.from; o.svg.style.opacity = '0.001'; splash.append(o.svg); });
+        return prepared = { shards, D, logoEl };
+      }
+
+      function flyOut() {
+        const { shards, D, logoEl } = buildShards();
+        let gone = false;
+        const finish = () => {   // הסרה מה-DOM רק כשהאנימציה באמת הסתיימה
+          if (gone) return;
+          gone = true;
+          splash.remove();
+          document.dispatchEvent(new CustomEvent('splash:done'));
+        };
+        shards.forEach(o => { o.svg.style.opacity = '1'; });
+        logoEl.style.opacity = '0';
+        lift?.box.remove();
+        splash.classList.remove('bracing');
+        splash.classList.add('opening');
+        const runs = shards.flatMap(o => [
+          o.svg.animate([{ transform: o.from }, { transform: o.to }], { duration: D, easing: 'cubic-bezier(.45,.05,.8,.55)', fill: 'forwards' }),
+          o.svg.animate([{ opacity: 1 }, { opacity: 1, offset: .75, easing: 'ease-in' }, { opacity: 0 }], { duration: D, fill: 'forwards' })
+        ]);
+        Promise.all(runs.map(r => r.finished)).then(finish, finish);
+        setTimeout(finish, D + 2500);   // רשת ביטחון
       }
 
       // לקריאה מהאפליקציה כשהיא יודעת מה להציג: window.setSplashAppReady(true)
@@ -1441,19 +1546,18 @@ body.sx .sxbg{display:block}body:not(:has(main.main)) .sxbg,body:has(main.hm) .s
       };
 
       // 4 אנימציות פתיחה, אחת אקראית בכל פתיחה (בלי לחזור על הקודמת)
-      const polys = [...splash.querySelectorAll('polygon')], star = document.getElementById('sx-star');
       const C = [[-49,-85],[49,-85],[85,0],[49,85],[-49,85],[-85,0]]; // לפי סדר המשושים ב-SVG
       const E = 'cubic-bezier(.22,1,.36,1)', B = 'cubic-bezier(.34,1.4,.64,1)';
       const an = (el, k, duration, delay = 0, easing = E) => el.animate(k, { duration, delay, easing, fill: 'backwards' });
-      const starIn = (delay, from = 'scale(.6) rotate(-60deg)') => an(star, [{ opacity: 0, transform: from }, { opacity: 1, transform: 'scale(2)' }], 750, delay, B);
+      const starIn = (delay, from = 'scale(.3) rotate(-60deg)') => an(lift.star.svg, [{ opacity: 0, transform: from }, { opacity: 1, transform: 'none' }], 750, delay, B);
       const INTRO = [
         () => { // סיבוב נעילה
-          an(splash.querySelector('.logo-svg'), [{ opacity: 0, transform: 'rotate(-120deg) scale(.6)' }, { opacity: 1, transform: 'none' }], 1650);
-          an(star, [{ transform: 'scale(2) rotate(120deg)' }, { transform: 'scale(2) rotate(0deg)' }], 1650);
+          an(lift.box, [{ opacity: 0, transform: 'rotate(-120deg) scale(.6)' }, { opacity: 1, transform: 'none' }], 1650);
+          an(lift.star.svg, [{ transform: 'rotate(120deg)' }, { transform: 'rotate(0deg)' }], 1650);
           return 1650;
         },
         () => { // קווי מתאר
-          polys.forEach((p, i) => {
+          lift.tiles.forEach(({ el: p }, i) => {
             p.setAttribute('pathLength', 1);
             const line = { stroke: p.getAttribute('fill'), strokeWidth: 2, strokeDasharray: 1 };
             an(p, [{ ...line, strokeDashoffset: 1, fillOpacity: 0 }, { ...line, strokeDashoffset: 0, fillOpacity: 0, offset: .65 }, { ...line, strokeDashoffset: 0, fillOpacity: 1 }], 1650, i * 75, 'ease-in-out');
@@ -1462,13 +1566,13 @@ body.sx .sxbg{display:block}body:not(:has(main.main)) .sxbg,body:has(main.hm) .s
           return 2175;
         },
         () => { // זוגות ממול
-          polys.forEach((p, i) => an(p, [{ opacity: 0, transform: `translate(${-C[i][0] / 2}px,${-C[i][1] / 2}px) rotate(60deg)` }, { opacity: 1, transform: 'none' }], 975, (i % 3) * 255));
+          lift.tiles.forEach(({ svg }, i) => an(svg, [{ opacity: 0, transform: `translate(${-C[i][0] / 2 * lift.u}px,${-C[i][1] / 2 * lift.u}px) rotate(60deg)` }, { opacity: 1, transform: 'none' }], 975, (i % 3) * 255));
           starIn(1050);
           return 1800;
         },
         () => { // גל מלמטה
-          polys.forEach((p, i) => an(p, [{ opacity: 0, transform: 'translateY(70px)' }, { opacity: 1, transform: 'none' }], 900, C[i][1] < 0 ? 330 : C[i][1] ? 0 : 165, B));
-          starIn(780, 'translateY(40px) scale(2)');
+          lift.tiles.forEach(({ svg }, i) => an(svg, [{ opacity: 0, transform: `translateY(${70 * lift.u}px)` }, { opacity: 1, transform: 'none' }], 900, C[i][1] < 0 ? 330 : C[i][1] ? 0 : 165, B));
+          starIn(780, `translateY(${40 * lift.u}px)`);
           return 1530;
         }
       ];
@@ -1476,6 +1580,7 @@ body.sx .sxbg{display:block}body:not(:has(main.main)) .sxbg,body:has(main.hm) .s
       try { last = Number(localStorage.getItem('spAnim') ?? -1); } catch {}
       let pick = Math.floor(Math.random() * INTRO.length);
       if (pick === last) pick = (pick + 1) % INTRO.length;
+      if (LITE && pick === 1) pick = 2;   // אנימציית קווי המתאר מציירת מחדש בכל פריים
       try { localStorage.setItem('spAnim', pick); } catch {}
 
       // מתחילים רק כשהדף סיים להיטען (או אחרי 1.5 שניות ברשת איטית) ואחרי ציור ראשון
@@ -1486,11 +1591,13 @@ body.sx .sxbg{display:block}body:not(:has(main.main)) .sxbg,body:has(main.hm) .s
         started = true;
         requestAnimationFrame(() => requestAnimationFrame(() => {
           splash.classList.remove('pre');
+          buildLayers();
           const ms = INTRO[pick]();
           an(splash.querySelector('.bg-blue'), [{ opacity: 0 }, { opacity: .9 }], ms);
           entranceTimer = setTimeout(() => {
             entranceDone = true;
             splash.classList.add('loading', pick < 2 ? 'w-breath' : 'w-pulse');
+            if (!isAppReady) startWave(pick < 2);
             tryExit();
           }, ms);
         }));
@@ -1510,7 +1617,33 @@ body.sx .sxbg{display:block}body:not(:has(main.main)) .sxbg,body:has(main.hm) .s
 })();
 </script>
 
-<div id="app"></div>
+<div id="app">
+  <!-- shown until the app draws its first screen (slow network): pure HTML/CSS, needs no script or Firebase -->
+  <style>
+    .boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;direction:rtl;color:var(--mut,#5d6b7c)}
+    .boot .mark{position:relative;width:76px;height:76px}
+    .boot .mark i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(24,102,155,.14);border-top-color:var(--br,#18669B);animation:bootspin 1.1s cubic-bezier(.5,.15,.5,.85) infinite}
+    .boot .mark svg{position:absolute;inset:22px;width:32px;height:32px;overflow:visible;color:var(--br,#18669B);opacity:0;animation:bootin .5s ease-out .4s forwards}
+    .boot .shk{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;transform:translateY(-3px);animation:bootlock .35s cubic-bezier(.3,1.5,.6,1) .95s forwards}
+    .boot .say{display:grid;margin-top:22px;font-weight:600;font-size:1.05rem}
+    .boot .say span{grid-area:1/1}
+    .boot .say .a{animation:bootout .3s ease .1s forwards}
+    .boot .say .b{color:var(--tx,#0f1b2d);opacity:0;animation:bootin .5s ease-out .4s forwards}
+    .boot .slow{position:absolute;left:20px;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));max-width:360px;margin:auto;display:flex;flex-direction:column;gap:12px;font-size:.88rem;opacity:0;visibility:hidden;animation:bootin .45s cubic-bezier(.2,.8,.2,1) 5s forwards}
+    .boot button{width:100%;min-height:52px;border:0;border-radius:999px;background:#054775;color:#fff;font:inherit;font-size:1rem;font-weight:700;cursor:pointer}
+    /* nothing is drawn or animated while the splash covers the screen; the splash leaves this visible only after ~10s of waiting */
+    body:has(#splash:not(.opening)) .boot{display:none}
+    @keyframes bootspin{to{transform:rotate(1turn)}}
+    @keyframes bootin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none;visibility:visible}}
+    @keyframes bootout{to{opacity:0}}
+    @keyframes bootlock{to{transform:none}}
+  </style>
+  <div class="boot" role="status">
+    <div class="mark"><i></i><svg viewBox="0 0 32 32" aria-hidden="true"><path class="shk" d="M10 15v-4.5a6 6 0 0 1 12 0V15"/><rect x="5" y="14" width="22" height="16" rx="5" fill="currentColor"/><path d="M16 20v4" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+    <div class="say"><span class="a">טוען…</span><span class="b">יוצר חיבור מאובטח</span></div>
+    <div class="slow"><span>החיבור איטי, הטעינה נמשכת.</span><button type="button" onclick="location.reload()">ניסיון נוסף</button></div>
+  </div>
+</div>
 <script>
 /* global guard: native append/prepend/replaceChildren/before/after turn null / undefined / false into the TEXT "null" / "undefined" / "false"; skip those values instead (h() already did this) */
 (function () {
@@ -1565,6 +1698,7 @@ const h = (tag, attrs = {}, ...kids) => {
   el.append(...kids.flat().filter(c => c != null && c !== false));
   return el;
 };
+const ttl = (icon, text) => h("h2", { class: "ttl" }, h("span", { class: "dic" }, ico(icon)), text);   // sheet title, same look as the dialog headers
 const $app = document.getElementById("app");
 const show = (...nodes) => $app.replaceChildren(...nodes);
 /* modal open (.back): a touch move that the modal's own content cannot scroll (a centered dialog, a short sheet, or a list already at its end) must not scroll the page behind it */
@@ -1727,6 +1861,9 @@ const busy = (btn, on) => {
   if (on) { btn.setAttribute("aria-busy", "true"); btn.prepend(h("span", { class: "bsy" }, spinner(20))); } else btn.removeAttribute("aria-busy");
 };
 const ini = n => String(n || "?").trim().split(/\s+/).slice(0, 2).map(w => w[0]).join("");
+const skel = (n = 4) => h("div", { class: "skl", role: "status", "aria-label": "טוען" }, ...Array.from({ length: n }, (_, i) => h("div", { class: "skc", style: "--d:" + i }, h("i"), h("i"), h("i"))));
+// very weak Android phones only: up to 2GB memory (or, where the browser doesn't say, up to 2 cores). iPhone, iPad and computers never match
+if (/Android/i.test(navigator.userAgent) && (navigator.deviceMemory ? navigator.deviceMemory <= 2 : (navigator.hardwareConcurrency || 8) <= 2)) document.documentElement.classList.add("lite");
 const toast = (t, ms = 2400) => { const e = h("div", { class: "toast", role: "status" }, t); document.body.append(e); setTimeout(() => e.remove(), ms); };
 
 if (!FIREBASE_CONFIG.projectId) {
@@ -1737,6 +1874,27 @@ if (!FIREBASE_CONFIG.projectId) {
   const app = initializeApp(FIREBASE_CONFIG);
   const auth = getAuth(app);
   const RST = (() => { try { const t = +localStorage.getItem("fsRest"); return t > 0 && Date.now() - t < 2592e5; } catch { return false; } })();   // (valid for 3 days) backup mode (volunteers only): plain REST requests instead of the Firestore stream, switched on automatically when both the direct and the proxy connection fail; re-tried every 24h
+/* connection banner, all connection modes (incl. REST, which has no live listeners). It is shown only when the site itself really does not answer:
+   the browser's offline event / a failed request only triggers a check, never the banner by itself. The check asks the static host (no database reads) */
+let offBar = null, netBusy = false, netTimer = 0;
+const netPing = async () => {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 6000);
+  try { await fetch("/?ping=" + Date.now(), { method: "HEAD", cache: "no-store", signal: c.signal }); return true; } catch { return false; } finally { clearTimeout(t); }
+};
+const netState = async () => {
+  clearTimeout(netTimer);
+  if (netBusy || document.hidden) return;   // nothing in the background
+  netBusy = true;
+  let up = await netPing();
+  if (!up && !offBar) { await new Promise(r => setTimeout(r, 2500)); up = await netPing(); }   // a short blip does not count
+  netBusy = false;
+  if (up) { if (offBar) { offBar.remove(); offBar = null; toast("החיבור חזר"); } return; }
+  if (!offBar) { offBar = h("div", { class: "offb", role: "alert" }, "אין חיבור לאינטרנט"); document.body.append(offBar); }
+  netTimer = setTimeout(netState, 15000);   // while the banner is up, look again
+};
+for (const ev of ["online", "offline", "net:fail"]) window.addEventListener(ev, netState);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && (offBar || !navigator.onLine)) netState(); });
+setTimeout(() => { if (!navigator.onLine) netState(); }, 0);
   const db = RST ? { rest: true } : initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }), experimentalForceLongPolling: true, ...(PX ? { host: PX_HOST, ssl: true } : {}) });   // PX: Cloudflare Worker proxy, enabled automatically when direct Firestore is unreachable. plain long-polling: works where a VPN / filter / proxy blocks the WebChannel stream
   /* REST-ADAPTER-BEGIN */
   const R_NAME = `projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents/`, R_BASE = `https://firestore.googleapis.com/v1/${R_NAME.slice(0, -1)}`;
@@ -1746,7 +1904,7 @@ if (!FIREBASE_CONFIG.projectId) {
     try {
       const tk = await auth.currentUser.getIdToken();
       r = await fetch(url, { ...init, headers: { "Content-Type": "application/json", Authorization: "Bearer " + tk }, cache: "no-store" });
-    } catch (e) { const er = new Error(String(e?.message || e)); er.code = e?.code || "unavailable"; throw er; }
+    } catch (e) { window.dispatchEvent(new Event("net:fail")); const er = new Error(String(e?.message || e)); er.code = e?.code || "unavailable"; throw er; }
     if (r.status === 401 && retry) { try { await auth.currentUser.getIdToken(true); } catch {} return rFetch(url, init, false); }
     if (r.ok) return r.json();
     let b = null; try { b = await r.json(); } catch {}
@@ -1859,6 +2017,7 @@ if (!FIREBASE_CONFIG.projectId) {
   const mem = new Map();
   let histC = null;   // personal history cache { t, m }
   let lastRefresh = 0, backoffUntil = 0;
+  let lastData = Date.now();   // last time month data actually arrived from the server
   const canRefresh = () => { const n = Date.now(); if (n - lastRefresh < REFRESH_MIN_MS) return false; lastRefresh = n; return true; };
   const now0 = new Date();
   let cur = { y: now0.getFullYear(), m: now0.getMonth() };
@@ -2023,19 +2182,26 @@ if (!FIREBASE_CONFIG.projectId) {
 
   /* ---------- month data (cache + TTL + backoff, no listeners) ---------- */
   const nowYM = () => { const d = new Date(); return d.getFullYear() * 12 + d.getMonth(); };
+  const monthReq = new Map();   // month reads still on their way
   async function getMonth(id, ym, force) {
     const hit = mem.get(id), past = ym < nowYM();
     if (hit && !force && (past || Date.now() - hit.t < MONTH_TTL_MS)) return hit;
     if (hit && Date.now() < backoffUntil) return { ...hit, stale: true };
-    try {
-      const s = await getDoc(doc(db, NS, GROUP, "months", id));
-      const e = { t: Date.now(), v: s.exists() ? s.data() : null };
-      mem.set(id, e); return e;
-    } catch (err) {
-      backoffUntil = Date.now() + BACKOFF_MS;
-      if (hit) return { ...hit, stale: true };
-      throw err;
-    }
+    const key = GROUP + "/" + id;
+    if (monthReq.has(key)) return monthReq.get(key);   // two parts of a screen asking for the same month together: one read
+    const req = (async () => {
+      try {
+        const s = await getDoc(doc(db, NS, GROUP, "months", id));
+        const e = { t: Date.now(), v: s.exists() ? s.data() : null };
+        mem.set(id, e); lastData = Date.now(); return e;
+      } catch (err) {
+        backoffUntil = Date.now() + BACKOFF_MS;
+        if (hit) return { ...hit, stale: true };
+        throw err;
+      } finally { monthReq.delete(key); }
+    })();
+    monthReq.set(key, req);
+    return req;
   }
 
   /* register / change / cancel on ONE shift. half: "a" | "b" | "ab" | null (cancel).
@@ -2260,7 +2426,7 @@ const sysLoad = async force => {   // background check for admins: ONE read of t
     const row = (u, dead) => h("div", { class: "ar" + (dead ? " dead" : "") }, h("b", {}, u.title || u.id), h("small", {}, [u.on ? "מתאריך " + u.on : "ללא תאריך", roles(u), u.demo ? "עם אנימציה" : "טקסט", dead ? "פג לפני " + (u.age - a.ttl) + " ימים" : u.left == null ? "ללא תפוגה" : "נשארו " + u.left + " ימים"].join(" · ")));
     const txt = a.dead.map(u => [u.id, u.title, u.on || "", roles(u)].join(" | ")).join("\n");
     const body = h("div", { class: "sheet audit", role: "dialog", "aria-modal": "true" }, h("div", { class: "grab" }),
-      h("div", { class: "row" }, h("h2", {}, "בדיקת עדכונים"), h("button", { class: "x", "aria-label": "סגירה", onclick: close }, ico("x"))),
+      h("div", { class: "row" }, ttl("bell", "בדיקת עדכונים"), h("button", { class: "x", "aria-label": "סגירה", onclick: close }, ico("x"))),
       h("p", { class: "mut sm" }, `עדכון מוצג ${a.ttl} ימים מתאריכו, גם למי שהצטרף אחריו. פעילים: ${a.live.length} · פגי תוקף: ${a.dead.length}`),
       h("h3", {}, "פגי תוקף (כבר לא מוצגים)"), ...(a.dead.length ? a.dead.map(u => row(u, true)) : [h("p", { class: "mut sm" }, "אין")]),
       a.dead.length ? h("button", { class: "btn ghost", onclick: () => navigator.clipboard?.writeText(txt).then(() => toast("הועתק"), () => toast("ההעתקה נכשלה")) }, "העתקת רשימת פגי התוקף") : null,
@@ -2558,6 +2724,22 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
     if (chg) stag(main, tab === "admin" ? ":scope > div > :not(.agrid), :scope > div > .agrid > *" : ":scope > *");
   }
 
+  /* app left open for a long time: after 30 minutes with no fresh data, redraw the current data screen (which refetches).
+     Only while the app is on screen: in the background the timer returns at once, so no reads */
+  const STALE_MS = 30 * 60e3;
+  let staleTry = 0;
+  const refreshIfStale = () => {
+    const now = Date.now();
+    if (document.hidden || now - lastData < STALE_MS || now - staleTry < 5 * 60e3) return;
+    if (!member || !$app.querySelector("nav.tabs") || !["board", "gaps", "upcoming", "mine"].includes(tab)) return;
+    if (document.querySelector(".back") || document.activeElement?.matches("input, textarea, select")) return;   // never under an open window or while typing; next round
+    staleTry = now; histC = null;
+    const y = window.scrollY; shell();
+    if (y) setTimeout(() => { if (!window.scrollY) window.scrollTo(0, y); }, 700);
+  };
+  setInterval(refreshIfStale, 60e3);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshIfStale(); });
+
   /* ---------- personal history: one read of history/{uid} per view ---------- */
   /* start of shift i (0 morning 07:00, 1 evening 15:00, 2 night 23:00) of calendar day d: all three start on day d; the night ends at 07:00 of d+1 */
   const startOf = (y, m, d, i) => new Date(y, m, d, [7, 15, 23][i]).getTime();
@@ -2609,7 +2791,7 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
     const close = () => back.remove(), t = new Date();
     let range = "all", data = null;
     const RG = [["month", "החודש"], ["q", "3 חודשים"], ["all", "הכל"]];
-    const content = h("div", {}, loading());
+    const content = h("div", {}, skel());
     const paint = () => {
       if (!data) return;
       const { done, up } = data;
@@ -2631,7 +2813,7 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
           by[id].slice().reverse().map(x => h("div", { class: "hrow" }, h("span", {}, `${new Date(x.y, x.m, x.d).toLocaleDateString("he-IL", { weekday: "short" })} · ${x.d}.${x.m + 1}`), h("span", { class: "mut" }, NAMES[x.i], ...(x.h === "ab" ? [] : [" · ", hf(x.h)])))))) : [h("p", { class: "mut sm" }, "אין היסטוריה עדיין.")]));
     };
     const body = h("div", { class: "sheet", role: "dialog", "aria-modal": "true", "aria-label": "הפעילות שלי" }, h("div", { class: "grab" }),
-      h("div", { class: "row" }, h("h2", {}, "הפעילות שלי"), h("button", { class: "x", "aria-label": "סגירה", onclick: close }, ico("x"))), content);
+      h("div", { class: "row" }, ttl("cal", "הפעילות שלי"), h("button", { class: "x", "aria-label": "סגירה", onclick: close }, ico("x"))), content);
     const back = h("div", { class: "back", onclick: e => e.target === back && close() }, body); document.body.append(back); swipeClose(back, body, close);
     loadHist().then(m => { data = actSplit(m); paint(); }).catch(() => content.replaceChildren(empty("alert", "לא ניתן לטעון", "בדוק חיבור ונסה שוב.")));
   }
@@ -2950,7 +3132,7 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
 
   /* instructor ("אחות אחראית"): list of all active volunteers (the directory: one read, cached 2 min); tapping one opens his shift history (one read) */
   function openVolunteers() {
-    const close = () => back.remove(), list = h("div", { class: "list" }, loading());
+    const close = () => back.remove(), list = h("div", { class: "list" }, skel(6));
     const q = h("input", { type: "search", placeholder: "חיפוש מתנדב", autocomplete: "off", "aria-label": "חיפוש מתנדב", oninput: () => paint() }); q.style.display = "none";
     let xs = [];
     const paint = () => {
@@ -2959,15 +3141,15 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
         h("span", { class: "av" }, ini(e.n)), h("div", { class: "tx" }, h("b", {}, e.n), h("span", { class: "mut sm" }, e.ph || "")), ico("cl"))) : [empty("user", "לא נמצאו מתנדבים", "")]));
     };
     const body = h("div", { class: "sheet", role: "dialog", "aria-modal": "true" }, h("div", { class: "grab" }),
-      h("div", { class: "row" }, h("h2", {}, "מתנדבים"), h("button", { class: "x", "aria-label": "סגירה", onclick: close }, ico("x"))), q, list);
+      h("div", { class: "row" }, ttl("user", "מתנדבים"), h("button", { class: "x", "aria-label": "סגירה", onclick: close }, ico("x"))), q, list);
     const back = h("div", { class: "back", onclick: e => e.target === back && close() }, body); document.body.append(back); swipeClose(back, body, close);
     getDir().then(m => { xs = Object.entries(m).filter(([, e]) => e.st === "active" && e.role === "volunteer").sort((a, b) => String(a[1].n).localeCompare(String(b[1].n), "he")); q.style.display = xs.length < 9 ? "none" : ""; paint(); })
       .catch(() => list.replaceChildren(empty("alert", "לא ניתן לטעון", "בדוק הרשאות וחיבור.")));
   }
   function openHistory(uid, name) {          // staff view of one person: one read
-    const close = () => back.remove(), content = h("div", {}, loading());
+    const close = () => back.remove(), content = h("div", {}, skel(3));
     const body = h("div", { class: "sheet", role: "dialog", "aria-modal": "true" }, h("div", { class: "grab" }),
-      h("div", { class: "row" }, h("h2", {}, name), h("button", { class: "x", "aria-label": "סגירה", onclick: close }, ico("x"))),
+      h("div", { class: "row" }, ttl("user", name), h("button", { class: "x", "aria-label": "סגירה", onclick: close }, ico("x"))),
       h("p", { class: "mut sm" }, "מידע עזר שנרשם בעת הרשמה ושיבוץ. המקור המחייב הוא מסמכי החודשים."), content);
     const back = h("div", { class: "back", onclick: e => e.target === back && close() }, body); document.body.append(back); swipeClose(back, body, close);
     getDoc(doc(db, NS, GROUP, "history", uid)).then(sn => content.replaceChildren(...histNodes(sn.exists() ? sn.data().m : {}, null)))
@@ -3063,7 +3245,7 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
     const fade = on => [head, up, dn, lb, tgl].forEach(e => e.classList.toggle("fd", on));   // while the capsule slides, the text and buttons of the old shift fade; they refill when it lands
     const fillHead = () => {
       const z = L[idx], d = live(z) ? dOf(z) : null;
-      head.replaceChildren(h("div", { class: "geti" }, h("h2", {}, NAMES[z.i]), d && dirty(d) ? h("span", { class: "chip amber" }, "שונה") : null),
+      head.replaceChildren(h("div", { class: "geti" }, h("span", { class: "dic" }, ico("alert")), h("h2", {}, NAMES[z.i]), d && dirty(d) ? h("span", { class: "chip amber" }, "שונה") : null),
         h("p", { class: "gesb" }, dlabel(z.y, z.m, z.d), h("span", { class: "gesep" }, "·"), tr(z.st, z.st + 8 * H)));
     };
     const fillCtl = () => {
@@ -3170,46 +3352,55 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
     paint();
     return btn;
   }
-  /* "+" in the shortages tab: add a new shortage by date + shift. Whole shift is the default; halves are the secondary choice */
+  /* "+" in the shortages tab: add a new shortage by date + shift, in the look of the shortage editor: the capsule previews the shift after adding,
+     + above and − below set how many are ADDED. Whole shift is the default; "פצל משמרת" gives each half its own + / − */
   function openAddGap() {
     const H = 36e5, now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), last = new Date(now.getFullYear(), now.getMonth() + 2, 0);
     const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    let Y = today.getFullYear(), M = today.getMonth(), D = today.getDate(), shifts = [null, null, null], sel = -1, type = "ab", count = 1, push = true;
+    let Y = today.getFullYear(), M = today.getMonth(), D = today.getDate(), shifts = [null, null, null], sel = -1, split = false, push = true, saving = false;
+    const add = { a: 1, b: 1 };
     const live = i => !!shifts[i] && startMs(shifts[i]) > Date.now();
-    const err = h("p", { class: "msg", role: "alert" }), dyn = h("div", {}, loading());
-    const no = h("button", { class: "btn ghost", onclick: () => cf.remove() }, "ביטול");
+    const mins = () => ({ a: shifts[sel]?.min?.a ?? 0, b: shifts[sel]?.min?.b ?? 0 });
+    const pick = i => { sel = i; split = add.a !== add.b || (live(i) && !halvesEqual(shifts[i], mins().a, mins().b)); };   // halves that already differ open split
+    const err = h("p", { class: "msg", role: "alert" }), dyn = h("div", {}, loading()), pushBox = h("div");
+    const no = h("button", { class: "gex", type: "button", "aria-label": "סגירה", onclick: () => cf.remove() }, ico("x"));
     const ok = h("button", { class: "btn ok", disabled: true, onclick: async e => {
-      if (!live(sel)) return;
-      const btn = e.currentTarget, n = count, t = type, pu = push, k = `d${D}_s${sel + 1}`; err.textContent = ""; no.disabled = true; busy(btn, true);
+      if (!live(sel) || !(add.a + add.b) || saving) return;
+      const btn = e.currentTarget, n = { ...add }, pu = push, k = `d${D}_s${sel + 1}`, id = idOf(Y, M); err.textContent = ""; no.disabled = true; saving = true; busy(btn, true);
       try {
-        const s0 = shifts[sel] || {}, c0 = s0.cnt || {}, openNow = ["a", "b"].some(x => (t === "ab" || t === x) && Math.max(0, (s0.min?.[x] ?? 0) + n - (c0[x] ?? 0)) > Math.max(0, (s0.min?.[x] ?? 0) - (c0[x] ?? 0)));   // does this add an OPEN shortage?
-        await staffEdit(idOf(Y, M), k, s1 => needEdit(s1, t, n, pu));
+        const s0 = shifts[sel] || {}, c0 = s0.cnt || {}, openNow = ["a", "b"].some(x => Math.max(0, (s0.min?.[x] ?? 0) + n[x] - (c0[x] ?? 0)) > Math.max(0, (s0.min?.[x] ?? 0) - (c0[x] ?? 0)));   // does this add an OPEN shortage?
+        await staffEdit(id, k, s1 => needEdit(s1, "ab", n, pu));
         cf.remove(); toast(!openNow ? "החוסר נוסף, והוא מאויש על ידי מתנדבים שכבר משובצים" : pu ? "החוסר נוסף, והתראה תישלח למתנדבים" : "החוסר נוסף", !openNow || pu ? 3200 : 2400); shell();
-      } catch (er) { err.textContent = ERR[er.message] || (er?.code === "permission-denied" ? "אין הרשאה לפעולה" : "הפעולה נכשלה. רענן ונסה שוב."); busy(btn, false); no.disabled = false; }
+      } catch (er) { err.textContent = ERR[er.message] || (er?.code === "permission-denied" ? "אין הרשאה לפעולה" : "הפעולה נכשלה. רענן ונסה שוב."); saving = false; busy(btn, false); no.disabled = false; }
     } }, "הוסף חוסר");
     const di = h("input", { type: "date", min: ymd(today), max: ymd(last), value: ymd(today), onchange: () => onDate() });
     const paint = fid => {
-      const sh = shifts[sel], any = [0, 1, 2].some(live), openN = sh && live(sel) ? gapSlots(sh).open.length : 0;
-      const spl = x => Math.max(0, (sh?.cnt?.[x] ?? 0) - (sh?.min?.[x] ?? 0)), fillN = sh && live(sel) ? Math.min(count, type === "ab" ? Math.min(spl("a"), spl("b")) : spl(type)) : 0;   // registered people beyond the current requirement fill the new shortages first
-      ok.disabled = !live(sel);
-      dyn.replaceChildren(...[
-        h("div", { class: "sec2" }, "משמרת"),
-        h("div", { class: "seg s3", role: "radiogroup", "aria-label": "בחירת משמרת" }, ...[0, 1, 2].map(i => h("button", { class: "so", role: "radio", "aria-checked": String(sel === i), disabled: !live(i), "data-f": "sh" + i, onclick: () => { sel = i; paint("sh" + i); } },
-          NAMES[i].replace(/^משמרת /, ""), shifts[i] ? h("small", {}, tr(startMs(shifts[i]), startMs(shifts[i]) + 8 * H)) : null))),
-        !any ? h("p", { class: "mut sm" }, shifts.some(Boolean) ? "כל המשמרות ביום הזה כבר התחילו." : "אין משמרות בתאריך הזה. החודש עדיין לא נוצר.") : null,
-        openN ? h("p", { class: "mut sm" }, `במשמרת הזו כבר ${openN === 1 ? "יש חוסר פתוח אחד" : `יש ${openN} חוסרים פתוחים`}. החוסר החדש יתווסף אליהם.`) : null,
-        h("div", { class: "sec2" }, "סוג החוסר"),
-        h("div", { role: "radiogroup", "aria-label": "סוג החוסר" },
-          h("button", { class: "tl big", role: "radio", "aria-checked": String(type === "ab"), "data-f": "tab", onclick: () => { type = "ab"; paint("tab"); } },
-            h("span", {}, h("b", {}, "משמרת מלאה"), h("small", {}, "מתנדב אחד לכל 8 שעות המשמרת"))),
-          h("div", { class: "tl2" }, ...["a", "b"].map(x => h("button", { class: "tl", role: "radio", "aria-checked": String(type === x), "data-f": "t" + x, onclick: () => { type = x; paint("t" + x); } },
-            h("span", { class: "hf" }, HL[x]), sh ? h("small", {}, tr(startMs(sh) + (x === "a" ? 0 : 4 * H), startMs(sh) + (x === "a" ? 4 : 8) * H)) : null)))),
-        h("div", { class: "kv2", style: "border-top:0;margin-top:6px" }, h("b", {}, "כמה חוסרים להוסיף"), h("div", { class: "step" },
-          h("button", { "aria-label": "הפחת", "data-f": "cm", disabled: count <= 1, onclick: () => { count--; paint("cm"); } }, "−"), h("b", {}, String(count)),
-          h("button", { "aria-label": "הוסף", "data-f": "cp", disabled: count >= 20, onclick: () => { count++; paint("cp"); } }, "+"))),
-        h("p", { class: "mut sm", style: "margin:0" }, `יתווסף: ${count} ${count === 1 ? "חוסר" : "חוסרים"}`, type === "ab" ? null : [" · ", hf(type)]),
-        fillN ? h("p", { class: "mut sm", style: "margin:0" }, fillN === 1 ? "חוסר אחד יתמלא מיד על ידי מתנדב שכבר משובץ במשמרת." : `${fillN} חוסרים יתמלאו מיד על ידי מתנדבים שכבר משובצים במשמרת.`) : null,
-        pushSwitch(push, v => { push = v; })].filter(c => c != null && c !== false));
+      const sh = shifts[sel], any = [0, 1, 2].some(live), on = live(sel), total = add.a + add.b;
+      ok.disabled = !on || !total || saving;
+      const tiles = h("div", { class: "gash", role: "radiogroup", "aria-label": "בחירת משמרת" }, ...[0, 1, 2].map(i => h("button", { class: "gas", type: "button", role: "radio", "aria-checked": String(sel === i), disabled: !live(i), "data-f": "sh" + i, onclick: () => { pick(i); paint("sh" + i); } },
+        h("b", {}, NAMES[i].replace(/^משמרת /, "")), shifts[i] ? h("small", {}, tr(startMs(shifts[i]), startMs(shifts[i]) + 8 * H)) : null, shifts[i] ? gapCap(shifts[i]) : null)));
+      const parts = [tiles];
+      if (!any) parts.push(h("p", { class: "mut sm", style: "text-align:center" }, shifts.some(Boolean) ? "כל המשמרות ביום הזה כבר התחילו." : "אין משמרות בתאריך הזה. החודש עדיין לא נוצר."));
+      if (on) {
+        const m = mins(), ra = m.a + add.a, rb = m.b + add.b, halves = split ? ["a", "b"] : ["ab"], canMerge = split && add.a === add.b && halvesEqual(sh, ra, rb), st = startMs(sh);
+        const val = x => x === "ab" ? add.a : add[x], lab = x => x === "ab" ? "המשמרת" : HL[x];
+        const bt = (ic, x, v) => { const f = x + (v > 0 ? "p" : "m"); return h("button", { class: "gebt", type: "button", "aria-label": (v > 0 ? "הוסף חוסר: " : "הפחת חוסר: ") + lab(x), "data-f": f, disabled: v > 0 ? val(x) >= 20 : val(x) <= 0, onclick: () => { for (const k of x === "ab" ? ["a", "b"] : [x]) add[k] = Math.max(0, Math.min(20, add[k] + v)); paint(f); } }, ico(ic)); };
+        const row = (cls, kids) => h("div", { class: "gerow" + cls, style: "--n:" + halves.length }, ...kids);
+        const spare = x => Math.max(0, (sh.cnt?.[x] ?? 0) - (sh.min?.[x] ?? 0)), fill = x => Math.min(add[x], spare(x));   // registered people beyond the requirement fill new shortages first
+        const what = n => !n ? "לא יתווסף" : n === 1 ? "יתווסף חוסר אחד" : `יתווספו ${n} חוסרים`;
+        const open = Math.max(gapOf(synShift(sh, ra, rb), "a"), gapOf(synShift(sh, ra, rb), "b"));
+        parts.push(h("div", { class: "gecard" },
+          row("", halves.map(x => bt("plus", x, 1))),
+          h("div", { class: "gapv" }, gapCap(sh, { lg: 1, all: 1, split, req: { a: ra, b: rb } })),
+          row("", halves.map(x => bt("minus", x, -1))),
+          row(" gelbs", split
+            ? ["a", "b"].map(x => h("span", { class: "gelb" }, h("b", {}, HL[x]), h("small", {}, tr(st + (x === "a" ? 0 : 4) * H, st + (x === "a" ? 4 : 8) * H)), h("small", {}, add[x] ? `תוספת: ${add[x]}` : "ללא תוספת")))
+            : [h("span", { class: "gelb" }, h("b", {}, what(add.a)), h("small", {}, open ? `אחרי ההוספה חסרים ${open}` : total ? "יתמלא על ידי משובצים" : "לחצו + להוספה"))])),
+          h("div", { class: "getg" }, h("button", { class: "gesp", type: "button", "data-f": "sp", disabled: split && !canMerge, onclick: () => { split = !split; paint("sp"); } }, ico(split ? "merge" : "split"), split ? "בטל פיצול" : "פצל משמרת")),
+          fill("a") + fill("b") ? h("p", { class: "gehint" }, "מתנדבים שכבר משובצים ימלאו חלק מהתוספת מיד.") : null);
+      }
+      dyn.replaceChildren(...parts.filter(Boolean));
+      pushBox.replaceChildren(pushSwitch(push, v => { push = v; }));
       if (fid) dyn.querySelector(`[data-f="${fid}"]`)?.focus();
     };
     const onDate = async () => {
@@ -3217,19 +3408,18 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
       Y = v[0]; M = v[1] - 1; D = v[2];
       try { await load(Y, M); } catch {}
       shifts = [1, 2, 3].map(j => shOf(idOf(Y, M), D, j));
-      if (!live(sel)) sel = [0, 1, 2].find(live) ?? -1;
+      pick(live(sel) ? sel : [0, 1, 2].find(live) ?? -1);
       paint();
     };
-    const dlg = h("div", { class: "dlg", role: "dialog", "aria-modal": "true", tabindex: "-1" },
-      h("div", { class: "dhd" }, h("span", { class: "dic" }, ico("plus")), h("h2", {}, "חוסר חדש")),
-      h("label", {}, "תאריך", di), dyn, err, h("div", { class: "dact" }, ok, no));
-    const cf = h("div", { class: "back cf", onclick: e => e.target === cf && cf.remove() }, dlg);
+    const dlg = h("div", { class: "dlg ge ga", role: "dialog", "aria-modal": "true", "aria-label": "חוסר חדש", tabindex: "-1", onkeydown: e => { if (e.key === "Escape" && !saving) cf.remove(); } },
+      no, h("div", { class: "geti" }, h("span", { class: "dic" }, ico("plus")), h("h2", {}, "חוסר חדש")), h("label", {}, "תאריך", di), dyn, pushBox, err, h("div", { class: "dact" }, ok));
+    const cf = h("div", { class: "back cf", onclick: e => e.target === cf && !saving && cf.remove() }, dlg);
     document.body.append(cf); dlg.focus(); onDate();
   }
   /* weekend shortages (staff): one tap raises the standard weekend set, one whole-shift or first-half shortage per line:
      Thu evening + first half of night, Fri morning + first half of evening, Sat evening + first half of night. Same effect as "+" for each of them */
   const needEdit = (s1, t, n, pu) => {   // adds n shortages = n more needed people in the chosen half/halves; people already registered fill them first
-    const c1 = s1.cnt || {}, mn = { a: (s1.min?.a ?? 0) + (t === "b" ? 0 : n), b: (s1.min?.b ?? 0) + (t === "a" ? 0 : n) };
+    const c1 = s1.cnt || {}, ad = typeof n === "object" ? n : { a: t === "b" ? 0 : n, b: t === "a" ? 0 : n }, mn = { a: (s1.min?.a ?? 0) + ad.a, b: (s1.min?.b ?? 0) + ad.b };   // n: a number for the chosen half/halves, or {a,b}
     const open = ["a", "b"].some(x => Math.max(0, mn[x] - (c1[x] ?? 0)) > Math.max(0, (s1.min?.[x] ?? 0) - (c1[x] ?? 0))); pu = pu && open;   // nothing is open when registered people filled them all: no push
     const cp = { a: Math.max(s1.cap?.a ?? 4, c1.a ?? 0, mn.a), b: Math.max(s1.cap?.b ?? 4, c1.b ?? 0, mn.b) };
     const ts = Date.now();
@@ -3304,7 +3494,7 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
         pushSwitch(push, v => { push = v; }, "תישלח התראה אחת על חוסרי סופ\"ש")].filter(c => c != null && c !== false));
     };
     const dlg = h("div", { class: "dlg", role: "dialog", "aria-modal": "true", tabindex: "-1" },
-      h("div", { class: "dhd", style: "flex-wrap:wrap;margin-bottom:16px" }, h("span", { class: "dic" }, ico("candles")), h("h2", { style: "font-size:1.5rem;font-weight:800;line-height:1.2;margin:0" }, "חוסרי סוף שבוע"), season), dyn, err, h("div", { class: "dact" }, ok, no));
+      h("div", { class: "dhd", style: "flex-wrap:wrap;margin-bottom:16px" }, h("span", { class: "dic" }, ico("candles")), h("h2", {}, "חוסרי סוף שבוע"), season), dyn, err, h("div", { class: "dact" }, ok, no));
     const cf = h("div", { class: "back cf", onclick: e => e.target === cf && cf.remove() }, dlg);
     document.body.append(cf); dlg.focus();
     (async () => {
@@ -3339,7 +3529,7 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
   }
   function tGaps(main) {
     gFilter = "all";
-    const list = h("div", { class: "gl" }, loading());
+    const list = h("div", { class: "gl" }, skel());
     main.append(h("div", { class: "gtop" }, h("h1", {}, "חוסרים"), isStaff() ? h("div", { style: "display:flex;align-items:center;gap:10px" }, h("button", { class: "fab t", "aria-label": "הוסף חוסרי סוף שבוע", title: "חוסרי סוף שבוע", onclick: openAddWeekend }, ico("candles")), h("button", { class: "fab", "aria-label": "הוסף חוסר חדש", onclick: openAddGap }, ico("plus"))) : null), list);
     (async () => {
       try {
@@ -3394,7 +3584,7 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
         }
         if (Object.keys(upd).length) tx.update(r, upd);
       });
-      mem.delete(id);
+      mem.delete(id); monthReq.delete(GROUP + "/" + id);   // a read that started before this write must not be reused
     }
   }
   /* ---------- my upcoming shifts: reads ONLY the in-memory month cache (mem), never calls Firestore.
@@ -3431,12 +3621,13 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
       const { done } = actSplit(m), q = new Date(), cm = done.filter(x => x.y === q.getFullYear() && x.m === q.getMonth());
       kA.firstChild.textContent = String(cm.length); kB.firstChild.textContent = String(actHrs(cm)); kC.firstChild.textContent = String(done.length);
       if (done.length) rec.append(h("h2", { class: "sec" }, "פעילות אחרונה"), h("div", { class: "list" }, done.slice(-3).reverse().map(actRow)), h("button", { class: "btn ghost", onclick: openActivity }, "לכל הפעילות"));
+      if (performance.now() - tabAt > 250 * SP) stag(rec);
     }).catch(() => { sum.style.display = "none"; });
   }
   /* ---------- instructor: upcoming shifts that already have volunteers, and exactly who is on each.
      Same two cached months the Shortages tab uses (loadTwo: cache + TTL, no listeners, no extra reads). ---------- */
   function tUpcoming(main) {
-    const list = h("div", {}, loading());
+    const list = h("div", {}, skel());
     main.append(h("h1", {}, "שיבוצים קרובים"), list);
     (async () => {
       let all;
@@ -3464,7 +3655,7 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
             h("div", { class: "wn" }, h("b", {}, p.n), (p.h !== "ab" || p.p || p.sw) ? h("small", {}, hf(p.h), p.p ? ` (${p.p.from}–${p.p.to})` : null, p.sw ? (p.h === "ab" && !p.p ? "להחלפה" : " · להחלפה") : null) : null),
             p.ph && contactBtns(p.ph, p.n))))));
       }
-      list.replaceChildren(...out);
+      fxr(list, ...out);
     })();
   }
     /* ---------- notification center: the bell in the header opens the list of notifications sent to me (written by SzmcPusher.gs into szmc/{gid}/inbox/{uid}.items).
@@ -3614,7 +3805,7 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
       list.replaceChildren(...out);
     };
     const body = h("div", { class: "sheet", role: "dialog", "aria-modal": "true", "aria-label": "התראות" }, h("div", { class: "grab" }),
-      h("div", { class: "row" }, h("h2", {}, "התראות"), more, h("button", { class: "x", "aria-label": "סגירה", onclick: close }, ico("x"))),
+      h("div", { class: "row" }, ttl("bell", "התראות"), more, h("button", { class: "x", "aria-label": "סגירה", onclick: close }, ico("x"))),
       ncnt, menu, banner, list);
     body.addEventListener("click", () => setMenu(false));
     const mark = h("div", { class: "hbg", "aria-hidden": "true" }); mark.innerHTML = APP_MARK; body.prepend(mark);
@@ -3658,7 +3849,7 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
       catch (er) { msg.textContent = er?.code === "permission-denied" ? "אין הרשאה לפעולה." : "העדכון נכשל. בדוק חיבור ונסה שוב."; busy(btn, false); }
     } }, "שמור");
     const body = h("div", { class: "sheet", role: "dialog", "aria-modal": "true" }, h("div", { class: "grab" }),
-      h("div", { class: "row" }, h("h2", {}, "שינוי מספר טלפון"), h("button", { class: "x", "aria-label": "סגירה", onclick: close }, ico("x"))),
+      h("div", { class: "row" }, ttl("phone", "שינוי מספר טלפון"), h("button", { class: "x", "aria-label": "סגירה", onclick: close }, ico("x"))),
       h("p", { class: "mut sm" }, "המספר יוצג לחברי הקבוצה, וגם יתעדכן במשמרות הקרובות שבהן אתה רשום."),
       h("label", {}, "טלפון", inp), msg, h("div", { style: "display:grid;gap:8px;margin-top:14px" }, btn, h("button", { class: "btn ghost", onclick: close }, "ביטול")));
     const back = h("div", { class: "back", onclick: e => e.target === back && close() }, body); document.body.append(back); swipeClose(back, body, close);
@@ -3891,19 +4082,14 @@ function pushSettings() {
     const askOut = () => {
       const close = () => back.remove();
       const body = h("div", { class: "sheet", role: "dialog", "aria-modal": "true", "aria-label": "יציאה מהחשבון" }, h("div", { class: "grab" }),
-        h("h2", {}, "לצאת מהחשבון?"), h("div", { style: "display:grid;gap:8px;margin-top:14px" },
+        ttl("out", "לצאת מהחשבון?"), h("div", { style: "display:grid;gap:8px;margin-top:14px" },
         h("button", { class: "btn", onclick: async e => { const b = e.currentTarget; busy(b, true); try { push.flushLead(); mem.clear(); await pushDetach(); await signOut(auth); close(); } finally { busy(b, false); } } }, "יציאה מהחשבון"),
         h("button", { class: "btn ghost", onclick: close }, "ביטול")));
       const back = h("div", { class: "back", onclick: e => e.target === back && close() }, body); document.body.append(back); swipeClose(back, body, close);
     };
     const wm = h("div", { class: "stbg" }); wm.innerHTML = APP_MARK;
     const root = h("div", { class: "stx0" });
-    let top0 = null; const drift = () => {
-      if (!root.isConnected) return void document.removeEventListener("scroll", drift, true);
-      const t = root.getBoundingClientRect().top; top0 ??= t;
-      wm.firstChild.style.transform = `translate3d(0,${Math.max(0, top0 - t) * 0.65}px,0)`;
-    };
-    document.addEventListener("scroll", drift, { capture: true, passive: true }); requestAnimationFrame(drift);
+      slowLogo(wm, root);
     root.append(wm, h("div", { class: "sttop" }, h("h1", {}, "הגדרות"), h("button", { class: "stclose", type: "button", "aria-label": "סגירת ההגדרות", onclick: () => navTab(meBack && meBack !== "me" ? meBack : homeTab()) }, ico("x"))),
       head("פרופיל", "user"),
       card(h("div", { class: "stme" }, h("div", { class: "av" }, ini(member.n)), h("div", {}, h("b", {}, member.n), h("small", {}, `${ROLE[member.role] || "חבר"} · ${GROUPS[GROUP] || GROUP} · מספר עובד ${empNo}`))),
@@ -3918,24 +4104,42 @@ function pushSettings() {
 
   let brdSel = null, brdSelW = 0;   // week view: selected day (index 0-6) and the week it belongs to
   let brdWk = null;   // week view: the Sunday of the shown week (kept across re-renders)
-  const APP_MARK = '<svg class="stwm" aria-hidden="true" viewBox="0 0 250 250" xmlns="http://www.w3.org/2000/svg"><polygon fill="#D2DBE5" points="104.228,0 125,35.978 99.302,80.489 47.905,80.489 27.133,44.511 78.530,44.511"/><polygon fill="#054775" points="222.867,44.511 202.095,80.489 150.698,80.489 125,35.978 145.772,0 171.470,44.511"/><polygon  fill="#18669B" points="243.639,169.511 202.095,169.511 176.397,125 202.095,80.489 243.639,80.489 217.941,125"/><polygon fill="#5E89B1" points="145.772,250 125,214.022 150.698,169.511 202.095,169.511 222.867,205.489 171.470,205.489"/><polygon fill="#96ADC5" points="27.133,205.489 47.905,169.511 99.302,169.511 125,214.022 104.228,250 78.530,205.489"/><polygon  fill="#C4CFD9" points="6.361,80.489 47.905,80.489 73.603,125 47.905,169.511 6.361,169.511 32.059,125"/><g><g fill="#dc2626"><path d="M132.51 112.51L125.00 99.50L125.00 91.00L135.01 108.34ZM125.00 99.50L117.49 112.51L114.99 108.34L125.00 91.00ZM132.66 112.25L117.34 112.25L114.79 108.00L135.21 108.00Z"/></g><g fill="#dc2626"><path d="M139.87 125.26L132.21 111.99L134.62 107.65L144.83 125.35ZM147.08 112.25L132.07 112.25L134.42 108.00L154.44 108.00ZM139.57 125.25L147.08 112.25L154.44 108.00L144.43 125.34Z"/></g><g fill="#dc2626"><path d="M147.08 137.75L139.57 124.75L144.43 124.66L154.44 142.00ZM132.07 137.75L147.08 137.75L154.44 142.00L134.42 142.00ZM132.21 138.01L139.87 124.74L144.83 124.65L134.62 142.35Z"/></g><g fill="#dc2626"><path d="M117.34 137.75L132.66 137.75L135.21 142.00L114.79 142.00ZM117.49 137.49L125.00 150.50L125.00 159.00L114.99 141.66ZM125.00 150.50L132.51 137.49L135.01 141.66L125.00 159.00Z"/></g><g fill="#dc2626"><path d="M102.92 137.75L117.93 137.75L115.58 142.00L95.56 142.00ZM110.43 124.75L102.92 137.75L95.56 142.00L105.57 124.66ZM110.13 124.74L117.79 138.01L115.38 142.35L105.17 124.65Z"/></g><g fill="#dc2626"><path d="M117.79 111.99L110.13 125.26L105.17 125.35L115.38 107.65ZM102.92 112.25L110.43 125.25L105.57 125.34L95.56 108.00ZM117.93 112.25L102.92 112.25L95.56 108.00L115.58 108.00Z"/></g></g></svg>';
+  const APP_MARK = '<svg class="stwm" aria-hidden="true" viewBox="0 0 250 250" xmlns="http://www.w3.org/2000/svg"><polygon fill="#D2DBE5" points="104.228,0 125,35.978 99.302,80.489 47.905,80.489 27.133,44.511 78.530,44.511"/><polygon fill="#054775" points="222.867,44.511 202.095,80.489 150.698,80.489 125,35.978 145.772,0 171.470,44.511"/><polygon  fill="#18669B" points="243.639,169.511 202.095,169.511 176.397,125 202.095,80.489 243.639,80.489 217.941,125"/><polygon fill="#5E89B1" points="145.772,250 125,214.022 150.698,169.511 202.095,169.511 222.867,205.489 171.470,205.489"/><polygon fill="#96ADC5" points="27.133,205.489 47.905,169.511 99.302,169.511 125,214.022 104.228,250 78.530,205.489"/><polygon  fill="#C4CFD9" points="6.361,80.489 47.905,80.489 73.603,125 47.905,169.511 6.361,169.511 32.059,125"/><g transform="translate(125 125) scale(2) translate(-125 -125)"><g fill="#dc2626"><path d="M132.51 112.51L125.00 99.50L125.00 91.00L135.01 108.34ZM125.00 99.50L117.49 112.51L114.99 108.34L125.00 91.00ZM132.66 112.25L117.34 112.25L114.79 108.00L135.21 108.00Z"/></g><g fill="#dc2626"><path d="M139.87 125.26L132.21 111.99L134.62 107.65L144.83 125.35ZM147.08 112.25L132.07 112.25L134.42 108.00L154.44 108.00ZM139.57 125.25L147.08 112.25L154.44 108.00L144.43 125.34Z"/></g><g fill="#dc2626"><path d="M147.08 137.75L139.57 124.75L144.43 124.66L154.44 142.00ZM132.07 137.75L147.08 137.75L154.44 142.00L134.42 142.00ZM132.21 138.01L139.87 124.74L144.83 124.65L134.62 142.35Z"/></g><g fill="#dc2626"><path d="M117.34 137.75L132.66 137.75L135.21 142.00L114.79 142.00ZM117.49 137.49L125.00 150.50L125.00 159.00L114.99 141.66ZM125.00 150.50L132.51 137.49L135.01 141.66L125.00 159.00Z"/></g><g fill="#dc2626"><path d="M102.92 137.75L117.93 137.75L115.58 142.00L95.56 142.00ZM110.43 124.75L102.92 137.75L95.56 142.00L105.57 124.66ZM110.13 124.74L117.79 138.01L115.38 142.35L105.17 124.65Z"/></g><g fill="#dc2626"><path d="M117.79 111.99L110.13 125.26L105.17 125.35L115.38 107.65ZM102.92 112.25L110.43 125.25L105.57 125.34L95.56 108.00ZM117.93 112.25L102.92 112.25L95.56 108.00L115.58 108.00Z"/></g></g></svg>';
+let heroAt = -1;   // tab entry (tabAt) whose top card already rose in
 let homeSeen = false;   // entrance animation runs once per app open
+/* slow background drift tied to the scroll by the browser itself (runs with the scrolling, no per-event JavaScript).
+   el moves rate px for every scrolled px, over the first `range` px. false = the browser has no scroll timelines */
+function scrollDrift(el, rate, range) {
+  if (!window.ScrollTimeline) return false;
+  el.animate([{ transform: "translate3d(0,0,0)" }, { transform: `translate3d(0,${range * rate}px,0)` }],
+    { timeline: new ScrollTimeline({ source: document.scrollingElement }), rangeStart: "0px", rangeEnd: range + "px", fill: "both" });
+  return true;
+}
+/* a logo at the top of a screen (bg = its .hbg / .stbg box inside host) that scrolls slower than the page */
+function slowLogo(bg, host) {
+  const svg = bg.firstChild;
+  if (scrollDrift(svg, 0.65, 3000)) return;
+  // older browsers: a fixed logo that only creeps up, so a late scroll event is hardly visible (counter-moving a scrolling one stutters)
+  let placed = false;
+  const drift = () => {
+    if (!host.isConnected) return void document.removeEventListener("scroll", drift, true);
+    if (!placed && !window.scrollY) return;
+    if (!placed) { placed = true; const r = svg.getBoundingClientRect(); Object.assign(svg.style, { position: "fixed", top: r.top + window.scrollY + "px", left: r.left + "px" }); }
+    svg.style.transform = `translate3d(0,${-window.scrollY * 0.35}px,0)`;
+  };
+  document.addEventListener("scroll", drift, { capture: true, passive: true });
+}
 function homeBackdrop(main) {   // the logo behind the top of the home screen, scrolling slower than the page
   const bg = h("div", { class: "hbg", "aria-hidden": "true" }); bg.innerHTML = APP_MARK;
-  let top0 = null; const drift = () => {
-    if (!bg.isConnected) return void document.removeEventListener("scroll", drift, true);
-    const t = main.getBoundingClientRect().top; top0 ??= t;
-    bg.firstChild.style.transform = `translate3d(0,${Math.max(0, top0 - t) * 0.65}px,0)`;
-  };
-  document.addEventListener("scroll", drift, { capture: true, passive: true }); requestAnimationFrame(drift);
   main.prepend(bg);
+  slowLogo(bg, main);
   if (!homeSeen) { homeSeen = true; main.classList.add("enter"); setTimeout(() => main.classList.remove("enter"), 900); }
 }
 function appSkin() {   // new look for volunteer + instructor screens (admin unchanged): one fixed logo behind the screens
   document.body.classList.toggle("sx", !!member && member.role !== "admin");
   if (document.querySelector(".sxbg")) return;
   const bg = h("div", { class: "sxbg", "aria-hidden": "true" }); bg.innerHTML = APP_MARK; document.body.prepend(bg);
-  document.addEventListener("scroll", e => { const y = e.target.scrollTop ?? window.scrollY; if (e.target === document || e.target.matches?.("main")) bg.firstChild.style.transform = `translate3d(0,${-Math.min(y, 600) * 0.35}px,0)`; }, { capture: true, passive: true });
+  if (!scrollDrift(bg.firstChild, -0.35, 600)) document.addEventListener("scroll", e => { const y = e.target.scrollTop ?? window.scrollY; if (e.target === document || e.target.matches?.("main")) bg.firstChild.style.transform = `translate3d(0,${-Math.min(y, 600) * 0.35}px,0)`; }, { capture: true, passive: true });
 }
 function tBoard(main) {
     main.classList.add("hm");
@@ -4058,7 +4262,13 @@ function tBoard(main) {
         rows.length ? ul : h("p", { class: "ne" }, inst ? "אין מתנדבים משובצים בחצי הנוכחי של המשמרת" : "אין עוד משובצים איתך בחצי הנוכחי"), ...(more ? [more] : []));
       liveT = setTimeout(() => { if (main.isConnected) paintHero(nextShift(), lastGap); }, Math.max(1000, (x === "a" ? nx.st + H4 : end) - n + 1000));
     }
+    function heroIn() {   // the card is empty until the data arrives, and painting it resets its classes: play the entrance now
+      if (heroAt === tabAt || !hero.className) return;
+      heroAt = tabAt; hero.style.setProperty("--i", main.classList.contains("enter") ? 0 : 1); hero.classList.add("sg");
+      setTimeout(() => hero.classList.remove("sg"), 1500 * SP);
+    }
     function paintHero(nx, gapN) {
+      queueMicrotask(heroIn);
       const n = Date.now(), inst = isStaff();
       hero.replaceChildren(); hero.className = nx || !inst ? "tk" + (nx ? "" : " none") : "";
       hero.removeAttribute("role"); hero.removeAttribute("tabindex"); hero.removeAttribute("aria-label"); hero.onclick = hero.onkeydown = null;
@@ -4153,13 +4363,19 @@ function tBoard(main) {
       paintHero(nextShift(), gapN);
       stats.replaceChildren(h("div", { class: "stat" }, h("b", {}, String(mineN)), h("span", {}, stf ? "משובצים למשמרות הבאות" : "המשמרות הקרובות שלי")),
         h("button", { class: "stat" + (gapN ? " warn" : ""), onclick: () => navTab("gaps") }, h("b", {}, String(gapN)), h("span", {}, "משמרות עם חוסר")));
+      if (!stats._rd && performance.now() - tabAt > 250 * SP) stag(stats); stats._rd = 1;
     }
     async function paint(force) {
       if (view === "w") return paintWeek(force);
       grid.className = "grid"; syncUI();
       const { y, m } = cur, now = new Date(), my = ++seq;
       title.replaceChildren(new Date(y, m, 1).toLocaleDateString("he-IL", { month: "long" }), " ", h("span", {}, String(y))); todayBtn.hidden = y === now.getFullYear() && m === now.getMonth();
-      grid.replaceChildren(...Array.from({ length: 35 }, () => h("div", { class: "sk" })));
+      // skeleton with the real shape: weekday row, the month's blanks and row count, heights remembered from the last render
+      let H = {}; try { H = JSON.parse(localStorage.getItem("brdH")) || {}; } catch {}
+      const fd0 = new Date(y, m, 1).getDay(), nd0 = new Date(y, m + 1, 0).getDate();
+      grid.replaceChildren(...["א", "ב", "ג", "ד", "ה", "ו", "ש"].map(w => h("div", { class: "wd" }, w)), ...Array.from({ length: Math.ceil((fd0 + nd0) / 7) * 7 }, (_, i) =>
+        i < fd0 || i >= fd0 + nd0 ? h("div", { class: "bk" }) : h("div", { class: "sk", style: "--d:" + (i % 7 + Math.floor(i / 7)) + ";min-height:" + (H.c || 72) + "px" })));
+      if (!hero.childElementCount) hero.append(h("div", { "aria-hidden": "true", style: `height:${H.h || 110}px;margin-bottom:14px;border-radius:16px;background:var(--sf);opacity:.6` }));
       let e;
       try { e = await load(y, m, force); }
       catch { if (my !== seq) return; grid.replaceChildren(h("p", { class: "msg", style: "grid-column:1/-1" }, "לא ניתן לטעון את החודש. בדוק חיבור או הרשאות.")); return; }
@@ -4198,8 +4414,10 @@ function tBoard(main) {
       grid._pd = 1; mdx = 0;
       const fl = flat(e, y, m), mineN = isStaff() ? fl.filter(x => !past(x.s)).reduce((t, x) => t + Object.keys(x.s.s || {}).length, 0) : fl.filter(x => x.s.s?.[user.uid] && !past(x.s)).length, gapN = fl.filter(x => miss(x.s) > 0).length;
       paintHero(nx, gapN);
+      requestAnimationFrame(() => { const c = grid.querySelector(".day")?.offsetHeight, t = hero.firstElementChild?.offsetHeight; if (c && t) try { localStorage.setItem("brdH", JSON.stringify({ c, h: t })); } catch {} });
       stats.replaceChildren(h("div", { class: "stat" }, h("b", {}, String(mineN)), h("span", {}, isStaff() ? "משובצים למשמרות הבאות" : "המשמרות הקרובות שלי")),
         h("button", { class: "stat" + (gapN ? " warn" : ""), onclick: () => navTab("gaps") }, h("b", {}, String(gapN)), h("span", {}, "משמרות עם חוסר")));
+      if (!stats._rd && performance.now() - tabAt > 250 * SP) stag(stats); stats._rd = 1;
     }
     paint();
   }
@@ -4378,7 +4596,7 @@ function tBoard(main) {
         } catch (er) { msg.textContent = er?.code === "permission-denied" ? "אין הרשאה לפעולה" : "השמירה נכשלה. נסה שוב."; busy(save, false); }
       } }, "שמור");
       const body = h("div", { class: "sheet", role: "dialog", "aria-modal": "true" }, h("div", { class: "grab" }),
-        h("div", { class: "row" }, h("h2", {}, "עריכת פרטים"), h("button", { class: "x", "aria-label": "סגירה", onclick: close }, ico("x"))),
+        h("div", { class: "row" }, ttl("edit", "עריכת פרטים"), h("button", { class: "x", "aria-label": "סגירה", onclick: close }, ico("x"))),
         h("label", {}, "שם מלא", nI), h("label", {}, "טלפון", pI), h("label", {}, "תעודת זהות", iI),
         h("p", { class: "mut sm" }, "מספר העובד (שם המשתמש להתחברות) והסיסמה אינם ניתנים לשינוי. שינוי שם או טלפון מתעדכן גם במשמרות הקרובות."), msg, save);
       const back = h("div", { class: "back", onclick: ev => ev.target === back && close() }, body); document.body.append(back); swipeClose(back, body, close);
@@ -4403,7 +4621,7 @@ function tBoard(main) {
       };
       const sendB = h("button", { class: "btn", onclick: () => go(false, sendB) }, "שלח"), sendC = h("button", { class: "btn ghost", onclick: () => go(true, sendC) }, "שלח וסגור");
       const body = h("div", { class: "sheet", role: "dialog", "aria-modal": "true" }, h("div", { class: "grab" }),
-        h("div", { class: "row" }, h("h2", {}, "הודעה אל " + nm), h("button", { class: "x", "aria-label": "סגירה", onclick: close }, ico("x"))),
+        h("div", { class: "row" }, ttl("send", "הודעה אל " + nm), h("button", { class: "x", "aria-label": "סגירה", onclick: close }, ico("x"))),
         h("p", { class: "mut sm" }, "ההודעה נפתחת אצל המשתמש תחת ״הודעה נכנסת״ ונשלחת כהתראה, אם יש לו מכשיר רשום. שיחה סגורה קודמת נמחקת, ושיחה פתוחה נשמרת וההודעה מתווספת אליה. ״שלח״ משאיר את השיחה פתוחה להגבה, ״שלח וסגור״ סוגר אותה."),
         tI, cnt, msg, h("div", { class: "acts2" }, sendB, sendC));
       const back = h("div", { class: "back", onclick: ev => ev.target === back && close() }, body); document.body.append(back); swipeClose(back, body, close); tI.focus();
@@ -4419,7 +4637,7 @@ function tBoard(main) {
         h("div", { class: "idrow" }, h("div", {}, h("small", { class: "mut" }, "מספר עובד"), empV), h("button", { class: "lnk", onclick: () => /^[0-9a-z]+$/.test(empV.textContent) && copy(empV.textContent) }, "העתק")),
         h("div", { class: "idrow" }, h("div", { style: "min-width:0" }, h("small", { class: "mut" }, "UID"), h("b", { dir: "ltr", style: "word-break:break-all;font-size:.85rem" }, uid)), h("button", { class: "lnk", onclick: () => copy(uid) }, "העתק")));
       const body = h("div", { class: "sheet", role: "dialog", "aria-modal": "true" }, h("div", { class: "grab" }),
-        h("div", { class: "row" }, h("h2", {}, e.n), h("button", { class: "x", "aria-label": "סגירה", onclick: close }, ico("x"))),
+        h("div", { class: "row" }, ttl("user", e.n), h("button", { class: "x", "aria-label": "סגירה", onclick: close }, ico("x"))),
         h("p", { class: "mut" }, e.ph), self ? h("p", { class: "mut sm" }, "אי אפשר לשנות את התפקיד או הסטטוס של החשבון שלך.") : null,
         idBlock, h("label", {}, "תפקיד"), h("div", { class: "acts" }, rb("volunteer"), rb("instructor"), rb("admin")),
         isRoot ? h("label", {}, "קבוצה") : null, isRoot ? h("div", { class: "acts" }, ...gids.map(gb)) : null,
@@ -4913,11 +5131,15 @@ home(); updSys(); if (!sysSt) [1200, 3000, 6000].forEach(t => setTimeout(updSys,
   /* ---------- staff: instructor / admin ---------- */
   Object.assign(ERR, { dup: "המתנדב כבר משובץ במשמרת הזו.", capLow: "המקסימום נמוך ממספר המשובצים.", full: "החצי הזה מלא. הגדל את המקסימום." });
   let dirC = null;
-  async function getDir() {
-    if (dirC && Date.now() - dirC.t < 12e4) return dirC.m;
-    const d = await getDoc(doc(db, NS, GROUP, "directory", "all")); dirC = { t: Date.now(), m: d.exists() ? d.data().m || {} : {} }; return dirC.m;
-  }
-  /* one transactional edit of ONE shift + a log entry in the same commit */
+  let dirReq = null;   // { g, p }: directory read still on its way
+async function getDir() {
+  if (dirC && Date.now() - dirC.t < 12e4) return dirC.m;
+  if (dirReq?.g === GROUP) return dirReq.p;
+  const p = getDoc(doc(db, NS, GROUP, "directory", "all")).then(d => { dirC = { t: Date.now(), m: d.exists() ? d.data().m || {} : {} }; return dirC.m; }).finally(() => { dirReq = null; });
+  dirReq = { g: GROUP, p };
+  return p;
+}
+/* one transactional edit of ONE shift + a log entry in the same commit */
   async function staffEdit(id, k, edit) {
     const ref = doc(db, NS, GROUP, "months", id), lref = doc(db, NS, GROUP, "log", id);
     let hu = null;
@@ -5008,7 +5230,7 @@ home(); updSys(); if (!sysSt) [1200, 3000, 6000].forEach(t => setTimeout(updSys,
     const vTxt = ![0, 1, 2].some(live) ? "כל המשמרות ביום הזה הסתיימו" : (vN ? (vN === 1 ? "נרשמת למשמרת אחת" : `נרשמת ל-${vN} משמרות`) : "לא נרשמת למשמרת ביום הזה") + (vG ? (vG === 1 ? " · חוסר במשמרת אחת" : ` · חוסר ב-${vG} משמרות`) : "");
     const dd = new Date(y, m, d), isToday = dd.toDateString() === new Date().toDateString(), sumEl = h("p", { class: "dysum" });
     const body = h("div", { class: "sheet dsh" + (vol ? " vol" : " stf"), role: "dialog", "aria-modal": "true" }, h("div", { class: "grab" }),
-      h("div", { class: "row" }, vol ? h("h2", {}, dlabel(y, m, d)) : h("div", { class: "dyh" }, h("span", { class: "dyw" }, dd.toLocaleDateString("he-IL", { weekday: "long" }) + (isToday ? " · היום" : "")), h("h2", {}, dd.toLocaleDateString("he-IL", { day: "numeric", month: "long" }))), h("button", { class: "x", "aria-label": "סגירה", onclick: close }, ico("x"))),
+      h("div", { class: "row" }, vol ? ttl("cal", dlabel(y, m, d)) : h("div", { class: "dyh" }, h("span", { class: "dyw" }, dd.toLocaleDateString("he-IL", { weekday: "long" }) + (isToday ? " · היום" : "")), h("h2", {}, dd.toLocaleDateString("he-IL", { day: "numeric", month: "long" }))), h("button", { class: "x", "aria-label": "סגירה", onclick: close }, ico("x"))),
       vol ? h("p", { class: "vsum mut sm" }, vTxt) : sumEl, scroller);
     if (again) body.style.animation = "none";
     const reopen = () => { if (stf) return refresh(); back.dataset.nx = "1"; close(); onDone(); openSheet(id, y, m, d, [1, 2, 3].map(j => shOf(id, d, j)), onDone, sel, true); };
@@ -5123,7 +5345,7 @@ home(); updSys(); if (!sysSt) [1200, 3000, 6000].forEach(t => setTimeout(updSys,
       const err = h("p", { class: "msg", role: "alert" }), no = h("button", { class: "btn ghost", onclick: () => cf.remove() }, "ביטול");
         const ok = h("button", { class: "btn ok", onclick: async e => {
           const btn = e.currentTarget, x = cur(); err.textContent = ""; no.disabled = true; busy(btn, true);
-          try { await mutate(id, k, x); cf.remove(); reopen(); toast(x === "ab" ? "נרשמת למשמרת" : `נרשמת: ${HL[x]}`); }
+          try { await mutate(id, k, x); navigator.vibrate?.(25); cf.remove(); reopen(); toast(x === "ab" ? "נרשמת למשמרת" : `נרשמת: ${HL[x]}`); }
           catch (er) { err.textContent = ERR[er.message] || "הפעולה נכשלה. רענן ונסה שוב."; busy(btn, false); no.disabled = false; }
         } }, "מאשר");
         const tb = (l, ms) => h("div", { class: "tb" }, h("small", {}, l), h("b", {}, hh(ms)), h("span", { class: "dd" }, sday(ms)));
