@@ -1026,6 +1026,7 @@ input.lead::-moz-range-track{height:6px;border-radius:3px;background:var(--ln)}i
 .rail .rkn{position:absolute;top:7px;right:calc((100% - 30px) * var(--p));box-sizing:border-box;width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid var(--ln);box-shadow:0 2px 8px #0004;pointer-events:none}
 .rail:focus-within .rkn{outline:2px solid var(--br);outline-offset:2px}
 .leadbox .rail input.lead{position:absolute;inset:0;opacity:0;z-index:1}
+.leadbox .rail .lead-guard{position:absolute;inset:0;z-index:2;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .ticks span{font-size:clamp(.62rem,3.1vw,.75rem)}
 .ticks{position:relative;height:1.6em}.ticks span{position:absolute;transform:translateX(50%);white-space:nowrap;font-size:.75rem;color:var(--mut)}.ticks span.on{color:var(--br);font-weight:800}
 /* first row = the master switch for this device; the rows under it are its details */
@@ -1169,6 +1170,31 @@ body.sx .sxbg{display:block}body:not(:has(main.main)) .sxbg,body:has(main.hm) .s
 .dlg.jdlg .lock{margin:12px 0 0;padding:0;border:0;background:none;box-shadow:none;font-size:.8rem;color:var(--mut)}
 .dlg.jdlg .msg:empty{display:none}
 .dlg.jdlg .dact{padding-top:20px}
+
+/* connection screen + saved-data card */
+.cn{text-align:center;margin-top:4vh}.cn h1{margin:18px 0 8px;font-size:1.55rem}.cn>p{color:var(--mut);margin:0 auto;max-width:320px;line-height:1.55}
+.cnt{padding:6px 0;margin-bottom:0;list-style-position:inside}.cnt li{padding:13px 16px;line-height:1.45;font-size:1rem;color:var(--tx)}.cnt li+li{border-top:1px solid var(--ln)}
+.cll summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none}.cll summary b{flex:1}.cll summary span{background:var(--tint);color:var(--br);border-radius:99px;padding:3px 10px;font-size:.78rem;font-weight:700}.cll summary small{color:var(--mut)}
+.clr p{margin:0;padding:9px 0;border-bottom:1px solid var(--ln);overflow-wrap:anywhere}.clr small{display:block;color:var(--mut)}.clr{margin-top:8px}
+.cnu{display:flex;align-items:center;justify-content:center;gap:8px;width:max-content;flex:none;margin:0 auto;min-height:44px;padding:0 22px;border:1px solid var(--ln);border-radius:99px;background:var(--sf);color:var(--br);font:inherit;font-size:.95rem;font-weight:600;box-shadow:0 6px 20px rgba(10,40,70,.10);transition:transform .15s}.cnu svg{width:18px;height:18px}.cnu:active{transform:scale(.96)}
+.ustat{display:flex;gap:8px;margin:10px 0}.ust{flex:1;border:1px solid var(--ln);background:var(--sf);border-radius:18px;padding:12px 6px;font:inherit;color:inherit}.ust b{display:block;font-size:1.5rem}.ust span{font-size:.76rem;color:var(--mut)}.ust[aria-pressed="true"]{background:var(--tint);border-color:var(--br)}
+.usheet .ctt small::before{display:none}.usheet{max-height:88vh;overflow-y:auto}.uk{background:var(--tint);border-radius:16px;margin:12px 0;padding:2px 14px}.uk p{display:flex;justify-content:space-between;gap:12px;margin:0;padding:11px 0}.uk p+p{border-top:1px solid var(--ln)}.uk span{color:var(--mut);white-space:nowrap}.uk b{font-weight:600;text-align:end;overflow-wrap:anywhere;min-width:0}.upre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.85rem}
+.uflt{display:flex;gap:8px;flex-wrap:nowrap}.usel{flex:1;min-width:0;min-height:40px;border:1px solid var(--ln);border-radius:12px;background:var(--sf);color:inherit;font:inherit;font-size:.86rem;padding:0 8px}
+.uh{display:flex;justify-content:space-between;margin:18px 6px 6px;color:var(--mut);font-size:.82rem}.ulist{width:100%;background:var(--sf);border-radius:18px;overflow:hidden;border:1px solid var(--ln)}
+.urow{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 14px;border:0;background:none;color:inherit;font:inherit;text-align:start}.urow+.urow{border-top:1px solid var(--ln)}.un{flex:1;min-width:0}.un b,.un small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.un small,.uw small{color:var(--mut);font-size:.8rem}.uw{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+.ustrip{display:flex;gap:3px}.ustrip i{width:6px;height:12px;border-radius:3px;background:var(--ln)}.ustrip i.on,.ugrid i.on2{background:var(--br)}
+.useg{display:flex;background:var(--tint);border-radius:12px;padding:3px;margin:12px 0}.useg button{flex:1;min-height:38px;border:0;border-radius:10px;background:none;color:inherit;font:inherit;font-weight:700}.useg [aria-selected="true"]{background:var(--sf)}
+.utiles{display:flex;gap:8px}.utiles div{flex:1;background:var(--tint);border-radius:14px;padding:10px 4px;text-align:center}.utiles b{display:block;font-size:1.25rem}.utiles span{font-size:.74rem;color:var(--mut)}
+.ugrid{display:grid;grid-template-columns:34px repeat(14,1fr);gap:3px;align-items:center;margin:16px 0}.ugrid small{font-size:.68rem;color:var(--mut)}.ugrid i{height:16px;border-radius:4px;background:var(--ln)}.ugrid i.on{background:var(--br);opacity:.55}.ugrid .ud{text-align:center}
+.utl p{display:flex;gap:12px;margin:0;padding:10px 0;border-top:1px solid var(--ln)}.utl b{width:92px;flex:none;font-size:.88rem}.utl span{display:flex;flex-wrap:wrap;gap:6px}.utl em{font-style:normal;background:var(--tint);border-radius:8px;padding:2px 8px;font-size:.86rem;font-variant-numeric:tabular-nums}.upane{margin-bottom:12px}.uempty{text-align:center;padding:24px 0}
+.cni{width:76px;height:76px;margin:auto;border-radius:22px;display:grid;place-items:center;background:var(--tint);color:var(--br)}.cni svg{width:36px;height:36px}
+.cng{margin-top:24px;background:var(--sf);border-radius:16px;overflow:hidden;text-align:start}
+.cnr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 16px}.cnr+.cnr{border-top:1px solid var(--ln)}
+.cnr b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:7px;background:currentColor}.cnr b.ok{color:#22a355}.cnr b.no{color:var(--rd)}
+.cna{margin-top:auto;padding-top:24px}.cnh{color:var(--mut);font-size:.82rem;text-align:center;margin:10px 0 0}
+.cnl{display:block;width:100%;min-height:44px;margin-top:6px;border:0;background:none;color:var(--br);font:inherit;font-weight:600}
+.cnc{position:fixed;z-index:29;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:416px;margin:auto;padding:16px;border-radius:22px;background:var(--sf);border:1px solid var(--ln);box-shadow:0 12px 36px rgba(0,0,0,.22)}
+.cnc p{color:var(--mut);margin:4px 0 12px;font-size:.9rem}.cnc div{display:flex;gap:8px}.cnc button{flex:1;min-height:44px;border:0;border-radius:99px;background:var(--tint);color:var(--br);font:inherit;font-weight:700}.cnc button.go{background:var(--br);color:var(--on)}
 </style>
 <style id="chat-ui">
 /* chat UI v1 */
@@ -1254,7 +1280,7 @@ body.sx .sxbg{display:block}body:not(:has(main.main)) .sxbg,body:has(main.hm) .s
       --slow-step1: 1.8;
       --slow-step2: 1.8;
       --slow-step3: 0.9;
-      --slow-step4: 1.4;
+      --slow-step4: 1;
 
       --overlap: 0.5;          /* באיזה חלק של ההתכווצות (0-1) הלוגו מתחיל להופיע */
       --d1: calc(1s * var(--slow-step1));
@@ -1351,7 +1377,11 @@ body.sx .sxbg{display:block}body:not(:has(main.main)) .sxbg,body:has(main.hm) .s
     }
     /* שלב 4: יציאה. כל רסיס הופך לשכבה נפרדת (ראו flyOut) שנעה על ה-GPU, כך שעומס באפליקציה לא תוקע אותה */
     #splash.lite.opening .bg-blue { transform: none; }
-    #splash .shard { position: absolute; z-index: 1; overflow: visible; will-change: transform, opacity; }
+    #splash .iris { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; visibility: visible; will-change: transform; }
+    #splash.opening::before { transition: none; }
+    #splash.bracing .bg { opacity: 0; transition: opacity .4s ease; }
+    #splash.opening .bg { display: none; }
+    #splash .shard { visibility: visible; position: absolute; z-index: 1; overflow: visible; will-change: transform, opacity; }
     /* לפני ההתחלה הלוגו מוסתר; בהמתנה לאפליקציה תנועה שמתחילה מלוגו מלא */
     #splash.pre polygon, #splash.pre #sx-star { opacity: 0; }
 </style>
@@ -1491,7 +1521,7 @@ body.sx .sxbg{display:block}body:not(:has(main.main)) .sxbg,body:has(main.hm) .s
         const ox = box.left + box.width / 2 - host.left, oy = box.top + box.height / 2 - host.top;
         const num = (el, name) => parseFloat(getComputedStyle(el).getPropertyValue(name)) || 0;
         const F = num(splash, '--F') || 10, G = num(splash, '--G') || 4;
-        const D = 1000 * slow('--slow-step4'), K = LITE ? 1.5 : 2, S0 = 0.95;   // K: רזולוציית הציור של הרסיס · S0: הכיווץ שבסוף ההכנה
+        const D = 750, K = LITE ? 1.5 : 2, S0 = 0.95;   // K: רזולוציית הציור של הרסיס · S0: הכיווץ שבסוף ההכנה
         const shards = [];
         const add = (src, fill, scale, sx, sy, ex, ey, deep) => {   // sx,sy → ex,ey: מרכז הרסיס ביחידות הלוגו, יחסית למרכז
           const b = src.getBBox(), w = b.width * scale * u * K, h = b.height * scale * u * K;
@@ -1514,11 +1544,20 @@ body.sx .sxbg{display:block}body:not(:has(main.main)) .sxbg,body:has(main.hm) .s
         }));
 
         shards.forEach(o => { o.svg.style.transform = o.from; o.svg.style.opacity = '0.001'; splash.append(o.svg); });
-        return prepared = { shards, D, logoEl };
+        // צמצם: כיסוי אחד בצבע רקע הספלאש, עם חור משושה בדיוק במרכז הלוגו. רק transform, בלי חישוב בכל פריים
+        const W = host.width, H = host.height;
+        const hex = k => [[-25.7, -44.5], [25.7, -44.5], [51.4, 0], [25.7, 44.5], [-25.7, 44.5], [-51.4, 0]].map(([x, y]) => `${ox + x * u * k} ${oy + y * u * k}`).join(' L');
+        const iris = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        iris.setAttribute('class', 'iris');
+        iris.style.transformOrigin = `${ox}px ${oy}px`;
+        iris.innerHTML = `<defs><radialGradient id="irg" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(${W / 2} ${H * .46}) scale(${W * .707} ${H * .764})"><stop offset="0" stop-color="#0d2441"/><stop offset=".48" stop-color="#081a2f"/><stop offset="1" stop-color="#050f1c"/></radialGradient></defs>`
+          + `<path fill="url(#irg)" fill-rule="evenodd" d="M${-W * .1} ${-H * .1} H${W * 1.1} V${H * 1.1} H${-W * .1} Z M${hex(1)} Z"/><path class="plug" fill="url(#irg)" d="M${hex(1.02)} Z"/>`;
+        const open = Math.hypot(Math.max(ox, W - ox), Math.max(oy, H - oy)) / (44.5 * u) * 1.05;
+        return prepared = { shards, D, logoEl, iris, open };
       }
 
       function flyOut() {
-        const { shards, D, logoEl } = buildShards();
+        const { shards, D, logoEl, iris, open } = buildShards();
         let gone = false;
         const finish = () => {   // הסרה מה-DOM רק כשהאנימציה באמת הסתיימה
           if (gone) return;
@@ -1531,10 +1570,15 @@ body.sx .sxbg{display:block}body:not(:has(main.main)) .sxbg,body:has(main.hm) .s
         lift?.box.remove();
         splash.classList.remove('bracing');
         splash.classList.add('opening');
+        splash.append(iris);
         const runs = shards.flatMap(o => [
-          o.svg.animate([{ transform: o.from }, { transform: o.to }], { duration: D, easing: 'cubic-bezier(.45,.05,.8,.55)', fill: 'forwards' }),
+          o.svg.animate([{ transform: o.from }, { transform: o.to }], { duration: D, easing: 'cubic-bezier(.55,.05,.7,.55)', fill: 'forwards' }),
           o.svg.animate([{ opacity: 1 }, { opacity: 1, offset: .75, easing: 'ease-in' }, { opacity: 0 }], { duration: D, fill: 'forwards' })
         ]);
+        runs.push(
+          iris.animate([{ transform: 'scale(.95)' }, { transform: `scale(${open})` }], { duration: D, easing: 'cubic-bezier(.55,.05,.7,.55)', fill: 'forwards' }),
+          iris.querySelector('.plug').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, fill: 'forwards' })
+        );
         Promise.all(runs.map(r => r.finished)).then(finish, finish);
         setTimeout(finish, D + 2500);   // רשת ביטחון
       }
@@ -1788,6 +1832,7 @@ const IC = {
   phone: "M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z",
   check: "M20 6L9 17l-5-5", cr: "M9 18l6-6-6-6", cl: "M15 18l-6-6 6-6", x: "M18 6L6 18M6 6l12 12",
   clock: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2",
+  reload: "M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6",
   out: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9",
   lock: "M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4",
   edit: "M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z",
@@ -1807,7 +1852,6 @@ const IC = {
   menu: "M3 6h18M3 12h18M3 18h18",
   search: "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3",
   bell: "M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0",
-  out: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9",
   install: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3",
   send: "M22 2 11 13M22 2l-7 20-4-9-9-4z",
   mail: "M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6",
@@ -1870,10 +1914,11 @@ if (!FIREBASE_CONFIG.projectId) {
   show(h("div", { class: "auth" }, logo(), h("h1", {}, "חסר config"), h("p", { class: "sub" }, "מלא את FIREBASE_CONFIG בראש הקובץ.")));
   splashReady();
 } else {
-  const PX_HOST = "fs.imhere.study", PX = (() => { try { return localStorage.getItem("fsProxy") === "1"; } catch { return false; } })();
+  try { if (localStorage.getItem("fsProxy") || localStorage.getItem("fsRest")) localStorage.setItem("fsOk", "1"); } catch {}   // already on a bypass = already agreed
+const PX_HOST = "fs.imhere.study", PX = (() => { try { return localStorage.getItem("fsProxy") === "1"; } catch { return false; } })();
   const app = initializeApp(FIREBASE_CONFIG);
   const auth = getAuth(app);
-  const RST = (() => { try { const t = +localStorage.getItem("fsRest"); return t > 0 && Date.now() - t < 2592e5; } catch { return false; } })();   // (valid for 3 days) backup mode (volunteers only): plain REST requests instead of the Firestore stream, switched on automatically when both the direct and the proxy connection fail; re-tried every 24h
+  const RST = (() => { try { const t = +localStorage.getItem("fsRest"); return t > 0 && (Date.now() - t < 2592e5 || !!localStorage.getItem("fsSince")); } catch { return false; } })();   // (valid for 3 days) backup mode (volunteers only): plain REST requests instead of the Firestore stream, switched on automatically when both the direct and the proxy connection fail; re-tried every 24h
 /* connection banner, all connection modes (incl. REST, which has no live listeners). It is shown only when the site itself really does not answer:
    the browser's offline event / a failed request only triggers a check, never the banner by itself. The check asks the static host (no database reads) */
 let offBar = null, netBusy = false, netTimer = 0;
@@ -2026,6 +2071,33 @@ setTimeout(() => { if (!navigator.onLine) netState(); }, 0);
   const DIAG_URL = "plugs/diag.html", DIAG_CODES = ["unavailable", "deadline-exceeded", "auth/network-request-failed"];
   let diagTimer = 0;
   /* CONN-FLAG-BEGIN */
+  /* ---------- last seen. Every visit is kept on the device (exact minute); at most ONE write per shift (07:00 / 15:00 / 23:00, so 3 a day) sends what the admin does not have yet.
+     One doc per group (seen/all), u[uid] = { t, s0..s13 }: 14 rotating day slots, so the doc never grows without limit. Admin-only to read ---------- */
+  const seenLoad = () => { const s = lsJ("vsOpens"); return s?.u === user.uid ? s : { u: user.uid, d: {} }; };
+  const seenSave = s => localStorage.setItem("vsOpens", JSON.stringify(s));
+  function seenPing(leaving) {
+    try {
+      if (member?.status !== "active" || !user) return;
+      const now = Date.now(), at = new Date(now - 7 * 36e5), day = Math.floor((at.getTime() - at.getTimezoneOffset() * 6e4) / 864e5), slot = day + "." + Math.floor(at.getHours() / 8);
+      const s = seenLoad();
+      if (leaving) { if (s.o) { s.o = now; seenSave(s); } return; }
+      for (const k in s.d) if (day - k > 13) delete s.d[k];
+      if (!s.o || now - s.o >= 3e5) { const x = s.d[day] ||= { m: [] }; x.m = [...x.m, Math.floor(now / 6e4)].slice(-12); x.dirty = 1; }   // back within 5 minutes = the same visit
+      s.o = now;
+      const send = slot !== s.s && now - (s.w || 0) >= 3e5 && navigator.onLine;
+      if (send) { s.s = slot; s.w = now; }
+      seenSave(s);   // if this throws nothing is sent, so a device without storage cannot write on every open
+      if (!send) return;
+      const e = { t: now }, sent = [];
+      for (const [k, x] of Object.entries(s.d)) if (x.dirty || +k === day) { e["s" + (k % 14)] = x.had ? arrayUnion(...x.m) : x.m; sent.push([k, x.m.at(-1)]); }   // first write of a day replaces what the slot held 14 days ago
+      setDoc(doc(db, NS, GROUP, "seen", "all"), { u: { [user.uid]: e } }, { merge: true }).then(() => {   // marked as delivered only after the server confirmed
+        const n = seenLoad();
+        for (const [k, last] of sent) { const x = n.d[k]; if (x) { x.had = 1; if (x.m.at(-1) === last) delete x.dirty; } }
+        seenSave(n);
+      }).catch(() => {});
+    } catch {}
+  }
+  document.addEventListener("visibilitychange", () => seenPing(document.hidden));
   const connFlag = () => {   // admin visibility: who runs through the backup proxy ("px") or the REST backup ("rs"), in ONE doc (sys/conn). A normal connection writes nothing; a flagged user writes when entering the mode, every 12h while in it, and once when back to normal
     try {
       const mode = RST ? "rs" : PX ? "px" : "", cur = user.uid + ":" + mode, last = localStorage.getItem("fsLast") || "", at = +localStorage.getItem("fsLastW") || 0;
@@ -2057,17 +2129,23 @@ setTimeout(() => { if (!navigator.onLine) netState(); }, 0);
     try {
       mem.clear(); histC = null; dirC = null;   // never carry cached data from another account / group
       const gids = Object.keys(GROUPS), snaps = await Promise.all(gids.map(g => getDoc(doc(db, NS, g, "members", user.uid)))), hit = snaps.findIndex(s => s.exists());
+      const cached = snaps.some(x => x.metadata?.fromCache);   // true = the server did not answer and the saved copy was used
+      if (hit < 0 && cached) return connFail();   // "no member doc" from the saved copy is not proof: never drop to registration because of the network
+      if (!cached) try { sessionStorage.removeItem("fsByp"); sessionStorage.removeItem("fsBack"); sessionStorage.removeItem("fsAgain"); sessionStorage.removeItem("fsAuto"); sessionStorage.removeItem("fsRl"); } catch {}
+      if (!cached && !PX && !RST) try { for (const k of ["fsDiag", "fsLogged", "fsLogTry"]) localStorage.removeItem(k); } catch {}
       GROUP = hit >= 0 ? gids[hit] : "main";   // the group is whichever one holds my member doc; new registrations always go to main
       const m = hit >= 0 ? snaps[hit] : snaps[0];
       if (m.exists()) {
         member = m.data();
-        if (RST && member.role !== "volunteer") { try { localStorage.removeItem("fsRest"); } catch {} return screenMsg("החיבור חסום במכשיר", "נראה שסינון או הגנה בטלפון חוסמים את החיבור לאפליקציה. אפשר לפנות לספק הסינון כדי שיפתח את firestore.googleapis.com, או להיכנס ממכשיר או מדפדפן אחר."); }
+        try { localStorage.setItem("lastRole", member.role); } catch {}
+        if (RST && member.role !== "volunteer") { try { localStorage.removeItem("fsRest"); sessionStorage.removeItem("fsByp"); } catch {} return screenConn("staff"); }
         tab = homeTab(); adminLv = {};
-        return member.status === "active" ? (connFlag(), empFlag(), pushRefresh(), inboxWatch(), enterApp(), inboxFromHash()) : screenMsg("החשבון אינו פעיל", "פנה למנהל המערכת.");
+        return member.status === "active" ? (seenPing(), connFlag(), empFlag(), pushRefresh(), inboxWatch(), enterApp(), inboxFromHash(), cached ? staleCard() : (PX || RST) && connReport().then(tryDirect)) : screenMsg("החשבון אינו פעיל", "פנה למנהל המערכת.");
       }
       const r = await getDoc(doc(db, NS + "_requests", user.uid));
+      if (!r.exists() && r.metadata?.fromCache) return connFail();
       return r.exists() ? screenPending() : screenRegister();
-    } catch (e) { const c = e?.code || e?.name || "unknown"; console.error("route failed:", c, e?.message); if (c === "unavailable" || c === "deadline-exceeded") { try { if (RST) localStorage.removeItem("fsRest"); else if (PX) { localStorage.removeItem("fsProxy"); localStorage.setItem("fsPxBad", String(Date.now())); if (!sessionStorage.getItem("rsTry")) { sessionStorage.setItem("rsTry", "1"); localStorage.setItem("fsRest", String(Date.now())); return fbReload(); } } else if (!sessionStorage.getItem("pxTry")) { sessionStorage.setItem("pxTry", "1"); if (+localStorage.getItem("fsPxBad") > Date.now() - 6048e5) { sessionStorage.setItem("rsTry", "1"); localStorage.setItem("fsRest", String(Date.now())); } else localStorage.setItem("fsProxy", "1"); return fbReload(); } } catch {} } if (DIAG_CODES.includes(c)) return screenDiag(c); screenMsg("שגיאה בטעינה", (c === "permission-denied" ? "אין הרשאת גישה לנתונים. פנה למנהל המערכת." : "בדוק חיבור לרשת ונסה שוב.") + " (קוד: " + c + ")" + (c === "permission-denied" ? "" : " " + String(e?.message || "").slice(0, 140)), true); }
+    } catch (e) { const c = e?.code || e?.name || "unknown"; console.error("route failed:", c, e?.message); if (DIAG_CODES.includes(c)) { lastErr = c + " " + String(e?.message || "").slice(0, 90); return connFail(); } screenMsg("שגיאה בטעינה", (c === "permission-denied" ? "אין הרשאת גישה לנתונים. פנה למנהל המערכת." : "בדוק חיבור לרשת ונסה שוב.") + " (קוד: " + c + ")" + (c === "permission-denied" ? "" : " " + String(e?.message || "").slice(0, 140)), c === "permission-denied" ? "denied" : true); }
   }
 
   /* ---------- auth screens ---------- */
@@ -2076,11 +2154,137 @@ setTimeout(() => { if (!navigator.onLine) netState(); }, 0);
     const a = h("div", { class: "auth" }, ...n), m = authMode, dir = aPrev === "in" && m === "up" ? "l" : aPrev === "up" && m === "in" ? "r" : "n"; aPrev = m;
     if ($app.querySelector(".auth")) vt(() => { show(a); stag(a, ":scope > *", 8); }, dir, "auth"); else { show(a); fx(a); stag(a, ":scope > *", 8); }
   };
+  const reloadNow = async e => { const b = e.currentTarget; busy(b, true); if (!(await netPing())) { busy(b, false); return toast("עדיין אין חיבור"); } location.reload(); };   // never reload into a dead network
   function screenMsg(title, body, retry) {
     authMode = null;
     authBox(logo(), h("h1", {}, title), h("p", { class: "sub" }, body),
-      retry && h("button", { class: "btn", onclick: () => canRefresh() && route() }, "נסה שוב"),
-      h("button", { class: "btn ghost", onclick: () => signOut(auth) }, "יציאה"));
+      retry && h("button", { class: "btn", onclick: reloadNow }, "טעינה מחדש"),
+      retry !== true && h("button", { class: "lnk", onclick: () => signOut(auth) }, "יציאה מהחשבון"));
+  }
+  /* ---------- connection problems. Nothing switches by itself. On failure we check which step is blocked, and offer a bypass only if that route really answered.
+     A device already on a bypass keeps it (fsProxy / fsRest) unless that exact route is dead ---------- */
+  const sGet = k => { try { return sessionStorage.getItem(k); } catch { return null; } };
+  const setMode = m => { try { for (const k of ["fsProxy", "fsRest", "fsPxBad"]) localStorage.removeItem(k); if (m === "px") localStorage.setItem("fsProxy", "1"); else if (m === "rs") localStorage.setItem("fsRest", String(Date.now())); if (m) localStorage.setItem("fsSince", String(Date.now())); else localStorage.removeItem("fsSince"); } catch {} };
+  const lsG = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  const autoBypass = m => { try { sessionStorage.setItem("fsAuto", "1"); } catch {} startBypass(m, true); };
+  const startBypass = (m, auto) => { try { localStorage.setItem("fsOk", "1"); sessionStorage.setItem("fsByp", "1"); sessionStorage.removeItem("fsBack"); } catch {} const d = lsJ("fsDiag"); if (d) saveDiag({ ...d, path: [...d.path, m], auto: d.auto || !!auto }); setMode(m); fbReload(); };
+  const probe = async (url, init = {}) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 8000); try { return await fetch(url, { cache: "no-store", ...init, signal: c.signal }); } catch { return null; } finally { clearTimeout(t); } };
+  /* ---------- connection report: a device that only connected through a bypass writes ONE short log (sys/connLog, u[uid]) for the admin ---------- */
+  let lastErr = "", trace = {};
+  const lsJ = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+  const saveDiag = v => { try { localStorage.setItem("fsDiag", JSON.stringify(v)); } catch {} };
+  async function connReport() {
+    try {
+      const m = RST ? "rs" : "px", mark = user.uid + ":" + m;
+      const tried = lsJ("fsLogTry");
+      if (localStorage.getItem("fsLogged") === mark || (tried?.mark === mark && Date.now() - tried.t < 864e5)) return;
+      localStorage.setItem("fsLogTry", JSON.stringify({ mark, t: Date.now() }));
+      let d = lsJ("fsDiag"); const later = !d || d.uid !== user.uid || !d.path?.length;   // no tap recorded = already on the bypass
+      if (later) { trace = {}; await Promise.all([fsAnswers(R_BASE, "direct"), fsAnswers(`https://${PX_HOST}/v1/${R_NAME.slice(0, -1)}`, "proxy")]); d = { t: Date.now(), path: [], ...trace }; }
+      const reach = async n => (await probe(`https://${n}.googleapis.com/`, { mode: "no-cors" })) ? "עונה" : "לא עונה";
+      const [idt, sec] = await Promise.all([reach("identitytoolkit"), reach("securetoken")]);
+      const res = x => x ? (x.ok ? "עונה" : "לא עונה") + ` (${x.res}, ${x.ms}ms)` : "לא נבדק";
+      const c = navigator.connection || {}, way = { px: "פרוקסי", rs: "REST" };
+      const why = { stream: "החיבור הרציף חסום", host: "שרת הנתונים חסום", slow: "חיבור איטי מאוד" }[d.kind];
+      const r = [
+        `עובד: ${member.emp || (user.email || "").replace(MAIL, "")} (${member.role})`,
+        `תאריך: ${new Date().toLocaleString("he-IL")}`,
+        `נפתר באמצעות: ${way[m]}`,
+        `איך: ${later ? "המכשיר כבר היה במעקף (הבדיקות נעשו אחרי החיבור)" : `${d.auto ? "אוטומטית, לפי אישור קודם" : "לחיצה של המשתמש"}: ישיר ← ` + d.path.map(p => way[p]).join(" ← ")}`,
+        `מה זוהה: ${why || "לא תועד"}`,
+        d.err ? `שגיאה מקורית: ${d.err}` : "",
+        `חיבור ישיר לנתונים: ${res(d.direct)}`,
+        `דרך הפרוקסי: ${res(d.proxy)}`,
+        `התחברות: identitytoolkit ${idt}, securetoken ${sec}`,
+        `רשת: ${[c.type, c.effectiveType, c.downlink != null && c.downlink + "Mbps", c.rtt != null && "rtt " + c.rtt + "ms", c.saveData && "חיסכון בנתונים"].filter(Boolean).join(", ") || "המכשיר לא מדווח"}`,
+        `צורת הפעלה: ${matchMedia("(display-mode: standalone)").matches ? "אפליקציה מותקנת" : "דפדפן"}`,
+        `מכשיר: ${navigator.userAgent}`].filter(Boolean).join("\n").slice(0, 1500);
+      await setDoc(doc(db, NS, GROUP, "sys", "connLog"), { u: { [user.uid]: { t: Date.now(), m, r } } }, { merge: true });
+      localStorage.setItem("fsLogged", mark); localStorage.removeItem("fsDiag");
+    } catch {}
+  }
+  const fsAnswers = async (base, name) => {   // one small read of my own member doc; only a real Firestore answer counts (a filter's block page does not)
+    const t0 = Date.now(), note = (ok, res) => { if (name) trace[name] = { ok, res, ms: Date.now() - t0 }; return ok; };
+    try {
+      const tk = await Promise.race([auth.currentUser.getIdToken(), new Promise((_, no) => setTimeout(no, 8000))]);
+      const r = await probe(`${base}/${NS}/main/members/${user.uid}`, { headers: { Authorization: "Bearer " + tk } });
+      const b = r && await r.json(); return note(!!(b && (b.name || b.error?.status)), r ? "HTTP " + r.status : "אין תשובה");
+    } catch { return note(false, "תשובה לא תקינה"); }
+  };
+  const authAnswers = async () => (await Promise.all(["identitytoolkit", "securetoken"].map(n => probe(`https://${n}.googleapis.com/`, { mode: "no-cors" })))).every(Boolean);
+  async function diagnose() {
+    if (!navigator.onLine) return { kind: "off" };
+    if (!(await netPing())) return { kind: "weak" };
+    if (!user) return { kind: (await authAnswers()) ? "weak" : "auth" };
+    const t = Date.now(), [rs, px] = await Promise.all([fsAnswers(R_BASE, "direct"), fsAnswers(`https://${PX_HOST}/v1/${R_NAME.slice(0, -1)}`, "proxy")]), slow = (rs ? trace.direct?.ms : px ? trace.proxy?.ms : Date.now() - t) > 4500;   // judged by the route that answered: a direct request that hangs is a block, not slowness
+    const kind = slow ? "slow" : rs ? "stream" : "host";
+    if ((rs || px) && !PX && !RST) saveDiag({ t: Date.now(), uid: user.uid, kind, err: lastErr, path: [], ...trace });
+    if (rs || px) return { kind, rs, px };
+    if (!(await authAnswers())) return { kind: "auth" };
+    return { kind: slow ? "weak" : "all" };
+  }
+  const bestRoute = d => { let role = ""; try { role = localStorage.getItem("lastRole") || ""; } catch {} return d.px ? "px" : d.rs && (!role || role === "volunteer") ? "rs" : null; };
+  async function connFail(fromCard) {
+    show(h("div", { class: "auth" }, logo(), loading("בודקים את החיבור…"))); splashReady();
+    const who = user?.uid, d = await diagnose(); if (user?.uid !== who) return;
+    const calm = ["off", "weak", "slow"].includes(d.kind);
+    if (PX || RST) {
+      const alive = RST ? d.rs : d.px;
+      if (calm || d.kind === "auth") return screenConn(calm && d.kind !== "off" ? "weak" : d.kind);   // not proof that this route is dead: keep it
+      if (sGet("fsByp") && PX && d.rs) return startBypass("rs");   // the person asked for the bypass: go on to its second route
+      if (alive && !sGet("fsByp")) return screenConn("weak", PX && d.rs ? "rs" : null);
+      try { if (sGet("fsByp")) sessionStorage.setItem("fsBack", "failed"); sessionStorage.removeItem("fsByp"); } catch {}
+      setMode(""); return fbReload();   // back to the direct connection (no loop: it has no bypass to leave)
+    }
+    if (d.kind === "stream" && !fromCard && !sGet("fsAgain")) { try { sessionStorage.setItem("fsAgain", "1"); } catch {} return route(); }   // one quiet retry, so a short blip is not called a block
+    try { sessionStorage.removeItem("fsAgain"); } catch {}
+    if (d.kind === "slow") return screenConn("weak", bestRoute(d));
+    if (d.kind === "stream" || d.kind === "host") { const m = bestRoute(d); if (m && lsG("fsOk") && !sGet("fsBack") && !sGet("fsAuto")) return autoBypass(m);
+      return screenConn(!m ? "staff" : sGet("fsBack") ? "failed" : d.kind, m); }
+    screenConn(d.kind);
+  }
+  function screenConn(kind, mode) {   // plain words, one main button, at most one link
+    authMode = null; clearInterval(diagTimer);
+    const bypass = kind === "stream" || kind === "host", calm = kind === "off" || kind === "weak";
+    const [title, text] = bypass ? ["לא מצליחים להתחבר", "נראה שמשהו במכשיר או ברשת חוסם את האפליקציה, למשל תוכנת סינון."]
+      : { off: ["אין אינטרנט", "כדאי לנסות לפי הסדר:"], weak: ["האינטרנט חלש כרגע", "כדאי לנסות לפי הסדר:"],
+          auth: ["הכניסה חסומה", "משהו במכשיר או ברשת חוסם את הכניסה. אפשר לשלוח בדיקה לתמיכה ונעזור."],
+          staff: ["החיבור חסום בחשבון צוות", "אפשר לנסות ממכשיר או רשת אחרים, או לשלוח בדיקה לתמיכה."] }[kind] || ["עדיין לא מצליחים להתחבר", "אפשר לשלוח בדיקה לתמיכה ונעזור."];
+    const tips = () => h("ol", { class: "cng cnt" }, ["להפעיל מצב טיסה לכמה שניות ואז לכבות", "לעבור מ־Wi-Fi לאינטרנט של הטלפון, או להפך", "לעבור למקום עם קליטה טובה יותר"].map(t => h("li", {}, t)));
+    const refresh = drop => async e => { const b = e.currentTarget; busy(b, true); if (!(await netPing())) { busy(b, false); return toast("עדיין אין חיבור"); } if (drop) { setMode(""); try { sessionStorage.removeItem("fsByp"); sessionStorage.removeItem("fsBack"); } catch {} } location.reload(); };
+    const main = (t, fn) => h("button", { class: "btn", onclick: fn }, t), link = (t, fn) => h("button", { class: "cnl", type: "button", onclick: fn }, t);
+    const page = (t, p, list, ...actions) => authBox(!list && h("button", { class: "cnu", type: "button", onclick: reloadNow }, ico("reload"), h("span", {}, "טעינה מחדש")), h("div", { class: "cn" }, h("span", { class: "cni" }, ico("alert")), h("h1", {}, t), h("p", {}, p), list && tips()),
+      h("div", { class: "cna" }, ...actions, !user && link("חזרה למסך הכניסה", () => screenLogin("in"))));
+    const noFilter = () => page("בואו ננסה שוב", "כדאי לנסות לפי הסדר:", true, main("טעינה מחדש", refresh(true)), link("חזרה", () => screenConn(kind, mode)));
+    if (bypass) return page(title, text, false, main("התחברות בדרך אחרת", () => startBypass(mode)), link("אין לי סינון במכשיר", noFilter));
+    if (calm) return page(title, text, true, main("טעינה מחדש", refresh(false)), mode && link("ניסיתי ועדיין לא עובד", () => screenConn("stream", mode)));
+    page(title, text, false, main("שליחת בדיקה לתמיכה", () => { location.href = DIAG_URL + "?from=app&c=" + kind; }));
+  }
+  async function staleCard() {   // the app opened from the saved copy
+    if (!(navigator.onLine && await netPing())) return;
+    if (!PX && !RST && lsG("fsOk") && !sGet("fsAuto")) {   // already agreed once: switch without asking
+      const d = await diagnose(), m = (d.kind === "stream" || d.kind === "host") && bestRoute(d);
+      if (m) return autoBypass(m);
+    }
+    const since = Date.now(), close = () => { clearInterval(iv); box.remove(); };
+    const box = h("div", { class: "cnc", role: "status" }, h("b", {}, "המידע אולי לא מעודכן"), h("p", {}, "לא הצלחנו להתחבר כרגע."),
+      h("div", {}, sGet("fsRl") ? h("button", { class: "go", onclick: () => { close(); connFail(true); } }, "לתקן") : h("button", { class: "go", onclick: e => { try { sessionStorage.setItem("fsRl", "1"); } catch {} reloadNow(e); } }, "טעינה מחדש"), h("button", { onclick: close }, "לסגור")));
+    const iv = setInterval(() => { if (lastData > since || !user) close(); }, 4000);
+    document.querySelector(".cnc")?.remove(); document.body.append(box);
+  }
+  /* every 3 days on a bypass: quietly test the real direct connection (a second, signed-out Firestore: "permission denied" proves the server was reached).
+     Works -> the next launch is direct. Fails -> stay on the bypass. Nothing visible happens either way */
+  async function tryDirect() {
+    try {
+      if (!(PX || RST) || !navigator.onLine) return;
+      if (Date.now() - (+lsG("fsSince") || (RST ? +lsG("fsRest") : 0)) < 2592e5) return;
+      const d = initializeFirestore(initializeApp(FIREBASE_CONFIG, "direct" + Date.now()), {});
+      let ok = false;
+      try { await Promise.race([_getDoc(_doc(d, NS, "main", "sys", "conn")), new Promise((_, no) => setTimeout(no, 15000, new Error("timeout")))]); ok = true; }
+      catch (e) { ok = e?.code === "permission-denied"; }
+      terminate(d).catch(() => {});
+      if (ok) setMode(""); else localStorage.setItem("fsSince", String(Date.now()));
+    } catch {}
   }
   function screenDiag(c) {
     if (!navigator.onLine) return screenMsg("אין חיבור לאינטרנט", "בדוק Wi-Fi או נתונים סלולריים ונסה שוב.", true);
@@ -2125,7 +2329,7 @@ setTimeout(() => { if (!navigator.onLine) netState(); }, 0);
       const go = async () => {
         busy(btn, true); msg.textContent = "";
         try { await (isIn ? signInWithEmailAndPassword : createUserWithEmailAndPassword)(auth, id + MAIL, pw.value); }
-        catch { msg.textContent = isIn ? "מספר עובד או סיסמה שגויים." : "לא ניתן ליצור חשבון. ייתכן שהמספר כבר רשום."; busy(btn, false); }
+        catch (e) { if (e?.code === "auth/network-request-failed") return connFail(); msg.textContent = isIn ? "מספר עובד או סיסמה שגויים." : "לא ניתן ליצור חשבון. ייתכן שהמספר כבר רשום."; busy(btn, false); }
       };
       if (isIn) go(); else warnPw(go);   // creating an account: warn first that the password cannot be recovered
     } }, h("div", { class: "grp" }, h("label", {}, "מספר עובד", emp), h("label", {}, "סיסמה", h("div", { class: "pw" }, pw, eye))), msg, btn);
@@ -2210,22 +2414,45 @@ setTimeout(() => { if (!navigator.onLine) netState(); }, 0);
      0 extra writes and 0 extra reads (the month is already read). Everything else (members, months, settings, support) goes to log/{YYYY-MM}.x by logAct (best effort). ---------- */
   const lgEntry = (a, x = {}) => ({ t: Date.now(), u: user.uid, un: String(member.n).slice(0, 40), a, ...x });
   const lgPush = (old, en) => { const a = Array.isArray(old) ? old : []; return a.length >= 30 ? [...a.slice(1), en] : [...a, en]; };
-  let lgOffT = 0;   // time of the last log refusal by the Rules. For 2 minutes actions skip the log (no doubled commits); after that the log is tried again, so ONE refusal no longer silences the log for the whole session
+  /* A Rules refusal never silences the log: refresh my member card (the name may have changed) and try again WITH the log.
+     Only a second refusal saves the action without it, so the user is never blocked. Extra reads / writes happen only on a refusal. */
   const lgTry = async f => {
-    if (Date.now() - lgOffT < 12e4) return f(false);
     try { return await f(true); } catch (e) {
       if (e?.code !== "permission-denied") throw e;
-      const r = await f(false); lgOffT = Date.now();
-      try { localStorage.setItem("lgErr", JSON.stringify({ t: lgOffT, m: String(e?.message || e).slice(0, 200) })); } catch {}   // last refusal, readable later from the console / diag
-      console.warn("[log] the Rules refused the log entry: this action was saved WITHOUT a log entry", e?.message || e); return r;
+      try { const s = await getDoc(doc(db, NS, GROUP, "members", user.uid)); if (s.exists()) Object.assign(member, s.data()); } catch {}
+      try { return await f(true); } catch (e2) {
+        if (e2?.code !== "permission-denied") throw e2;
+        const r = await f(false);
+        try { localStorage.setItem("lgErr", JSON.stringify({ t: Date.now(), m: String(e2?.message || e2).slice(0, 200) })); } catch {}
+        console.warn("[log] the Rules refused the log entry: this action was saved WITHOUT a log entry", e2?.message || e2); return r;
+      }
     }
   };
-  function logAct(a, x = {}) {   // admin only, best effort: never blocks or fails the action
+  /* admin actions go through a small outbox on the device: an entry leaves it only after the server confirmed it.
+     Resending is harmless (arrayUnion ignores an identical entry). */
+  const LGQ = "lgQueue", lgBusy = new Set();
+  let lgMemQ = [];
+  const lgQGet = () => { try { return JSON.parse(localStorage.getItem(LGQ) || "[]"); } catch { return lgMemQ; } };
+  const lgQSet = a => { lgMemQ = a.slice(-50); try { localStorage.setItem(LGQ, JSON.stringify(lgMemQ)); } catch {} };
+  const lgKey = q => q.g + "|" + q.en.u + "|" + q.en.t + "|" + q.en.a + "|" + (q.en.tg || "");
+  function lgFlush() {
+    for (const q of lgQGet()) {
+      const key = lgKey(q);
+      if (q.en.u !== user?.uid || lgBusy.has(key)) continue;
+      const drop = () => lgQSet(lgQGet().filter(z => lgKey(z) !== key));
+      if (Date.now() - q.en.t > 6 * 864e5) { drop(); continue; }   // too old for the Rules
+      lgBusy.add(key);
+      setDoc(doc(db, NS, q.g, "log", q.id), { x: arrayUnion(q.en) }, { merge: true })
+        .then(drop, e => console.warn("[log] kept for retry", e?.code || e)).finally(() => lgBusy.delete(key));
+    }
+  }
+  function logAct(a, x = {}) {   // admin only: never blocks or fails the action
     try {
       const en = { t: Date.now(), u: user.uid, un: String(member.n).slice(0, 40), a };
       for (const k of ["tg", "tn", "b", "v"]) if (x[k] != null) en[k] = String(x[k]).slice(0, k === "tg" ? 128 : k === "tn" ? 40 : 80);
       const d = new Date();
-      return setDoc(doc(db, NS, GROUP, "log", idOf(d.getFullYear(), d.getMonth())), { x: arrayUnion(en) }, { merge: true }).catch(() => {});
+      lgQSet([...lgQGet(), { g: GROUP, id: idOf(d.getFullYear(), d.getMonth()), en }]);
+      lgFlush();
     } catch {}
   }
   async function mutate(id, k, half) {
@@ -2239,7 +2466,8 @@ setTimeout(() => { if (!navigator.onLine) netState(); }, 0);
       if (half && s.lk) throw new Error("blk");   // shift locked by staff: no new registrations
       const old = s.s?.[uid] || null, c = { a: s.cnt?.a ?? 0, b: s.cnt?.b ?? 0 };
       oldH = old?.h ?? null;
-      if (old && half) throw new Error("registered");   // changing halves = cancel + register again
+      if (old && half) throw new Error("registered");
+      if (!old && half && half !== "b" && s.start.toMillis() + 4 * 36e5 <= Date.now()) throw new Error("started");   // changing halves = cancel + register again
       if (!old && !half) throw new Error("gone");
       const has = (e, x) => !!e && (e.h === "ab" || e.h === x);
       for (const x of ["a", "b"]) {
@@ -2617,7 +2845,7 @@ const navTab = k => {
   /* ---------- full logout: sign out + wipe everything cached on this device (Firestore cache, Cache Storage, service worker, storage), keeping only the theme and the setup flag ---------- */
   async function fullLogout(btn) {
     busy(btn, true);
-    const keep = ["szmc_theme", "vsw_setup_done", "nurseGuideDone", "volGuideDone", "updSeen", "vsw_prog", "szmc_push_off"].map(k => { try { return [k, localStorage.getItem(k)]; } catch { return [k, null]; } });
+    const keep = ["szmc_theme", "vsw_setup_done", "nurseGuideDone", "volGuideDone", "updSeen", "vsw_prog", "szmc_push_off", "fsOk", "vsOpens"].map(k => { try { return [k, localStorage.getItem(k)]; } catch { return [k, null]; } });
     try { mem.clear(); } catch {}
     try { await pushDetach(); } catch {}
     try { await signOut(auth); } catch {}
@@ -2686,6 +2914,7 @@ function erudaSync() {
       ...(filtered() ? [filterCapsule(close)] : []),
       h("nav", { class: "dnav", "aria-label": "תפריט" },
         ...(member?.role === "volunteer" ? [h("button", { class: "ditem", onclick: () => { close(); openActivity(); } }, ico("list"), h("span", { class: "dtt" }, "הפעילות שלי", h("small", { class: "dsub" }, "משמרות, שעות והיסטוריה")), ico("cl"))] : []),
+        ...(member?.role === "volunteer" ? [h("button", { class: "ditem", onclick: () => { close(); openReports(true); } }, ico("list"), h("span", { class: "dtt" }, "דוחות", h("small", { class: "dsub" }, "הדוחות האישיים שלי")), ico("cl"))] : []),
         h("button", { class: "ditem", onclick: () => { close(); navTab("me"); } }, ico("gear"), h("span", { class: "dtt" }, "הגדרות", h("small", { class: "dsub" }, "פרופיל, תצוגה והתראות")), ico("cl")),
         ...(isInst() ? [h("button", { class: "ditem", onclick: () => { close(); openVolunteers(); } }, ico("user"), h("span", { class: "dtt" }, "מתנדבים", h("small", { class: "dsub" }, "יומן פעילות")), ico("cl")), h("button", { class: "ditem", onclick: () => { close(); openReports(); } }, ico("list"), h("span", { class: "dtt" }, "דוחות", h("small", { class: "dsub" }, "חודשי ושנתי · צפייה, PDF ו-Excel")), ico("cl"))] : []),
         h("button", { class: "ditem", onclick: () => { close(); openContact(); } }, h("i", { class: "dwrap" }, ico("mail"), alOn("sup") ? h("em", { class: "rdot" }) : null), h("span", { class: "dtt" }, "צור קשר", h("small", { class: "dsub" }, "תמיכה טכנית והצעות ייעול")), ico("cl")),
@@ -3005,6 +3234,55 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
     return { title, has: true, nodes, rows: rpRowsY(A, yr), file: "דוח-שנתי-" + yr };
   }
 
+  /* ---- volunteer's personal reports: computed from the month documents (the binding source), only my entries in shifts that ended ---- */
+  function myShifts(v, y, mo) {
+    return Object.entries(v?.shifts || {}).flatMap(([k, s]) => {
+      const m = /^d(\d+)_s([1-3])$/.exec(k), e = s?.s?.[user.uid];
+      return m && e && past(s) ? [{ y, m: mo, d: +m[1], i: +m[2] - 1, st: startMs(s), h: e.h, hrs: hoursOf(e) }] : [];
+    }).sort((a, b) => a.d - b.d || a.i - b.i);
+  }
+  const mySum = xs => xs.reduce((u, x) => u + x.hrs, 0);
+  const myDays = xs => new Set(xs.map(x => x.m + "-" + x.d)).size;
+  const myHead = y => rpCover(`${member?.n || ""} · ${y}`);
+  const myHero = rows => rpHero(null, rows[0], rows[1]);
+  const myBars = xs => { const ty = [0, 1, 2].map(i => mySum(xs.filter(x => x.i === i))), mx = Math.max(...ty),
+    wd = Array(7).fill(0); for (const x of xs) wd[new Date(x.y, x.m, x.d).getDay()] += x.hrs; const mw = Math.max(...wd);
+    return [rpSec("לפי משמרת", "שעות", ...ty.map((v, i) => h("div", { class: "rphb" }, h("span", {}, RP_T[i]), h("div", { class: "rptr" }, h("i", { style: `width:${mx ? Math.round(v * 100 / mx) : 0}%` })), h("b", {}, String(v))))),
+      rpSec("לפי יום בשבוע", "שעות", h("div", { class: "rpcols", style: "height:116px" }, ...wd.map((v, w) => h("div", {}, h("b", {}, String(v)), h("u", { style: `height:${mw ? Math.max(2, Math.round(v * 80 / mw)) : 2}px` }), ["א", "ב", "ג", "ד", "ה", "ו", "ש"][w]))))]; };
+  const myList = xs => xs.map(x => [rpDate(x.y, x.m, x.d), RP_WD[new Date(x.y, x.m, x.d).getDay()], NAMES[x.i] + (x.h === "a" || x.h === "b" ? " · " + HL[x.h] : ""), x.hrs]);
+  const myRows = (kind, title, xs) => [["דוח התנדבות אישי " + kind, title], ["שם", member?.n || ""], ["הופק ב", new Date().toLocaleDateString("he-IL")], [],
+    ["שעות התנדבות", mySum(xs)], ["משמרות", xs.length], ["ימי התנדבות", myDays(xs)], [], ["תאריך", "יום", "משמרת", "שעות"], ...myList(xs)];
+  const myNone = (title, s) => ({ title, has: false, nodes: [myHead(title), h("section", { class: "rpsec" }, h("p", { class: "rpem" }, s))] });
+
+  async function myMonthDoc(y, mo) {
+    const pm = mo ? mo - 1 : 11, py = mo ? y : y - 1;
+    const [e, pe] = await Promise.all([load(y, mo), load(py, pm).catch(() => null)]);
+    const title = rpTitle(y, mo), xs = myShifts(e.v, y, mo);
+    if (!xs.length) return myNone(title, "אין בחודש הזה משמרות שהסתיימו.");
+    const diff = pe && rpDone(y, mo) ? mySum(xs) - mySum(myShifts(pe.v, py, pm)) : null;
+    const nodes = [myHead(title), myHero([mySum(xs), [["משמרות", String(xs.length)], ["ימי התנדבות", String(myDays(xs))],
+      ...(diff == null ? [] : [["שעות לעומת " + rpMon(py, pm), (diff > 0 ? "+" : "") + diff]])]]), ...myBars(xs),
+      rpSec("המשמרות שלי", null, ...myList(xs).map(([d, w, n, hr]) => h("div", { class: "rphb" }, h("span", {}, d.slice(0, 5)), h("div", {}, `${w} · ${n}`), h("b", {}, String(hr)))))];
+    return { title, has: true, nodes, rows: myRows("חודשי", title, xs), file: "דוח-אישי-" + idOf(y, mo) };
+  }
+
+  async function myYearDoc(y) {
+    const title = "שנת " + y, bad = [], T = new Date();
+    const by = await Promise.all(Array.from({ length: 12 }, async (_, m) => {
+      if (new Date(y, m, 1) > T) return [];
+      try { return myShifts((await load(y, m)).v, y, m); } catch { bad.push(m); return []; }
+    }));
+    const xs = by.flat();
+    if (bad.length === 12) throw new Error("year");
+    const warn = bad.length ? h("p", { class: "rpem" }, "לא נטענו: " + bad.sort((a, b) => a - b).map(m => rpMon(y, m)).join(", ") + ". הנתונים חלקיים.") : null;
+    if (!xs.length) { const r = myNone(title, "אין בשנה הזו משמרות שהסתיימו."); if (warn) r.nodes.push(warn); return r; }
+    const mh = by.map(mySum), mx = Math.max(...mh);
+    const nodes = [myHead(title), ...(warn ? [warn] : []), myHero([mySum(xs), [["משמרות", String(xs.length)], ["ימי התנדבות", String(myDays(xs))], ["חודשים עם פעילות", String(by.filter(a => a.length).length)]]]),
+      rpSec("לפי חודש", "שעות", ...mh.map((v, m) => by[m].length ? h("div", { class: "rphb" }, h("span", {}, rpMon(y, m).split(" ")[0]), h("div", { class: "rptr" }, h("i", { style: `width:${Math.round(v * 100 / mx)}%` })), h("b", {}, String(v))) : null).filter(Boolean)),
+      ...myBars(xs)];
+    return { title, has: true, nodes, rows: bad.length ? null : myRows("שנתי", title, xs), file: "דוח-אישי-שנתי-" + y };
+  }
+
   /* ---- CSV (opens in Excel; UTF-8 BOM keeps the Hebrew intact) ---- */
   const rpDate = (y, m, d) => `${String(d).padStart(2, "0")}/${String(m + 1).padStart(2, "0")}/${y}`;
   function rpRowsM(o, ins, title, nm) {
@@ -3033,7 +3311,7 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
   const rpFooter = title => h("div", { class: "rpft" }, h("div", {}, logo(), h("span", {}, "שיבוץ מתנדבים")), h("span", {}, title));
 
   /* ---- one report on screen: back button, the document, PDF / Excel at the bottom. No month arrows here: the period is chosen on the reports screen. ---- */
-  function openReportView(kind, y, mo, auto) {
+  function openReportView(kind, y, mo, auto, mine) {
     const isM = kind === "m", ok = isM ? rpDone(y, mo) : rpDone(y, 11);
     let cur = null, gone = false;
     const box = h("div", { class: "rpdoc" }), act = h("div", { class: "rpact np" });
@@ -3045,15 +3323,15 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
       h("div", { class: "rpw" },
         h("div", { class: "rpbar np" }, h("button", { class: "rpbk", onclick: close }, ico("cr"), "חזרה"), h("h2", {}, isM ? "דוח חודשי" : "דוח שנתי")),
         box, act));
-    document.body.append(back); document.addEventListener("keydown", key);
+    back.nvClose = close; document.body.append(back); document.addEventListener("keydown", key);
     (async () => {
       box.replaceChildren(loading());
       let r;
-      try { r = isM ? await rpMonthDoc(y, mo) : await rpYearDoc(y); }
+      try { r = mine ? (isM ? await myMonthDoc(y, mo) : await myYearDoc(y)) : (isM ? await rpMonthDoc(y, mo) : await rpYearDoc(y)); }
       catch { if (!gone) box.replaceChildren(empty("alert", "לא ניתן לטעון את הדוח", "בדוק חיבור והרשאות ונסה שוב.")); return; }
       if (gone) return;
       cur = r; box.replaceChildren(h("div", { class: "rpmain" }, ...r.nodes), rpFooter(r.title));
-      if (!r.has) return;
+      if (!r.has || (mine && !r.rows)) return;
       const b1 = h("button", { class: "rhv", onclick: pdf }, "PDF"), b2 = h("button", { onclick: csv }, "Excel");
       b1.disabled = b2.disabled = !ok;
       act.replaceChildren(...[h("div", { class: "rpbtns" }, b1, b2), ok ? null : h("p", { class: "rpnote" }, isM ? "החודש עדיין לא הסתיים. כרגע ניתן לצפות בנתונים בלבד." : "השנה עדיין לא הסתיימה. כרגע ניתן לצפות בנתונים בלבד.")].filter(Boolean));
@@ -3063,13 +3341,13 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
 
   /* ---- which periods have a report: months with a stored month doc (12 back), years that have any. Existing past months are remembered on the device, missing ones for 30 days, so reopening costs ~0 reads. ---- */
   const rpJ = (k, d) => { try { return JSON.parse(rpLS(k) || d); } catch { return JSON.parse(d); } };
-  async function rpAvail() {
+  async function rpAvail(mine) {
     const T = new Date(), cy = T.getFullYear(), cm = cy * 12 + T.getMonth(), none = rpJ("rp.none", "{}"), have = new Set(rpJ("rp.have", "[]")), now = Date.now();
     const chk = async t => {
       const y = Math.floor(t / 12), m = t % 12, id = idOf(y, m), cur = t === cm;
-      if (!cur && have.has(id)) return true;
-      if (!cur && none[id] && now - none[id] < 30 * 864e5) return false;
-      try { const e = await load(y, m), ok = !!e.v?.shifts && Object.keys(e.v.shifts).length > 0; if (!cur) { if (ok) have.add(id); else none[id] = now; } return ok; }
+      if (!mine && !cur && have.has(id)) return true;
+      if (!mine && !cur && none[id] && now - none[id] < 30 * 864e5) return false;
+      try { const e = await load(y, m), ok = mine ? myShifts(e.v, y, m).length > 0 : !!e.v?.shifts && Object.keys(e.v.shifts).length > 0; if (!mine && !cur) { if (ok) have.add(id); else none[id] = now; } return ok; }
       catch { return null; }
     };
     const ts = Array.from({ length: 12 }, (_, i) => cm - i), oks = await Promise.all(ts.map(chk));
@@ -3077,31 +3355,31 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
     const months = ts.filter((_, i) => oks[i]).map(t => { const y = Math.floor(t / 12), m = t % 12, done = rpDone(y, m);
       return { key: idOf(y, m), y, m, name: rpTitle(y, m), done, st: done ? "מוכן לצפייה" : t === cm ? "החודש הנוכחי · בתהליך" : "בתהליך" }; });
     const ys = new Set(months.map(x => x.y));
-    for (let y = cy - 1; y > cy - 4; y--) {
+    for (let y = cy - 1; !mine && y > cy - 4; y--) {
       if (ys.has(y)) continue;
       for (const m of [11, 5, 0]) if (y * 12 + m < cm - 11 && await chk(y * 12 + m)) { ys.add(y); break; }
     }
     const years = [...ys].sort((a, b) => b - a).map(y => { const done = rpDone(y, 11);
       return { key: String(y), y, name: "שנת " + y, done, st: done ? "מוכן לצפייה" : y === cy ? "השנה הנוכחית · בתהליך" : "בתהליך" }; });
-    rpLS("rp.have", JSON.stringify([...have].slice(-80)));
-    rpLS("rp.none", JSON.stringify(Object.fromEntries(Object.entries(none).filter(([, v]) => now - v < 30 * 864e5))));
+    if (!mine) rpLS("rp.have", JSON.stringify([...have].slice(-80)));
+    if (!mine) rpLS("rp.none", JSON.stringify(Object.fromEntries(Object.entries(none).filter(([, v]) => now - v < 30 * 864e5))));
     return { months, years };
   }
 
   /* ---- the reports screen (hamburger menu): two panels, each a list of the periods that have a report. Tap one: View / PDF / Excel open under it. The chosen period is remembered. ---- */
-  function openReports() {
+  function openReports(mine) {
     let gone = false, A = null, cM = null, cY = null;
     const close = () => { gone = true; document.removeEventListener("keydown", key); back.remove(); };
     const key = e => { if (e.key === "Escape" && document.body.lastElementChild === back) close(); };
     const bodyM = h("div", { class: "rhl" }, h("p", { class: "rhe" }, "טוען…")), bodyY = h("div", { class: "rhl" }, h("p", { class: "rhe" }, "טוען…"));
     const exp = async (kind, it, btn) => {
       const old = btn.textContent; btn.disabled = true; btn.textContent = "מכין…";
-      try { const r = kind === "m" ? await rpMonthDoc(it.y, it.m) : await rpYearDoc(it.y); if (r.rows) rpSave(r.file + ".csv", rpCsv(r.rows)); else toast("אין נתונים להורדה"); }
+      try { const r = kind === "m" ? await (mine ? myMonthDoc : rpMonthDoc)(it.y, it.m) : await (mine ? myYearDoc : rpYearDoc)(it.y); if (r.rows) rpSave(r.file + ".csv", rpCsv(r.rows)); else toast("אין נתונים להורדה"); }
       catch { toast("לא ניתן להכין את הקובץ"); }
       btn.textContent = old; btn.disabled = !it.done;
     };
     const acts = (kind, it) => {
-      const m = kind === "m", go = a => () => openReportView(kind, it.y, m ? it.m : 0, a);
+      const m = kind === "m", go = a => () => openReportView(kind, it.y, m ? it.m : 0, a, mine);
       const v = h("button", { class: "rhv", onclick: go() }, "צפייה"), p = h("button", { onclick: go("pdf") }, "PDF"), x = h("button", { onclick: () => exp(kind, it, x) }, "Excel");
       p.disabled = x.disabled = !it.done;
       return h("div", { class: "rha" }, h("div", { class: "rhb" }, v, p, x), it.done ? null : h("p", { class: "rhn" }, m ? "החודש עדיין לא הסתיים. כרגע ניתן לצפות בלבד." : "השנה עדיין לא הסתיימה. כרגע ניתן לצפות בלבד."));
@@ -3117,13 +3395,13 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
     const panel = (title, desc, body) => h("section", { class: "rhp" }, h("h2", {}, title), h("p", { class: "rhd" }, desc), body);
     const back = h("div", { class: "rp rphub", role: "dialog", "aria-modal": "true", "aria-label": "דוחות" },
       h("div", { class: "rhtop" }, h("div", { class: "rpwm" }, logo()),
-        h("div", { class: "rhin" }, h("div", { class: "rplg" }, logo()), h("div", {}, h("h1", {}, "דוחות"), h("small", {}, "סיכומי פעילות המתנדבים"))),
+        h("div", { class: "rhin" }, h("div", { class: "rplg" }, logo()), h("div", {}, h("h1", {}, "דוחות"), h("small", {}, mine ? "סיכומי ההתנדבות שלי" : "סיכומי פעילות המתנדבים"))),
         h("button", { class: "rhx", "aria-label": "סגירה", onclick: close }, ico("x"))),
       h("div", { class: "rhbody" },
         panel("דוח חודשי", "12 החודשים האחרונים שיש להם נתונים.", bodyM),
         panel("דוח שנתי", "שנים שיש להן נתונים.", bodyY)));
-    document.body.append(back); document.addEventListener("keydown", key);
-    rpAvail().then(a => {
+    back.nvClose = close; document.body.append(back); document.addEventListener("keydown", key);
+    rpAvail(mine).then(a => {
       if (gone) return; A = a;
       const pk = (items, saved) => items.find(i => i.key === saved) || items.find(i => i.done) || items[0] || null;
       cM = pk(A.months, rpLS("rp.m")); cY = pk(A.years, rpLS("rp.y")); paint();
@@ -3197,7 +3475,7 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
   function openGapEdit(x0, onSaved) {
     const H = 36e5, t = new Date();
     const mid = z => idOf(z.y, z.m), kOf = z => `d${z.d}_s${z.i + 1}`, keyOf = z => mid(z) + "|" + kOf(z), live = z => mem.get(mid(z))?.v?.shifts?.[kOf(z)];
-    let L = [0, 1].flatMap(k => { const q = new Date(t.getFullYear(), t.getMonth() + k, 1), e = mem.get(idOf(q.getFullYear(), q.getMonth())); return e ? flat(e, q.getFullYear(), q.getMonth()) : []; }).filter(z => z.st > Date.now()).sort((a, b) => a.st - b.st);
+    let L = [0, 1].flatMap(k => { const q = new Date(t.getFullYear(), t.getMonth() + k, 1), e = mem.get(idOf(q.getFullYear(), q.getMonth())); return e ? flat(e, q.getFullYear(), q.getMonth()) : []; }).filter(z => z.st + 8 * H > Date.now()).sort((a, b) => a.st - b.st);
     let idx = L.findIndex(z => z.y === x0.y && z.m === x0.m && z.d === x0.d && z.i === x0.i);
     if (idx < 0) { L = [x0]; idx = 0; }
     const drafts = new Map(), dirty = d => d.a !== d.a0 || d.b !== d.b0;
@@ -3221,7 +3499,7 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
         for (const z of todo) {
           const d = drafts.get(keyOf(z)), tg = { a: d.a, b: d.b }, pu = push && grewOne(z, d), a0 = d.a0, b0 = d.b0;
           await staffEdit(mid(z), kOf(z), s1 => {
-            if (startMs(s1) <= Date.now()) throw new Error("started");
+            if (past(s1)) throw new Error("started");
             const c1 = s1.cnt || {}, mn = { a: minOf(s1, "a", tg.a, a0), b: minOf(s1, "b", tg.b, b0) };   // the requirement is exactly what the editor shows
             const cp = { a: Math.max(s1.cap?.a ?? 4, c1.a ?? 0, mn.a), b: Math.max(s1.cap?.b ?? 4, c1.b ?? 0, mn.b) };   // capacity is only raised when the requirement exceeds it
             const ts = Date.now();
@@ -3359,7 +3637,7 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
     const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     let Y = today.getFullYear(), M = today.getMonth(), D = today.getDate(), shifts = [null, null, null], sel = -1, split = false, push = true, saving = false;
     const add = { a: 1, b: 1 };
-    const live = i => !!shifts[i] && startMs(shifts[i]) > Date.now();
+    const live = i => !!shifts[i] && !past(shifts[i]);   // editable until the shift ends
     const mins = () => ({ a: shifts[sel]?.min?.a ?? 0, b: shifts[sel]?.min?.b ?? 0 });
     const pick = i => { sel = i; split = add.a !== add.b || (live(i) && !halvesEqual(shifts[i], mins().a, mins().b)); };   // halves that already differ open split
     const err = h("p", { class: "msg", role: "alert" }), dyn = h("div", {}, loading()), pushBox = h("div");
@@ -3373,14 +3651,14 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
         cf.remove(); toast(!openNow ? "החוסר נוסף, והוא מאויש על ידי מתנדבים שכבר משובצים" : pu ? "החוסר נוסף, והתראה תישלח למתנדבים" : "החוסר נוסף", !openNow || pu ? 3200 : 2400); shell();
       } catch (er) { err.textContent = ERR[er.message] || (er?.code === "permission-denied" ? "אין הרשאה לפעולה" : "הפעולה נכשלה. רענן ונסה שוב."); saving = false; busy(btn, false); no.disabled = false; }
     } }, "הוסף חוסר");
-    const di = h("input", { type: "date", min: ymd(today), max: ymd(last), value: ymd(today), onchange: () => onDate() });
+    const di = h("input", { type: "date", min: ymd(new Date(now - 8 * H)), max: ymd(last), value: ymd(today), onchange: () => onDate() });
     const paint = fid => {
       const sh = shifts[sel], any = [0, 1, 2].some(live), on = live(sel), total = add.a + add.b;
       ok.disabled = !on || !total || saving;
       const tiles = h("div", { class: "gash", role: "radiogroup", "aria-label": "בחירת משמרת" }, ...[0, 1, 2].map(i => h("button", { class: "gas", type: "button", role: "radio", "aria-checked": String(sel === i), disabled: !live(i), "data-f": "sh" + i, onclick: () => { pick(i); paint("sh" + i); } },
         h("b", {}, NAMES[i].replace(/^משמרת /, "")), shifts[i] ? h("small", {}, tr(startMs(shifts[i]), startMs(shifts[i]) + 8 * H)) : null, shifts[i] ? gapCap(shifts[i]) : null)));
       const parts = [tiles];
-      if (!any) parts.push(h("p", { class: "mut sm", style: "text-align:center" }, shifts.some(Boolean) ? "כל המשמרות ביום הזה כבר התחילו." : "אין משמרות בתאריך הזה. החודש עדיין לא נוצר."));
+      if (!any) parts.push(h("p", { class: "mut sm", style: "text-align:center" }, shifts.some(Boolean) ? "כל המשמרות ביום הזה כבר הסתיימו." : "אין משמרות בתאריך הזה. החודש עדיין לא נוצר."));
       if (on) {
         const m = mins(), ra = m.a + add.a, rb = m.b + add.b, halves = split ? ["a", "b"] : ["ab"], canMerge = split && add.a === add.b && halvesEqual(sh, ra, rb), st = startMs(sh);
         const val = x => x === "ab" ? add.a : add[x], lab = x => x === "ab" ? "המשמרת" : HL[x];
@@ -3435,7 +3713,7 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
     const baseOf = T => PLAN.filter(([dd, i, ty]) => !(dd === 1 && i === 1 && ty === "a" && winter(addD(T, 1)))).map(([dd, i, type]) => {   // Friday morning is the second half only; summer time only: Friday evening first half is added, and Saturday evening is the second half only
       const D = addD(T, dd); if (dd === 2 && i === 1 && !winter(D)) type = "b";
       const y = D.getFullYear(), m = D.getMonth(), d = D.getDate(), s = shOf(idOf(y, m), d, i + 1);
-      return { y, m, d, i, type, s, live: !!s && startMs(s) > Date.now() };
+      return { y, m, d, i, type, s, live: !!s && startMs(s) + (type === "a" ? 4 : 8) * H > Date.now() };
     });
     const span = r => { const o = r.type === "b" ? 4 : 0; return [startMs(r.s) + o * H, startMs(r.s) + (o + (r.type === "ab" ? 8 : 4)) * H]; };
     const hm = (ms, night) => { const D = new Date(ms), mm = String(D.getMinutes()).padStart(2, "0"); return night ? `${D.getHours()}:${mm} בלילה` : `${String(D.getHours()).padStart(2, "0")}:${mm}`; };
@@ -3490,7 +3768,7 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
         ...days.map((dy, j) => h("div", { style: j ? "border-top:1px solid var(--ln);margin-top:10px;padding-top:10px" : "" },
           h("b", { style: "font-size:1.05rem;color:var(--br)" }, wd(dy.r)), h("div", { style: "padding-inline-start:16px" }, ...dy.rows.map(rowEl)))),
         !items.length ? h("p", { class: "mut sm" }, "לא נשארו חוסרים להוספה. אפשר לבטל ולפתוח מחדש.") : null,
-        skipped ? h("p", { class: "mut sm", style: "margin:10px 0 0" }, "משמרות שכבר התחילו או שלא קיימות לא נכללו.") : null,
+        skipped ? h("p", { class: "mut sm", style: "margin:10px 0 0" }, "משמרות שכבר הסתיימו או שלא קיימות לא נכללו.") : null,
         pushSwitch(push, v => { push = v; }, "תישלח התראה אחת על חוסרי סופ\"ש")].filter(c => c != null && c !== false));
     };
     const dlg = h("div", { class: "dlg", role: "dialog", "aria-modal": "true", tabindex: "-1" },
@@ -3533,7 +3811,7 @@ h("button", { class: "ditem", onclick: () => openGuide() }, h("i", { class: "dwr
     main.append(h("div", { class: "gtop" }, h("h1", {}, "חוסרים"), isStaff() ? h("div", { style: "display:flex;align-items:center;gap:10px" }, h("button", { class: "fab t", "aria-label": "הוסף חוסרי סוף שבוע", title: "חוסרי סוף שבוע", onclick: openAddWeekend }, ico("candles")), h("button", { class: "fab", "aria-label": "הוסף חוסר חדש", onclick: openAddGap }, ico("plus"))) : null), list);
     (async () => {
       try {
-        const n = Date.now(), all = await loadTwo(), xs = all.filter(x => x.st > n && need(x.s) > 0).sort((a, b) => a.st - b.st);   // started shifts are not shown
+        const n = Date.now(), all = await loadTwo(), xs = all.filter(x => x.st + 8 * 36e5 > n && need(x.s) > 0 && (isInst() || x.st + 4 * 36e5 > n || (x.s.min?.b ?? 0) > (x.s.cnt?.b ?? 0))).sort((a, b) => a.st - b.st);   // shown until the shift ends
         const swaps = swapSection(all.filter(x => x.st > n && Object.values(x.s.s || {}).some(p => p.sw)).sort((a, b) => a.st - b.st));
         if (!xs.length) { fxr(list, ...swaps, empty("check", "אין חוסרים", "לא סומנו חוסרים במשמרות הקרובות.")); return; }
         const sl = xs.map(x => gapSlots(x.s)), O = sl.reduce((u, z) => u + z.open.length, 0), F = sl.reduce((u, z) => u + z.done.length, 0), S = sl.filter(z => z.open.length).length;
@@ -3985,9 +4263,27 @@ function pushSettings() {
           rng.addEventListener("input", () => { leadPend = L[Math.round(rng.value)][0]; show(); });
           rng.addEventListener("change", () => pick(Math.round(rng.value)));
           rng.addEventListener("keydown", e => { const d = { ArrowLeft: 1, ArrowUp: 1, ArrowRight: -1, ArrowDown: -1 }[e.key]; if (!d) return; e.preventDefault(); pick(Math.min(max, Math.max(0, L.findIndex(([m]) => m === (leadPend ?? cur)) + d))); });
-          for (const ev of ["touchstart", "touchmove"]) rng.addEventListener(ev, e => e.stopPropagation(), { passive: true });
+          // המחוון מוגן מנגיעה בטעות: שכבה מעליו מגיבה רק לגרירה אופקית ברורה. נגיעה וגלילה אנכית לא משנות את הערך
+    const guard = h("div", { class: "lead-guard", "aria-hidden": "true" });
+    let g = null;
+    const endDrag = () => { if (g?.on) rng.dispatchEvent(new Event("change")); g = null; };
+    guard.addEventListener("pointerdown", e => { if (rng.tabIndex !== -1 && e.isPrimary) g = { x: e.clientX, y: e.clientY, v: +rng.value, on: false }; });
+    guard.addEventListener("pointermove", e => {
+      if (!g) return;
+      const dx = e.clientX - g.x, dy = e.clientY - g.y;
+      if (!g.on) {
+        if (Math.abs(dy) > 10 && Math.abs(dy) >= Math.abs(dx)) { g = null; return; }   // זו גלילה
+        if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        g.on = true; g.x = e.clientX; guard.setPointerCapture(e.pointerId); return;
+      }
+      rng.value = String(Math.min(max, Math.max(0, g.v - (e.clientX - g.x) / (guard.clientWidth - 30) * max)));
+      rng.dispatchEvent(new Event("input"));
+    });
+    guard.addEventListener("pointerup", endDrag);
+    guard.addEventListener("pointercancel", endDrag);
+    for (const ev of ["touchstart", "touchmove"]) guard.addEventListener(ev, e => e.stopPropagation(), { passive: true });
           kids.push(h("div", { class: "leadbox" }, h("div", { class: "leadtop" }, h("span", {}, "מתי להזכיר"), out),
-            (rail.append(h("span", { class: "rtr" }), h("span", { class: "rfl" }), ...L.map((_, k) => h("i", { style: `right:${at(k)}` })), h("span", { class: "rkn" }), rng), rail), h("div", { class: "ticks" }, ...ticks)));
+            (rail.append(h("span", { class: "rtr" }), h("span", { class: "rfl" }), ...L.map((_, k) => h("i", { style: `right:${at(k)}` })), h("span", { class: "rkn" }), rng, guard), rail), h("div", { class: "ticks" }, ...ticks)));
         }
         }
       }
@@ -4035,7 +4331,7 @@ function pushSettings() {
     const ad = (host, what) => h("li", {}, h("code", { dir: "ltr" }, host), h("span", {}, what));
     const bt = (cls, icon, text, fn) => h("button", { class: "btn fbt " + cls, type: "button", onclick: fn }, ico(icon), text);
     const defs = [   // four parts, one visible at a time: a big title, clear sub-headings, short readable text
-      ["מה קורה?", () => [h("h4", {}, "מה זיהינו"), h("p", {}, "במכשיר מופעל סינון שחוסם את הגישה הישירה של הרשת לשרתי הנתונים של האפליקציה."), h("h4", {}, "מה עשינו"), h("p", {}, "הפעלנו חיבור מאובטח רב־שכבתי ומתקדם שעוקף את החסימה, כדי שתוכלו להמשיך להשתמש באפליקציה.")]],
+      ["מה קורה?", () => [h("h4", {}, "מה זיהינו"), h("p", {}, "במכשיר מופעל סינון שחוסם את הגישה הישירה של הרשת לשרתי הנתונים של האפליקציה."), h("h4", {}, "מה פעיל עכשיו"), h("p", {}, "במכשיר פעיל מעקף חסימה, כדי שאפשר יהיה להמשיך להשתמש באפליקציה.")]],
       ["מה זה אומר לי?", () => [h("ul", { class: "fml" }, li("מהירות", "האפליקציה ממשיכה לעבוד, אבל ייתכן שתהיה איטית יותר."), li("יציבות", "ייתכן שחלק מהפעולות לא יעבדו כמצופה."), li("משאבים", "החיבור הזה צורך למערכת משאבים מיותרים, ולכן עדיף לעבור לחיבור ישיר."))]],
       ["מה מומלץ לעשות?", () => [h("h4", {}, "שלב 1: לבקש מהסינון לפתוח"), h("p", {}, "בקשו מספק הסינון לפתוח את האתר ואת שרתי גוגל. אפשר לשלוח לו נוסח מוכן."),
         h("details", { class: "fad" }, h("summary", {}, "הכתובות שצריך לפתוח"),
@@ -4524,10 +4820,14 @@ function tBoard(main) {
       if (usBusy || (!force && usOk && Date.now() - usT < 6e5)) return; usBusy = true;
       try {
         const out = {}, days = Array.from({ length: 7 }, (_, k) => ntDayId(k));
-        const [ms, cn, lg] = await Promise.all([
+        const [ms, cn, lg, sv, cl] = await Promise.all([
           Promise.all(gids.map(g => getDocs(collection(db, NS, g, "members")).catch(() => null))),
           Promise.all(gids.map(g => getDoc(doc(db, NS, g, "sys", "conn")).catch(() => null))),
-          Promise.all(gids.flatMap(g => days.map(d => getDoc(doc(db, NS, g, "notifLog", d)).then(sn => ({ d, n: sn.exists() && Array.isArray(sn.data().n) ? sn.data().n : [] })).catch(() => null))))]);
+          Promise.all(gids.flatMap(g => days.map(d => getDoc(doc(db, NS, g, "notifLog", d)).then(sn => ({ d, n: sn.exists() && Array.isArray(sn.data().n) ? sn.data().n : [] })).catch(() => null)))),
+          member.role === "admin" ? Promise.all(gids.map(g => getDoc(doc(db, NS, g, "seen", "all")).catch(() => null))) : [],
+          member.role === "admin" ? Promise.all(gids.map(g => getDoc(doc(db, NS, g, "sys", "connLog")).catch(() => null))) : []]);
+        for (const sn of cl) if (sn?.exists()) for (const [u, v] of Object.entries(sn.data().u || {})) (out[u] ||= {}).log = v;
+        for (const sn of sv) if (sn?.exists()) for (const [u, v] of Object.entries(sn.data().u || {})) (out[u] ||= {}).v = v;
         for (const sn of ms) sn?.docs.forEach(d => { (out[d.id] ||= {}).emp = d.data().emp || ""; });
         for (const sn of cn) if (sn?.exists()) for (const [u, c] of Object.entries(sn.data().u || {})) (out[u] ||= {}).c = c;
         for (const r of lg.filter(Boolean).sort((a, b) => a.d < b.d ? 1 : -1))
@@ -4537,27 +4837,75 @@ function tBoard(main) {
       } catch {}
       usBusy = false;
     }
-    const usRows = uid => {
-      const x = usX[uid] || {}, c = x.c, cur = !c || c.m === "ok" ? "ok" : c.m;
-      const nt = !usOk ? ["…", "gray"] : x.nt ? NU[x.nt.s] || NU.err : x.off ? NU.off : ["לא נשלחה התראה ב-7 ימים", "gray"];
-      const hist = ["px", "rs"].filter(k => k !== cur && c?.[k]).map(k => `${UL[k]} (${usD(c[k])})`);
-      return [h("span", { class: "mut sm" }, "מס׳ עובד ", h("bdi", { dir: "ltr" }, !usOk ? "…" : x.emp || "לא דווח")),
-        h("span", { class: "usl" }, h("span", { class: "chip " + nt[1], title: x.nt ? usD(x.nt.t) : "" }, nt[0]), h("span", { class: "chip" + (cur === "ok" ? "" : " amber") }, cur === "ok" ? "חיבור רגיל" : UL[cur] + " עכשיו")),
-        ...(hist.length ? [h("span", { class: "mut sm" }, "בעבר: " + hist.join(" · "))] : [])];
-    };
+    const opensOf = v => { const min = Date.now() - 14 * 864e5; return [...new Set(Object.entries(v || {}).filter(([k]) => /^s\d+$/.test(k)).flatMap(([, a]) => a || []))].map(m => m * 6e4).filter(t => t >= min).sort((a, b) => b - a); };
+    const lastSeen = uid => { const v = usX[uid]?.v; return v ? Math.max(v.t || 0, opensOf(v)[0] || 0) : 0; };
+    const clock = t => new Date(t).toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" });
+    const dayName = t => { const d = new Date(t).toDateString(); return d === new Date().toDateString() ? "היום" : d === new Date(Date.now() - 864e5).toDateString() ? "אתמול" : new Date(t).toLocaleDateString("he-IL", { weekday: "short", day: "numeric", month: "numeric" }); };
+    const seenTxt = uid => { const t = lastSeen(uid); return !usOk ? "טוען…" : t ? `${dayName(t)} ${clock(t)}` : "אין נתון"; };
+    const usConn = c => !c || c.m === "ok" ? "ok" : c.m;
+    const ntOf = x => x.nt ? NU[x.nt.s] || NU.err : x.off ? NU.off : ["לא נשלחה ב-7 ימים", "gray"];
+    const noNotif = uid => ["nod", "dead", "err", "off"].includes(usX[uid]?.nt?.s || (usX[uid]?.off ? "off" : ""));
+    const quiet = uid => Date.now() - lastSeen(uid) > 7 * 864e5;
+    const isAdm = member.role === "admin";
+    const startOf = t => new Date(t).setHours(0, 0, 0, 0);
+    const lastDays = n => Array.from({ length: n }, (_, k) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (n - 1 - k)); return +d; });   // oldest first
+    const strip = uid => { const on = new Set(opensOf(usX[uid]?.v).map(startOf)); return h("span", { class: "ustrip", role: "img", "aria-label": `כניסה ב-${lastDays(7).filter(d => on.has(d)).length} מתוך 7 הימים האחרונים` }, lastDays(7).map(d => h("i", { class: on.has(d) ? "on" : "" }))); };
+    function openUser(uid) {
+      const e = dir[uid], x = usX[uid] || {}, c = x.c, cur = usConn(c), nt = ntOf(x), close = () => back.remove();
+      const hist = ["px", "rs"].filter(k => c?.[k]).map(k => `${UL[k]} (${usD(c[k])})`).join(", ");
+      const info = [["טלפון", e.ph], ["מס׳ עובד", !usOk ? "…" : x.emp || "לא דווח"], ["תפקיד", e.st === "active" ? ROLES[e.role] : "מוקפא"], ...(isRoot ? [["קבוצה", GROUPS[e.g] || e.g]] : []),
+        ["התראות", nt[0] + (x.nt ? ` (${usD(x.nt.t)})` : "")], ["חיבור", cur === "ok" ? "רגיל" : UL[cur]], ...(hist ? [["מעקף בעבר", hist]] : []), ["מזהה", uid]];
+      const opens = opensOf(x.v), days = []; for (const t of opens) { const d = dayName(t); if (days.at(-1)?.[0] !== d) days.push([d, []]); days.at(-1)[1].push(clock(t)); }
+      const rows = list => h("div", { class: "uk" }, list.map(([k, v]) => h("p", {}, h("span", {}, k), h("b", { dir: "auto" }, v))));
+      const report = () => [e.n, ...info.map(([k, v]) => `${k}: ${v}`), ...(isAdm ? ["כניסות:", ...days.map(([d, ts]) => `${d}: ${ts.join(", ")}`)] : []), ...(x.log ? ["יומן חיבור:", x.log.r] : [])].join("\n");
+      /* 14 days x 3 shifts (07 / 15 / 23); the night belongs to the day it started on, like the calendar */
+      const grid = () => { const cnt = {}; for (const t of opens) { const d = new Date(t - 7 * 36e5), k = startOf(d) + "." + Math.floor(d.getHours() / 8); cnt[k] = (cnt[k] || 0) + 1; }
+        const ds = lastDays(14);
+        return h("div", { class: "ugrid" }, ["בוקר", "ערב", "לילה"].flatMap((nm, i) => [h("small", {}, nm), ...ds.map(d => { const n = cnt[d + "." + i] || 0; return h("i", { class: n > 1 ? "on2" : n ? "on" : "", title: `${dayName(d)}, ${nm}: ${n}` }); })]),
+          h("small", {}), ds.map((d, k) => h("small", { class: "ud" }, k % 2 ? String(new Date(d).getDate()) : ""))); };
+      const tile = (b, t) => h("div", {}, h("b", {}, b), h("span", {}, t));
+      const PANES = {
+        act: () => opens.length ? [h("div", { class: "utiles" }, tile(String(new Set(opens.map(startOf)).size), "ימים מתוך 14"), tile(String(opens.length), "כניסות"), tile(clock(opens[0]), dayName(opens[0]))), grid(),
+          h("div", { class: "utl" }, days.map(([d, ts]) => h("p", {}, h("b", {}, d), h("span", {}, ts.map(t => h("em", {}, t))))))] : [h("p", { class: "mut uempty" }, "עדיין לא התקבלו כניסות. הנתונים מצטברים מהכניסה הבאה.")],
+        info: () => [rows(info), x.log && h("details", {}, h("summary", {}, "יומן חיבור (מעקף)"), h("pre", { class: "upre", dir: "auto" }, x.log.r)),
+          h("button", { class: "btn ghost", onclick: async () => { try { await navigator.clipboard.writeText(report()); toast("הועתק"); } catch { toast("ההעתקה נכשלה"); } } }, "העתקת הפרטים")] };
+      const pane = h("div", { class: "upane" }), tabs = h("div", { class: "useg", role: "tablist" });
+      const pick = k => { tabs.replaceChildren(...[["act", "פעילות"], ["info", "פרטים"]].map(([id, l]) => h("button", { role: "tab", "aria-selected": String(id === k), onclick: () => pick(id) }, l))); pane.replaceChildren(...PANES[k]().filter(Boolean)); };
+      pick(isAdm ? "act" : "info");
+      const body = h("div", { class: "sheet usheet", role: "dialog", "aria-modal": "true" }, h("div", { class: "grab" }),
+        h("div", { class: "chead" }, h("span", { class: "cav" }, ini(e.n)), h("div", { class: "ctt" }, h("b", {}, e.n), h("small", {}, `${e.st === "active" ? ROLES[e.role] : "מוקפא"}, ${GROUPS[e.g || GROUP] || e.g}`)), e.ph ? contactBtns(e.ph, e.n) : null, h("button", { class: "x", "aria-label": "סגירה", onclick: close }, ico("x"))),
+        isAdm && tabs, pane, h("button", { class: "btn", onclick: () => { close(); openMember(uid); } }, "ניהול המשתמש"));
+      const back = h("div", { class: "back", onclick: ev => ev.target === back && close() }, body); document.body.append(back); swipeClose(back, body, close);
+    }
+    const memStat = h("div", { class: "ustat" }); let byName = false;
+    memFilt.classList.add("uflt");
     const renderMem = () => {
       const all = Object.entries(dir), q = memQ.value.trim().toLowerCase(), qd = q.replace(/\D/g, "");
-      if (all.length < 7 && !isRoot) { fRole = "all"; fGrp = "all"; }   // search + filters appear only for a longer list
-      memQW.hidden = all.length < 7 && !isRoot;
-      const chip = (cl, on, l, f) => h("button", { class: "flt" + cl, "aria-pressed": String(on), onclick: f }, l);
-      memFilt.replaceChildren(...[["all", "הכל"], ["volunteer", "מתנדבים"], ["instructor", "מדריכים"], ["admin", "מנהלים"], ["frozen", "מוקפאים"]].map(([k, l]) => chip("", fRole === k, l, () => { fRole = k; renderMem(); })),
-        ...(isRoot ? [["all", "כל הקבוצות"], ...gids.map(g => [g, (GROUPS[g] || g) + " · " + all.filter(([, e]) => (e.g || GROUP) === g).length])].map(([k, l]) => chip(" g", fGrp === k, l, () => { fGrp = k; renderMem(); })) : []));
-      const xs = all.filter(([uid, e]) => (fRole === "all" || (fRole === "frozen" ? e.st !== "active" : e.st === "active" && e.role === fRole)) && (fGrp === "all" || (e.g || GROUP) === fGrp)
-        && (!q || String(e.n || "").toLowerCase().includes(q) || uid.toLowerCase().includes(q) || String(usX[uid]?.emp || "").includes(q) || (qd && String(e.ph || "").replace(/\D/g, "").includes(qd)))).sort((a, b) => a[1].n.localeCompare(b[1].n, "he"));
+      if (all.length < 7 && !isRoot) fGrp = "all";
+      memQW.hidden = false;
+      const chip = (on, l, f) => h("button", { class: "flt", "aria-pressed": String(on), onclick: f }, l);
+      const sel = (label, val, opts, set) => { const s = h("select", { class: "usel", "aria-label": label, onchange: () => { set(s.value); renderMem(); } }, opts.map(([k, l]) => h("option", { value: k }, l))); s.value = val; return s; };
+      const roles = [["all", "כל התפקידים"], ["volunteer", "מתנדבים"], ["instructor", "מדריכים"], ["admin", "מנהלים"], ["frozen", "מוקפאים"]];
+      memFilt.replaceChildren(...[sel("תפקיד", roles.some(r => r[0] === fRole) ? fRole : "all", roles, v => fRole = v),
+        isRoot && sel("קבוצה", fGrp, [["all", "כל הקבוצות"], ...gids.map(g => [g, GROUPS[g] || g])], v => fGrp = v),
+        isAdm && sel("מיון", byName ? "n" : "t", [["t", "לפי כניסה"], ["n", "לפי שם"]], v => byName = v === "n")].filter(Boolean));
+      const inGrp = all.filter(([, e]) => fGrp === "all" || (e.g || GROUP) === fGrp), live = inGrp.filter(([, e]) => e.st === "active");
+      const today = u => lastSeen(u) >= startOf(Date.now()), stale = u => lastSeen(u) && quiet(u);
+      const test = { today, quiet: stale, nonotif: noNotif };
+      const stat = (k, label, n) => h("button", { class: "ust", "aria-pressed": String(fRole === k), onclick: () => { fRole = fRole === k ? "all" : k; renderMem(); } }, h("b", {}, usOk ? String(n) : "…"), h("span", {}, label));
+      memStat.replaceChildren(...[...(isAdm ? [["today", "נכנסו היום"], ["quiet", "לא נראו שבוע"]] : []), ["nonotif", "בלי התראות"]].map(([k, l]) => stat(k, l, live.filter(([u]) => test[k](u)).length)));
+      const xs = inGrp.filter(([uid, e]) => fRole === "all" || (fRole === "frozen" ? e.st !== "active" : e.st === "active" && (test[fRole] ? test[fRole](uid) : e.role === fRole)))
+        .filter(([uid, e]) => !q || String(e.n || "").toLowerCase().includes(q) || uid.toLowerCase().includes(q) || String(usX[uid]?.emp || "").includes(q) || (qd && String(e.ph || "").replace(/\D/g, "").includes(qd)))
+        .sort((a, b) => (!byName && isAdm && lastSeen(b[0]) - lastSeen(a[0])) || a[1].n.localeCompare(b[1].n, "he"));
       memCnt.textContent = xs.length === all.length ? String(all.length) : xs.length + "/" + all.length; memCnt.hidden = !all.length;
-      memBox.replaceChildren(...(xs.length ? xs.map(([uid, e]) => h("button", { class: "item", onclick: () => openMember(uid) },
-        h("span", { class: "av" }, ini(e.n)), h("div", { class: "tx" }, h("b", {}, e.n), h("span", { class: "mut sm" }, e.ph + (isRoot ? " · " + (GROUPS[e.g] || e.g) : "")), ...usRows(uid), h("span", { class: "mut uid", dir: "ltr" }, uid)),
-        h("span", { class: "chip" + (e.st === "active" ? "" : " amber") }, e.st === "active" ? ROLES[e.role] : "מוקפא"))) : [empty("user", q || fRole !== "all" || fGrp !== "all" ? "לא נמצאו משתמשים" : "אין משתמשים", "")]));
+      const row = ([uid, e]) => { const cur = usConn(usX[uid]?.c), t = lastSeen(uid);
+        const flags = [e.st !== "active" ? "מוקפא" : e.role !== "volunteer" && ROLES[e.role], noNotif(uid) && "בלי התראות", cur !== "ok" && UL[cur]].filter(Boolean);
+        return h("button", { class: "urow", onclick: () => openUser(uid) }, h("span", { class: "av" }, ini(e.n)),
+          h("span", { class: "un" }, h("b", {}, e.n), h("small", {}, flags.length ? flags.join(", ") : e.ph)),
+          isAdm && h("span", { class: "uw" }, h("small", {}, !usOk ? "…" : !t ? "אין נתון" : today(uid) ? clock(t) : dayName(t)), strip(uid))); };
+      const groups = !byName && isAdm && usOk ? [["היום", today], ["בשבוע האחרון", u => !today(u) && lastSeen(u) && !quiet(u)], ["לא נראו מעל שבוע", stale], ["אין נתון", u => !lastSeen(u)]].map(([l, f]) => [l, xs.filter(([u]) => f(u))]).filter(g => g[1].length) : [["", xs]];
+      memBox.replaceChildren(...(xs.length ? groups.flatMap(([l, list]) => [l && h("h4", { class: "uh" }, l, h("span", {}, String(list.length))), h("div", { class: "ulist" }, list.map(row))]).filter(Boolean)
+        : [empty("user", q || fRole !== "all" || fGrp !== "all" ? "לא נמצאו משתמשים" : "אין משתמשים", "")]));
     };
     async function syncShifts(uid, n, ph, g) {   // upcoming shifts keep a copy of name + phone: refresh them (own group only: the Rules let an admin write only his own group's months)
       if (g !== GROUP) return 0;
@@ -4785,17 +5133,32 @@ syncBtn.onclick = async () => {   // rebuilds every group's directory from its m
   } catch (er) { toast(er?.code === "permission-denied" ? "אין הרשאה לפעולה" : "הסנכרון נכשל"); }
   busy(syncBtn, false); syncReset();
 };
-const vMem = () => { view("משתמשים", refB(() => { dirOk = false; loadMem(true); }), h("p", { class: "mut sm", style: "margin:2px 0 0" }, scopeTxt), isRoot ? h("div", { class: "vact" }, syncBtn) : null, memQW, memBox); if (!dirOk) loadMem(); else { renderMem(); loadUsX(); } };
+const vMem = () => { view("משתמשים", refB(() => { dirOk = false; loadMem(true); }), h("p", { class: "mut sm", style: "margin:2px 0 0" }, scopeTxt), memStat, memQW, memBox, isRoot ? h("div", { class: "vact" }, syncBtn) : null); if (!dirOk) loadMem(); else { renderMem(); loadUsX(); } };
 const vMon = async () => { view("חודשים", null, h("div", { class: "panel" }, monBox)); if (monOk) return renderMonths(); monBox.replaceChildren(loading()); if (await ensureMonths()) renderMonths(); else failBox(monBox); };
 const vCap = () => { view("מקסימום מתנדבים", null, h("div", { class: "panel" }, h("p", { class: "mut sm", style: "margin-top:0" }, "כמה מתנדבים יכולים להירשם בכל חצי משמרת. ההגדרה חלה על כל המשמרות הקרובות, בחודש הנוכחי ובחודש הבא, וגם חודשים חדשים ייווצרו איתה. מי שכבר משובץ נשאר."),
   h("div", { class: "kv2" }, h("span", {}, "מתנדבים במשמרת"), h("div", { class: "step" }, capMinus, capNum, capPlus)), capApply, capMsg)); loadCap(); };
 const vCode = () => view("קוד הצטרפות", null, h("div", { class: "panel" }, h("p", { class: "mut sm", style: "margin-top:0" }, "הקוד הנוכחי לא מוצג מטעמי אבטחה. אפשר רק לקבוע קוד חדש."), h("label", {}, "קוד חדש", codeI), codeBtn));
 /* connection mode of THIS device: normal / proxy (fs.imhere.study) / REST backup. Writes the same flags the automatic fallback uses (fsProxy, fsRest), then reloads */
 const connNow = RST ? "rs" : PX ? "px" : "";
-const CONN = [["", "רגיל", "חיבור ישיר לשרת. אם הוא נכשל, האפליקציה עוברת לבד לפרוקסי ואחר כך ל־REST."],
-  ["px", "פרוקסי", "דרך fs.imhere.study (Cloudflare). עוזר כשהחיבור הישיר חסום. אם גם הוא נכשל, האפליקציה עוברת לבד ל־REST."],
+const CONN = [["", "רגיל", "חיבור ישיר לשרת. אם הוא נכשל, מוצגת הודעה עם כפתור להפעלת מעקף."],
+  ["px", "פרוקסי", "דרך fs.imhere.study (Cloudflare). עוזר כשהחיבור הישיר חסום. אם גם הוא נכשל, האפליקציה חוזרת לחיבור רגיל ושואלת שוב."],
   ["rs", "REST (גיבוי)", "בקשות רגילות בלי חיבור רציף, והנתונים מתרעננים כל דקה. תקף ל־3 ימים. מיועד למתנדבים: בחשבון מנהל תוצג הודעת חסימה, והמכשיר יחזור למצב רגיל בטעינה הבאה."]];
 const connLbl = m => (CONN.find(c => c[0] === m) || CONN[0])[1];
+const vClog = async () => {
+  view("יומן חיבורים", null, loading()); const at = page.firstChild;
+  let failed = 0;
+  const [docs] = await Promise.all([Promise.all(gids.map(g => getDoc(doc(db, NS, g, "sys", "connLog")).catch(() => (failed++, null)))), ensureDir()]);
+  if (page.firstChild !== at) return;   // the admin already left this screen
+  const list = docs.flatMap(sn => sn?.exists() ? Object.entries(sn.data().u || {}) : []).map(([uid, e]) => ({ ...e, name: dir?.[uid]?.n || "משתמש" })).sort((a, b) => b.t - a.t);
+  const copy = async t => { try { await navigator.clipboard.writeText(t); toast("הועתק"); } catch { toast("ההעתקה נכשלה"); } };
+  const text = e => `שם: ${e.name}\n${e.r}`;
+  const cards = list.map(e => h("details", { class: "panel cll" },
+    h("summary", {}, h("b", {}, e.name), h("span", {}, e.m === "rs" ? "REST" : "פרוקסי"), h("small", {}, new Date(e.t).toLocaleDateString("he-IL"))),
+    h("div", { class: "clr" }, String(e.r).split("\n").map(l => { const i = l.indexOf(": "); return h("p", {}, h("small", {}, l.slice(0, i)), h("span", { dir: "auto" }, l.slice(i + 2))); })),
+    h("button", { class: "btn", onclick: () => copy(text(e)) }, "העתקה")));
+  view("יומן חיבורים", null, ...(list.length ? [h("p", { class: "mut sm" }, "מכשירים שהתחברו רק דרך מעקף."), ...cards, h("button", { class: "btn ghost", onclick: () => copy(list.map(text).join("\n\n----------\n\n")) }, "העתקת הכל")]
+    : [failed ? empty("alert", "לא ניתן לטעון", "בדוק חיבור והרשאות.") : empty("bolt", "אין רשומות", "עדיין אף מכשיר לא נזקק למעקף.")]));
+};
 const vConn = () => {
   let arm = null, armT = 0;
   const hint = h("p", { class: "mut sm", role: "status", style: "min-height:2.8em;margin:12px 2px 0" });
@@ -4806,6 +5169,7 @@ const vConn = () => {
       for (const k of ["fsProxy", "fsRest", "fsPxBad"]) localStorage.removeItem(k);   // an explicit choice replaces whatever the automatic fallback had learned
       for (const k of ["pxTry", "rsTry"]) sessionStorage.removeItem(k);
       if (m === "px") localStorage.setItem("fsProxy", "1"); else if (m === "rs") localStorage.setItem("fsRest", String(Date.now()));
+      if (m === "px" || m === "rs") localStorage.setItem("fsSince", String(Date.now())); else localStorage.removeItem("fsSince");
     } catch { return toast("לא ניתן לשמור את ההגדרה במכשיר"); }
     toast("עובר למצב " + connLbl(m), 2000); setTimeout(fbReload, 350);
   };
@@ -5005,7 +5369,7 @@ const lgPaint = () => {
   const base = lgAll.filter(it => !q || (String(it.un || "") + " " + lgText(it)).toLowerCase().includes(q));
   const cn = { all: base.length }; for (const it of base) { const k = lgType(it); cn[k] = (cn[k] || 0) + 1; }
   lgChips.replaceChildren(...LG_T.map(([k, l]) => h("button", { class: "lg2-c" + (cn[k] ? "" : " zero"), "aria-pressed": String(lgF === k), onclick: () => { lgF = k; lgN = 80; lgPaint(); } }, l, h("i", {}, String(cn[k] || 0)))));
-  lgSum.replaceChildren();
+  lgSum.replaceChildren(lgDiag());
   const xs = base.filter(it => lgF === "all" || lgType(it) === lgF).sort((a, b) => b.t - a.t), perDay = {};
   for (const it of xs) { const dk = new Date(it.t).toDateString(); perDay[dk] = (perDay[dk] || 0) + 1; }
   const out = []; let last = "", card = null;
@@ -5024,20 +5388,38 @@ const lgPart = async (y, m, force) => {   // one month: the shift log (month doc
   const [e, lc] = await Promise.all([load(y, m, force), (async () => {
     if (lgC[id] && !force && Date.now() - lgC[id].t < MONTH_TTL_MS) return lgC[id];
     const sn = await getDoc(doc(db, NS, GROUP, "log", id)), d = sn.exists() ? sn.data() : {};
-    return (lgC[id] = { t: Date.now(), x: Array.isArray(d.x) ? d.x.map(z => ({ ...z, src: "x" })) : [], p: Array.isArray(d.e) ? d.e.filter(z => z && z.p === 1).map(z => ({ u: z.u, s: z.s, t: z.t })) : [], ev: Array.isArray(d.e) ? d.e.filter(z => z && z.u && typeof z.s === "string" && z.a && z.t > Date.now() - 14 * 864e5).map(z => ({ u: z.u, s: z.s, t: z.t, a: z.a, tg: z.tg || null, p: z.p })) : [] });
+    return (lgC[id] = { t: Date.now(), x: Array.isArray(d.x) ? d.x.map(z => ({ ...z, src: "x" })) : [], p: Array.isArray(d.e) ? d.e.filter(z => z && z.p === 1).map(z => ({ u: z.u, s: z.s, t: z.t })) : [], ev: Array.isArray(d.e) ? d.e.filter(z => z && z.u && typeof z.s === "string" && z.a).map(z => ({ u: z.u, s: z.s, t: z.t, a: z.a, tg: z.tg || null, p: z.p })) : [] });
   })()]);
   const sh = Object.entries(e?.v?.cfg?.v === 3 ? e.v.shifts || {} : {}).flatMap(([k, s]) => { const mm = /^d(\d+)_s([1-3])$/.exec(k); return mm && Array.isArray(s.lg) ? s.lg.map(z => ({ ...z, src: "s", tg: z.tg, d: +mm[1], i: +mm[2] - 1, m, y, ...(z.a === "need" && lc.p.some(q => q.u === z.u && q.s === k && Math.abs(q.t - z.t) < 5000) ? { p: 1 } : {}) })) : []; });
-  /* safety net: every staff shift edit also leaves a short record in log/{month}.e (it drives the push). If the detailed entry inside the shift is missing (the Rules refused it), show the record here (last 14 days), marked as "no details" */
+  /* safety net: every staff shift edit also leaves a short record in log/{month}.e (it drives the push). If the detailed entry inside the shift is missing (the Rules refused it), show the record here, marked as "no details" */
   const miss = lc.ev.filter(q => /^d\d+_s[1-3]$/.test(q.s) && !sh.some(z => z.u === q.u && z.a === q.a && `d${z.d}_s${z.i + 1}` === q.s && Math.abs(z.t - q.t) < 15000));
   let dm = {}; if (miss.length) try { dm = await getDir(); } catch {}
   const fb = miss.map(q => { const mm = /^d(\d+)_s([1-3])$/.exec(q.s); return { u: q.u, t: q.t, a: q.a, un: dm[q.u]?.n || "צוות", ...(q.tg ? { tg: q.tg, tn: dm[q.tg]?.n } : {}), src: "s", d: +mm[1], i: +mm[2] - 1, m, y, ...(q.p ? { p: 1 } : {}), miss: 1 }; });
-  return { sh: [...sh, ...fb], x: lc.x };
+  /* log check (from data already loaded, no reads): does every current registration have a log entry inside its shift? */
+  const st = { reg: 0, ok: 0, lg: 0, ev: lc.ev.length, miss: miss.length };
+  for (const s of Object.values(e?.v?.shifts || {})) {
+    st.lg += s.lg?.length || 0;
+    for (const u of Object.keys(s.s || {})) { st.reg++; if ((s.lg || []).some(z => (z.a === "add" || z.a === "take") && (z.tg || z.u) === u)) st.ok++; }
+  }
+  return { sh: [...sh, ...fb], x: lc.x, st };
+};
+let lgSt = null, lgOpen = false;
+const lgDiag = () => {
+  if (!lgSt) return "";
+  let err = ""; try { const z = JSON.parse(localStorage.getItem("lgErr") || "null"); if (z) err = new Date(z.t).toLocaleString("he-IL") + " " + z.m; } catch {}
+  const row = t => h("div", {}, t);
+  const d = h("details", { class: "mut sm", ontoggle: ev => { lgOpen = ev.currentTarget.open; } }, h("summary", {}, "בדיקת יומן"),
+    row(`נרשמים במשמרות עם רשומת לוג: ${lgSt.ok} מתוך ${lgSt.reg}`), row(`רשומות לוג בתוך משמרות: ${lgSt.lg}`),
+    row(`עריכות צוות ברשימת הגיבוי: ${lgSt.ev}, מתוכן בלי לוג במשמרת: ${lgSt.miss}`), row(`פעולות מנהל שנשמרו: ${lgSt.x}`),
+    row(`ממתינות לשליחה מהמכשיר הזה: ${lgQGet().length}`), err ? row("דחייה אחרונה במכשיר הזה: " + err) : null);
+  d.open = lgOpen; return d;
 };
 const lgLoad = async force => {
-  lgChrome(); lgChips.replaceChildren(); lgSum.replaceChildren(); lgBox.replaceChildren(loading());
+  lgFlush(); lgChrome(); lgChips.replaceChildren(); lgSum.replaceChildren(); lgBox.replaceChildren(loading());
   try {
     const nx = new Date(lgY, lgM + 1, 1);
     const parts = await Promise.all([lgPart(lgY, lgM, force), ...(lgCur() ? [lgPart(nx.getFullYear(), nx.getMonth(), force).catch(() => null)] : [])]);
+    lgSt = parts.filter(Boolean).reduce((a, p) => { for (const k in p.st) a[k] = (a[k] || 0) + p.st[k]; return a; }, { x: parts[0].x.length });
     lgAll = [...parts.flatMap(p => p ? p.sh : []), ...parts[0].x]; lgOk = true; lgT = Date.now(); if (lgMode === "act") lgPaint();
   } catch { if (lgMode === "act") failBox(lgBox); }
 };
@@ -5120,6 +5502,7 @@ const order = [
   mkTile("cap", "list", "מקסימום מתנדבים", "מגבלת הרשמה למשמרת", null, vCap),
   mkTile("upd", "play", "בדיקת עדכונים", "עדכונים פעילים ופגי תוקף", null, openUpdAudit),
   ...(isRoot ? [mkTile("code", "lock", "קוד הצטרפות", "קביעת קוד חדש", null, vCode)] : []),
+  mkTile("clog", "list", "יומן חיבורים", "מי התחבר דרך מעקף ולמה", null, vClog),
   mkTile("conn", "bolt", "מצב שידור", connLbl(connNow), null, vConn),
   mkTile("bak", "install", "גיבוי ושחזור", "קובץ גיבוי של נתוני Firestore", null, vBak)];
 const updSys = () => { const lv = sysSt?.lv; tiles.sys.ts.textContent = lv ? (SYS_LBL[lv] || "") : "בודק…"; sysChip.textContent = lv === "bad" ? "תקלה" : "יש התראות"; setLvl("sys", lv === "bad" ? "r" : lv === "warn" ? "a" : ""); };
@@ -5315,12 +5698,13 @@ async function getDir() {
       const H = 36e5, st = startMs(s), k = `d${d}_s${i + 1}`, mine = s.s?.[user.uid];
       const lockH = cfg.lockH ?? 24, started = st + 8 * H <= Date.now(), inLock = st - lockH * H <= Date.now();
       const blocked = !!cfg.closed || (mine ? inLock : started || !!s.lk), off = !navigator.onLine;
-      const room = x => (s.cnt?.[x] ?? 0) < (s.cap?.[x] ?? 0);
+      const gone = x => x === "a" && !mine && !isInst() && st + 4 * H <= Date.now();   // the first half is over: a volunteer can only join the second
+    const room = x => !gone(x) && (s.cnt?.[x] ?? 0) < (s.cap?.[x] ?? 0);
       const span = x => tr(st + SPAN[x][0] * H, st + SPAN[x][1] * H);
       const list = Object.values(s.s || {});
 
       /* shortages: a full-shift gap = what is missing in BOTH halves; the rest is a half-shift gap */
-      const gap = x => past(s) ? 0 : Math.max(0, (s.min?.[x] ?? 0) - (s.cnt?.[x] ?? 0));
+      const gap = x => past(s) || gone(x) ? 0 : Math.max(0, (s.min?.[x] ?? 0) - (s.cnt?.[x] ?? 0));
       const gF = Math.min(gap("a"), gap("b")), gaps = [["ab", gF], ["a", gap("a") - gF], ["b", gap("b") - gF]].filter(([, n]) => n > 0);
       const gapText = (x, n) => x === "ab" ? (n === 1 ? "חוסר במתנדב אחד" : n === 2 ? "חוסר בשני מתנדבים" : `חוסר ב-${n} מתנדבים`)
         : (n === 1 ? ["חוסר ב", hf(x), " של המשמרת"] : [`חוסר ב-${n} מתנדבים ב`, hf(x), " של המשמרת"]);
@@ -5464,7 +5848,7 @@ async function getDir() {
           const q = s.min?.[x] ?? 0, n = s.cnt?.[x] ?? 0, g = x === "a" ? vA : vB;
           return h("div", { class: "vsc" },
             h("div", { class: "vsh" }, h("div", { class: "vsl2" }, h("b", {}, HL[x]), h("small", {}, span(x))),
-              !room(x) ? h("span", { class: "vst" }, "מלא") : null),
+              !room(x) ? h("span", { class: "vst" }, gone(x) ? "הסתיים" : "מלא") : null),
             h("div", { class: "vtrk" + (g ? " " + tone : "") }, h("i", { style: `width:${q ? Math.min(100, n / q * 100) : 0}%` })),
             room(x) && !blocked && !isInst() ? joinBtn(g ? tone : "", g ? "השתבץ לחוסר" : "השתבץ למשמרת", g ? (g === 1 ? "חסר מתנדב" : `חסרים ${g} מתנדבים`) : "יש מקום פנוי", () => confirmJoin(x, false, true))
               : h("div", { class: "vss" }, g ? h("span", { class: "vg " + tone }, g === 1 ? "חסר מתנדב" : `חסרים ${g} מתנדבים`) : (q ? "מאויש" : "לא הוגדר חוסר")));
@@ -5530,9 +5914,9 @@ async function getDir() {
   new MutationObserver(recs => {   // every sheet/dialog is a div.back appended to <body>
     let add = 0, rem = 0;
     for (const r of recs) {
-      r.addedNodes.forEach(n => { if (n.classList?.contains("back") && !n.classList.contains("bk-ghost")) { nvOv.push(n); add++; } });
+      r.addedNodes.forEach(n => { if (n.matches?.(".back, .rp") && !n.classList.contains("bk-ghost")) { nvOv.push(n); add++; } });
       r.removedNodes.forEach(n => {
-        if (!n.classList?.contains("back") || n.classList.contains("bk-ghost") || nvByBack.delete(n)) return;
+        if (!n.matches?.(".back, .rp") || n.classList.contains("bk-ghost") || nvByBack.delete(n)) return;
         const i = nvOv.indexOf(n); if (i >= 0) { nvOv.splice(i, 1); rem++; }   // closed by the UI: drop its history entry
       });
     }
@@ -5550,7 +5934,7 @@ async function getDir() {
     if (nvIgn > 0) { nvIgn--; nvDone(); return; }
     const top = nvOv.pop();
     if (top) {
-      nvByBack.add(top); top.click();   // same path as tapping the scrim: runs the sheet's own close()
+      nvByBack.add(top); top.nvClose ? top.nvClose() : top.click();   // same path as tapping the scrim: runs the sheet's own close()
       if (top.isConnected) { nvByBack.delete(top); nvOv.push(top); history.pushState({ sz: "o" }, ""); }
       return;
     }
@@ -5564,7 +5948,7 @@ async function getDir() {
 if ("serviceWorker" in navigator) {
   /* updates: re-check sw.js whenever the app comes back to the foreground and every 30 min; when a new worker takes over, reload once (deferred while a sheet/dialog is open) */
   let had = !!navigator.serviceWorker.controller, pend = false;
-  const reload = () => { if (document.querySelector(".back:not(.bk-ghost)")) { pend = true; return; } location.reload(); };
+  const reload = () => { if (document.querySelector(".back:not(.bk-ghost), .rp")) { pend = true; return; } location.reload(); };
   navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then(reg => {
     const chk = () => reg.update().catch(() => {});
     document.addEventListener("visibilitychange", () => { if (!document.hidden) { chk(); if (pend) reload(); } });
